@@ -399,21 +399,21 @@ Degeneracies can be added to the $\nu$--semi--shape category in different ways. 
   To compose $(r,f):p\to m$ with $(s,g):m\to n$, we first normalize the face word $f$ followed by the mask $s$ using $\mathsf{cross}$. Its inputs have the same length. If they contain $k$ and $l$ stars respectively, its output lies in $\Hom_{\hexagon_d}(k,l)$.
   \[
     \begin{aligned}[t]
-      \Obj_{\hexagon_d} &:= \Nat \\
+      \Obj_{\hexagon_d} & := \Nat                                                                                                  \\
       \Hom_{\hexagon_d}(p,n)
-        &:= \bigl\{(r,f)\in\{\kstar,\bullet\}^p\times(\nu\sqcup\{\kstar\})^n\mid |r|_{\kstar}=|f|_{\kstar}\bigr\} \\
-      \id_n &:= (\kstar^n,\kstar^n) \\
+                        & := \bigl\{(r,f)\in\{\kstar,\bullet\}^p\times(\nu\sqcup\{\kstar\})^n\mid |r|_{\kstar}=|f|_{\kstar}\bigr\} \\
+      \id_n             & := (\kstar^n,\kstar^n)                                                                                   \\
       (s,g)\circ_{\hexagon_d}(r,f)
-        &:= (r\circ_{\hexagon_1}t,\;g\circ_{\hexagon}h) \\
-        &\quad\text{where }(t,h)=\mathsf{cross}(f,s)
+                        & := (r\circ_{\hexagon_1}t,\;g\circ_{\hexagon}h)                                                           \\
+                        & \quad\text{where }(t,h)=\mathsf{cross}(f,s)
     \end{aligned}
     \qquad
     \begin{aligned}[t]
-      \mathsf{cross}(\epsilon,\epsilon)  &:= (\epsilon,\epsilon) \\
-      \mathsf{cross}(a f,\bullet s)      &:= (t,h)               \\
-      \mathsf{cross}(a f,\kstar s)       &:= (t,a h)             \\
-      \mathsf{cross}(\kstar f,\bullet s) &:= (\bullet t,h)       \\
-      \mathsf{cross}(\kstar f,\kstar s)  &:= (\kstar t,\kstar h)
+      \mathsf{cross}(\epsilon,\epsilon)  & := (\epsilon,\epsilon) \\
+      \mathsf{cross}(a f,\bullet s)      & := (t,h)               \\
+      \mathsf{cross}(a f,\kstar s)       & := (t,a h)             \\
+      \mathsf{cross}(\kstar f,\bullet s) & := (\bullet t,h)       \\
+      \mathsf{cross}(\kstar f,\kstar s)  & := (\kstar t,\kstar h)
     \end{aligned}
   \]
   Here $\epsilon$ is the empty word, $a\in\nu$, and $(t,h)=\mathsf{cross}(f,s)$ in each recursive clause. The recursion discards a constant when the mask has a bullet and retains it when the mask has a star. An input variable is retained exactly when the mask retains its position.
@@ -438,33 +438,33 @@ In Table~\ref{tab:dgn-flavors}, dimensions start at $-1$ in the unary case and a
   \setlength{\tabcolsep}{3pt}
   \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{0.1\linewidth}YY@{}}
     \toprule
-    Source                  & Parametric degeneracies                                                                             & Connecting degeneracies                        \\
+    Source                  & Parametric degeneracies                                                                             & Connecting degeneracies                    \\
     \midrule
-    \multicolumn{3}{c}{Unary case ($\nu=1$), over $a:X_{-1}$}                                                                                                                      \\[0.4em]
-                            & $r^n_i$, $-1\leq i\leq n$                                                                           & $s^n_i$, $-1<i\leq n$                          \\
+    \multicolumn{3}{c}{Unary case ($\nu=1$), over $a:X_{-1}$}                                                                                                                  \\[0.4em]
+                            & $r^n_i$, $-1\leq i\leq n$                                                                           & $s^n_i$, $-1<i\leq n$                      \\
     \midrule
     \makecell{$n=0$ \\ $b$}
                             & \makecell{\comparisonEdge{b}{r^{-1}_{-1}(a)}{r^0_{-1}(b)}{} \\[1em]
                                 \comparisonEdge{r^{-1}_{-1}(a)}{b}{r^0_0(b)}{}}
-                            & \comparisonEdge{b}{b}{s^0_0(b)}{}                                                                                                                    \\[1em]
+                            & \comparisonEdge{b}{b}{s^0_0(b)}{}                                                                                                                \\[1em]
     \makecell{$n=1$ \\ \comparisonSourceEdge{b}{c}{q}}
                             & \begin{tabular}{@{}cc@{}}
                                 \comparisonTriangle{b}{r^{-1}_{-1}(a)}{c}{r^0_0(b)}{q}{r^0_0(c)}{r^1_{-1}(q)} &
                                 \comparisonTriangle{c}{b}{r^{-1}_{-1}(a)}{q}{r^0_{-1}(c)}{r^0_{-1}(b)}{r^1_0(q)} \\
                                 \multicolumn{2}{c}{\comparisonTriangle{r^{-1}_{-1}(a)}{b}{c}{r^0_{-1}(b)}{r^0_0(c)}{q}{r^1_1(q)}}
                               \end{tabular}
-                            & \comparisonTriangle{b}{b}{c}{s^0_0(b)}{q}{q}{s^1_0(q)}\hspace{2mm}                                                                                   %
-    \comparisonTriangle{c}{b}{c}{q}{s^0_0(c)}{q}{s^1_1(q)}                                                                                                                         \\
+                            & \comparisonTriangle{b}{b}{c}{s^0_0(b)}{q}{q}{s^1_0(q)}\hspace{2mm}                                                                               %
+    \comparisonTriangle{c}{b}{c}{q}{s^0_0(c)}{q}{s^1_1(q)}                                                                                                                     \\
     \midrule
-    \multicolumn{3}{c}{Binary case ($\nu=2$)}                                                                                                                                      \\[0.4em]
+    \multicolumn{3}{c}{Binary case ($\nu=2$)}                                                                                                                                  \\[0.4em]
                             & $r^n_i$, $i\leq n$                                                                                  & $s^n_{i\alpha}$, $i<n$, $\alpha\in\{L,R\}$ \\
     \midrule
-    \makecell{$n=0$ \\ $b$} & \comparisonEdge{b}{b}{r^0_0(b)}{}                                                                   & None                                           \\[1em]
+    \makecell{$n=0$ \\ $b$} & \comparisonEdge{b}{b}{r^0_0(b)}{}                                                                   & None                                       \\[1em]
     \makecell{$n=1$ \\ \comparisonSourceEdge{b}{c}{q}}
-                            & \comparisonSquare{b}{c}{b}{c}{q}{r^0_0(b)}{r^0_0(c)}{q}{r^1_0(q)}\hspace{2mm}                                                                        %
+                            & \comparisonSquare{b}{c}{b}{c}{q}{r^0_0(b)}{r^0_0(c)}{q}{r^1_0(q)}\hspace{2mm}                                                                    %
     \comparisonSquare{b}{b}{c}{c}{r^0_0(b)}{q}{q}{r^0_0(c)}{r^1_1(q)}
-                            & \comparisonSquare{b}{c}{c}{c}{q}{q}{r^0_0(c)}{r^0_0(c)}{s^1_{0L}(q)}\hspace{2mm}                                                                     %
-    \comparisonSquare{b}{b}{b}{c}{r^0_0(b)}{r^0_0(b)}{q}{q}{s^1_{0R}(q)}                                                                                                           \\
+                            & \comparisonSquare{b}{c}{c}{c}{q}{q}{r^0_0(c)}{r^0_0(c)}{s^1_{0L}(q)}\hspace{2mm}                                                                 %
+    \comparisonSquare{b}{b}{b}{c}{r^0_0(b)}{r^0_0(b)}{q}{q}{s^1_{0R}(q)}                                                                                                       \\
     \bottomrule
   \end{tabularx}
   \caption{Parametric and connecting degeneracies of $0$ and $1$-dimensional shapes in the unary and binary cases. Parametric degeneracies insert a new axis; connecting degeneracies duplicate an existing axis.}
@@ -517,25 +517,25 @@ We extend this correspondence to $\nu$--sets with parametric degeneracies. Figur
   \setlength{\arraycolsep}{2.5pt}
   $\displaystyle
     \begin{array}{cllccllll}
-      \multicolumn{3}{c}{\mbox{\emph{fibred form}}}            & \quad\mathit{vs}\quad                                                                                 & \multicolumn{3}{l}{\mbox{\emph{indexed form}}}                                                                                                                                                                                                                                                    \\
+      \multicolumn{3}{c}{\mbox{\emph{fibred form}}}            & \quad\mathit{vs}\quad                                                                                             & \multicolumn{3}{l}{\mbox{\emph{indexed form}}}                                                                                                                                                                                                                                                          \\
       \\
-      Y_0                                                      & :                                                                                                     & \HSet                                                                &  & X_0                                                                             & :                & \HSet                                                                                          & \mbox{(points)}   \\
-      \uparrow\!\downarrow\uparrow                                                                                                                                                                                                                                                                                                                                                                                                                                         \\
-      Y_1                                                      & :                                                                                                     & \HSet                                                                &  & X_1                                                                             & :                & X_0 \times X_0 \rightarrow \HSet                                                               & \mbox{(segments)} \\
-      \uparrow\!\downarrow\uparrow\uparrow\!\downarrow\uparrow &                                                                                                       &                                                                      &  & \varepsilon^0_0                                                                    & :                & \Pi x_0:X_0.\,X_1(x_0,x_0)                                                                                         \\
-      Y_2                                                      & :                                                                                                     & \HSet                                                                &  & X_2                                                                             & :                & \Pi (x^0_{LL},x^0_{LR}).\, \Pi x^1_{L*}:X_1 (x^0_{LL},x^0_{LR}).                                                   \\
-                                                               &                                                                                                       &                                                                      &  &                                                                                 &                  & \Pi (x^0_{RL},x^0_{RR}).\, \Pi x^1_{R*}:X_1 (x^0_{RL},x^0_{RR}).\,                                                 \\
-      \multicolumn{3}{c}{\mbox{~+ coherences}}                 &                                                                                                       &                                                                      &  & X_1 (x^0_{LL},x^0_{RL}) \times X_1 (x^0_{LR},x^0_{RR}) \rightarrow \HSet \qquad & \mbox{(squares)}                                                                                                                      \\
-                                                               &                                                                                                       &                                                                      &  & \varepsilon^1_0                                                                    & :                & \Pi (x^0_{L},x^0_{R}):(X_0 \times X_0).\,\Pi x^1:X_1(x^0_L,x^0_R).\,                                               \\
-                                                               &                                                                                                       &                                                                      &  &                                                                                 &                  & X_2((x^0_{L},x^0_{L}),\varepsilon^0_0(x^0_{L}),(x^0_{R},x^0_{R}),\varepsilon^0_0(x^0_{R}),(x^1,x^1))                     \\
-                                                               &                                                                                                       &                                                                      &  &
-      \varepsilon^1_1                                             & :                                                                                                     & \Pi (x^0_{L},x^0_{R}):(X_0 \times X_0).\,\Pi x^1:X_1(x^0_L,x^0_R).\,                                                                                                                                                                                                                              \\
-                                                               &                                                                                                       &                                                                      &  &                                                                                 &                  & X_2((x^0_{L},x^0_{R}),x^1,(x^0_{L},x^0_{R}),x^1,(\varepsilon^0_0(x^0_{L}),\varepsilon^0_0(x^0_{R})))                     \\
-                                                               &                                                                                                       &                                                                      &  &
-      \mathsf{cohL}_1                                                  &
-      :                                                        & \Pi x^0:X_0.\, \varepsilon^1_0 (x^0, x^0,\varepsilon^0_0 (x^0)) = \varepsilon^1_1 (x^0,x^0,\varepsilon^0_0 (x^0))                                                                                                                                                                                                                                                                                                     \\
+      Y_0                                                      & :                                                                                                                 & \HSet                                                                &  & X_0                                                                             & :                & \HSet                                                                                                & \mbox{(points)}   \\
+      \uparrow\!\downarrow\uparrow                                                                                                                                                                                                                                                                                                                                                                                                                                                           \\
+      Y_1                                                      & :                                                                                                                 & \HSet                                                                &  & X_1                                                                             & :                & X_0 \times X_0 \rightarrow \HSet                                                                     & \mbox{(segments)} \\
+      \uparrow\!\downarrow\uparrow\uparrow\!\downarrow\uparrow &                                                                                                                   &                                                                      &  & \varepsilon^0_0                                                                 & :                & \Pi x_0:X_0.\,X_1(x_0,x_0)                                                                                               \\
+      Y_2                                                      & :                                                                                                                 & \HSet                                                                &  & X_2                                                                             & :                & \Pi (x^0_{LL},x^0_{LR}).\, \Pi x^1_{L*}:X_1 (x^0_{LL},x^0_{LR}).                                                         \\
+                                                               &                                                                                                                   &                                                                      &  &                                                                                 &                  & \Pi (x^0_{RL},x^0_{RR}).\, \Pi x^1_{R*}:X_1 (x^0_{RL},x^0_{RR}).\,                                                       \\
+      \multicolumn{3}{c}{\mbox{~+ coherences}}                 &                                                                                                                   &                                                                      &  & X_1 (x^0_{LL},x^0_{RL}) \times X_1 (x^0_{LR},x^0_{RR}) \rightarrow \HSet \qquad & \mbox{(squares)}                                                                                                                            \\
+                                                               &                                                                                                                   &                                                                      &  & \varepsilon^1_0                                                                 & :                & \Pi (x^0_{L},x^0_{R}):(X_0 \times X_0).\,\Pi x^1:X_1(x^0_L,x^0_R).\,                                                     \\
+                                                               &                                                                                                                   &                                                                      &  &                                                                                 &                  & X_2((x^0_{L},x^0_{L}),\varepsilon^0_0(x^0_{L}),(x^0_{R},x^0_{R}),\varepsilon^0_0(x^0_{R}),(x^1,x^1))                     \\
+                                                               &                                                                                                                   &                                                                      &  &
+      \varepsilon^1_1                                          & :                                                                                                                 & \Pi (x^0_{L},x^0_{R}):(X_0 \times X_0).\,\Pi x^1:X_1(x^0_L,x^0_R).\,                                                                                                                                                                                                                                    \\
+                                                               &                                                                                                                   &                                                                      &  &                                                                                 &                  & X_2((x^0_{L},x^0_{R}),x^1,(x^0_{L},x^0_{R}),x^1,(\varepsilon^0_0(x^0_{L}),\varepsilon^0_0(x^0_{R})))                     \\
+                                                               &                                                                                                                   &                                                                      &  &
+      \mathsf{cohL}_1                                          &
+      :                                                        & \Pi x^0:X_0.\, \varepsilon^1_0 (x^0, x^0,\varepsilon^0_0 (x^0)) = \varepsilon^1_1 (x^0,x^0,\varepsilon^0_0 (x^0))                                                                                                                                                                                                                                                                                                           \\
 
-      \vdots                                                   &                                                                                                       &                                                                      &  & \vdots                                                                                                                                                                                                                  \\
+      \vdots                                                   &                                                                                                                   &                                                                      &  & \vdots                                                                                                                                                                                                                        \\
     \end{array}$
   \caption{Fibred and indexed presentations of cubical sets with degeneracies. The indexed presentation explicitly supplies degeneracies and their mutual coherences.}
   \label{fig:fibred-indexed-degeneracies}
