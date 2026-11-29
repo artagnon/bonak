@@ -371,8 +371,7 @@ Large language models (LLMs) were used to assist with \LaTeX{} markup, editing T
 
 \section{Preliminaries}
 \subsection{\texorpdfstring{$\nu$}{nu}-sets}
-The categories of augmented semi--simplices and semi--cubes can both be seen as free monoidal categories over natural numbers generated either by elementary faces $\partial_i$ in the augmented semi-simplicial case~\cite{grandis01} or $\partial_i^+$ and $\partial_i^-$ in the semi-cubical case~\cite{grandis03,buchholtz17}. Alternatively, morphisms from $p$ to $n$ in these categories can be represented respectively as inclusions\footnote{equivalently, as strictly monotone functions from $[1;p]$ to $[1;n]$~\cite{maclane1998categories}} of $\{1\}^p$ to $\{1\}^n$ or as inclusions of $\{+,-\}^p$ in $\{+,-\}^n$~\cite{Fahrenberg_2024}. The definitions of categories of augmented semi-simplices and semi-cubes can be seen as only differing in arity $\nu$, used as the face label: the unary case uses a single label, and the binary case uses two labels. In particular, the resulting unified view was advocated in Moeneclaey in connection with Reynolds' unary and binary parametricity~\cite{moeneclaey22phd}.
-
+The categories of augmented semi--simplices and semi--cubes can both be seen as free monoidal categories over natural numbers generated either by elementary faces $\partial_i$ in the augmented semi-simplicial case~\cite{grandis01} or $\partial_i^+$ and $\partial_i^-$ in the semi-cubical case~\cite{grandis03,buchholtz17}. Alternatively, morphisms from $p$ to $n$ in these categories can be represented respectively as inclusions\footnote{equivalently, as strictly monotone functions from $[1;p]$ to $[1;n]$~\cite{maclane1998categories}} of $\{1\}^p$ to $\{1\}^n$ or as inclusions of $\{+,-\}^p$ in $\{+,-\}^n$~\cite{Fahrenberg_2024}. The definitions of categories of augmented semi-simplices and semi-cubes can be seen as only differing in arity $\nu$, used as the face label: the unary case uses a single label, and the binary case uses two labels. In particular, the resulting unified view was advocated in Moeneclaey~\cite{moeneclaey22phd} in connection with Reynolds' unary and binary parametricity~\cite{bernardy15, reynolds83}.
 
 \begin{definition}[$\hexagon$, \cite{hr25}]
   The definition of $\nu$--semi--shape category is shown below. It characterises an inclusion from $\nu^p$ to $\nu^n$ as a word of size $n$ over alphabet $\nu \sqcup \{\kstar\}$ such that a $\kstar$ denotes a retained coordinate and a label in $\nu$ denotes an inserted constant.
@@ -390,12 +389,12 @@ The categories of augmented semi--simplices and semi--cubes can both be seen as 
   \end{align*}
 \end{definition}
 
-In particular, the $1$--semi--shape category presents the augmented semi--simplicial category\footnote{with a shift by $1$, that is the object $0$ here is the object $-1$ of the augmented semi--simplicial category} while the $2$--semi--shape category presents the semi--cubical category\footnote{note that this also relates to unary and binary parametricity~\cite{bernardy15, reynolds83}}.
+In particular, the $1$--semi--shape category presents the augmented semi--simplicial category\footnote{with a shift by $1$, that is the object $0$ here is the object $-1$ of the augmented semi--simplicial category} while the $2$--semi--shape category presents the semi--cubical category.
 
 Degeneracies can be added to the $\nu$--semi--shape category in different ways. We here focus on the style of degeneracies defined in Grandis and Mauri for cubical sets~\cite{grandis03} and to their adaptation to the unary case as in Parametric Type Theory~\cite{bernardy15}. We call $\nu$--shape category the corresponding category. There, a morphism from $p$ to $n$ retains $k$ of the $p$ input coordinates: it first discards the other $p-k$ coordinates, then degenerates $n-k$ times the result to obtain $n$ output coordinates.
 
 \begin{definition}[$\hexagon_d$]
-  The $\nu$--shape category extends the $\nu$--semi--shape category with degeneracies. A morphism is represented by a pair $(r,f)$ consisting of a selection mask $r$ and a face word $f$. In the mask, a star retains an input coordinate and a bullet discards it. We write $|w|_{\kstar}$ for the number of stars in a word $w$.
+  The $\nu$--shape category extends the $\nu$--semi--shape category with a kind of degeneracies which we call parametric degeneracies. A morphism is represented by a pair $(r,f)$ consisting of a selection mask $r$ and a face word $f$. In the mask, a star retains an input coordinate and a bullet discards it. We write $|w|_{\kstar}$ for the number of stars in a word $w$.
 
   To compose $(r,f):p\to m$ with $(s,g):m\to n$, we first normalize the face word $f$ followed by the mask $s$ using $\mathsf{cross}$. Its inputs have the same length. If they contain $k$ and $l$ stars respectively, its output lies in $\Hom_{\hexagon_d}(k,l)$.
   \[
@@ -808,7 +807,6 @@ Each transition introduces a zero-direction layer proof. The mixed stage uses th
   \caption{Three stages of $\relReflRefl$. The frame and painting dependencies run in opposite directions. The full-frame painting base uses supplied compatibility $\mathsf{cohL}$.}
   \label{fig:arch-coh-refl}
 \end{figure}
-
 
 From the cell families, degeneracies and compatibility proofs in the stream, the construction defines the Below and Above operations on frames, layers, and paintings and establishes the seven degeneracy coherence families. Together with the underlying $\relRestrRestr$ coherence, these give the eight frame laws in Tables~\ref{tab:cohframe-types} and~\ref{tab:cohframe-dgn}.
 
