@@ -1,5 +1,5 @@
 % Fixed geometry for Table 1: edges and square sides are 15 mm;
-% isosceles triangles have a 22.5 mm base and a height of 7.5 sqrt(3) mm.
+% isosceles triangles have a 22.5 mm base and a height of 15 mm.
 % Each picture reserves 6.8 mm beside its outer vertices for labels.
 \tikzset{
   comparison diagram/.style={x=15mm,y=15mm,baseline=(current bounding box.center),
@@ -27,18 +27,18 @@
 % Top, left, right vertices; left, right, bottom edges; filling.
 \newcommand{\comparisonTriangle}[7]{%
   \begin{tikzpicture}[comparison diagram]
-    \coordinate (T) at (.5,{sqrt(3)/2});
+    \coordinate (T) at (.5,1);
     \coordinate (L) at (-.25,0);
     \coordinate (R) at (1.25,0);
     \node[above] at (T) {$#1$};
     \node[left] at (L) {$#2$};
     \node[right] at (R) {$#3$};
-    \draw[comparison cell] (.5,.78) -- node[comparison label,inner sep=1pt] {$#7$} (.5,.02);
+    \draw[comparison cell] (.5,.90) -- node[comparison label,inner sep=1pt] {$#7$} (.5,.02);
     \draw[comparison edge] (L) -- node[left=1pt] {$#4$} (T);
     \draw[comparison edge] (T) -- node[right=1pt] {$#5$} (R);
     \draw[comparison edge] (L) -- node[below] {$#6$} (R);
     \pgfresetboundingbox
-    \path[use as bounding box] (-.68cm,-.45cm) rectangle ([shift={(.68cm,.4cm)}]1,{sqrt(3)/2});
+    \path[use as bounding box] (-.68cm,-.35cm) rectangle ([shift={(.68cm,.3cm)}]1,1);
   \end{tikzpicture}%
 }
 % Top-left, top-right, bottom-left, bottom-right vertices;

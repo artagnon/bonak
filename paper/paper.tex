@@ -456,13 +456,14 @@ In Table~\ref{tab:dgn-flavors}, dimensions start at $-1$ in the unary case and a
                                 \comparisonEdge{\paramdegen{-1}{-1}(a)}{b}{\paramdegen{0}{0}(b)}{}}
                             & \comparisonEdge{b}{b}{\connectdegen{0}{0}{}(b)}{}                                                                                                                                                                 \\[1em]
     \makecell{$n=1$ \\ \comparisonSourceEdge{b}{c}{q}}
-                            & \begin{tabular}{@{}cc@{}}
+                            & \hspace*{3mm}\begin{tabular}{@{}cc@{}}
                                 \comparisonTriangle{b}{\paramdegen{-1}{-1}(a)}{c}{\paramdegen{0}{0}(b)}{q}{\paramdegen{0}{0}(c)}{\paramdegen{1}{-1}(q)} &
                                 \comparisonTriangle{c}{b}{\paramdegen{-1}{-1}(a)}{q}{\paramdegen{0}{-1}(c)}{\paramdegen{0}{-1}(b)}{\paramdegen{1}{0}(q)}  \\
                                 \multicolumn{2}{c}{\comparisonTriangle{\paramdegen{-1}{-1}(a)}{b}{c}{\paramdegen{0}{-1}(b)}{\paramdegen{0}{0}(c)}{q}{\paramdegen{1}{1}(q)}}
-                              \end{tabular}
-                            & \comparisonTriangle{b}{b}{c}{\connectdegen{0}{0}{}(b)}{q}{q}{\connectdegen{1}{0}{}(q)}\hspace{2mm}                                                                                                                %
-    \comparisonTriangle{c}{b}{c}{q}{\connectdegen{0}{0}{}(c)}{q}{\connectdegen{1}{1}{}(q)}                                                                                                                                                      \\
+                              \end{tabular}\hspace*{-3mm}
+                            & \raisebox{-1.5mm}{%
+                                \comparisonTriangle{b}{b}{c}{\connectdegen{0}{0}{}(b)}{q}{q}{\connectdegen{1}{0}{}(q)}\hspace{2mm}%
+                                \comparisonTriangle{c}{b}{c}{q}{\connectdegen{0}{0}{}(c)}{q}{\connectdegen{1}{1}{}(q)}} \\
     \midrule
     \multicolumn{3}{c}{Binary case ($\nu=2$)}                                                                                                                                                                                                   \\[0.4em]
                             & $\paramdegen{n}{i}$, $i\leq n$                                                                                                                & $\connectdegen{n}{i}{\alpha}$, $i<n$, $\alpha\in\{\LEFT,\RIGHT\}$ \\
