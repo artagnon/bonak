@@ -365,7 +365,7 @@
 \section{Introduction}
 Semi--simplicial sets and semi--cubical sets are commonly defined as presheaves from the semi--simplicial and semi--cubical categories respectively~\cite{rourkesanderson71}, termed in our previous work~\cite{hr25} as the \emph{fibred} approach. There, we exploit the observation that semi--simplicial and semi--cubical sets are naturally unary and binary cases of iterated parametricity~\cite{hr25} to propose a common generalisation of semi--simplicial and semi--cubical sets called $\nu$-sets, which, additionally, adopts an \emph{indexed} approach~\cite{hr25}, relying on the \emph{fibred-indexed correspondence}. That this indexed construction is equivalent to the fibred one is proved in~\cite{Laroche26}.
 
-In this paper, we extend the construction with operations that insert a new coordinate axis: the usual cubical degeneracies in the binary case and their unary analogue~\cite{bernardy15,bernardy12}. The coherence conditions we use to complete our construction makes explicit the ones outlined in Grandis--Mauri~\cite{grandis03}. Our work includes a mechanically-checked formalization in Rocq, and a proof of equivalence with Grandis--Mauri's definition of cubical sets with degeneracies as a bonus.
+In this paper, we extend the construction with operations that insert a new coordinate axis: the usual cubical degeneracies in the binary case and their unary analogue~\cite{bernardy15,bernardy12}. The coherence conditions we use to complete our construction makes explicit the ones outlined in Grandis--Mauri~\cite{grandis03}. Our work includes a mechanically-checked formalisation in Rocq, and a proof of equivalence with Grandis--Mauri's definition of cubical sets with degeneracies as a bonus.
 
 Large language models (LLMs) were used to assist with \LaTeX{} markup, editing TikZ diagrams, and proofreading; they were not used in the main formalisation the indexed degeneracy construction. The indexed--fibred correspondence for $\nu$--sets was initially developed without LLM assistance in Agda; its port to Rocq and its extension to $\nu$--sets with degeneracies were developed with LLM assistance. The third author, Alice Laroche, did not use LLMs.
 
@@ -711,7 +711,7 @@ Figure~\ref{fig:arch-refl} shows how the Below and Above operations fit together
 \newcommandx{\Xreflto}[2][2]{\Xrefl[to][<#1][#2]}
 \newcommandx{\Xreflfrom}[2][2]{\Xrefl[from][\geq#1][#2]}
 
-An element of $\Xrefl$ is a \emph{dependent stream} whose successive entries supply the cell families together with their degeneracy data.\footnote{The Rocq formalization implements this stream as an $\omega$-limit~\cite{ahrens_et_al15}\!\!\href{https://github.com/artagnon/bonak/blob/master/theories/Lib/Limit.v}{\linkicon}.} Its first three entries are
+An element of $\Xrefl$ is a \emph{dependent stream} whose successive entries supply the cell families together with their degeneracy data.\footnote{The Rocq formalisation implements this stream as an $\omega$-limit~\cite{ahrens_et_al15}\!\!\href{https://github.com/artagnon/bonak/blob/master/theories/Lib/Limit.v}{\linkicon}.} Its first three entries are
 \begin{equation*}
   \Xof{0},\qquad (\Xof{1},L_0),\qquad (\Xof{2},L_1,\mathsf{cohL}_1)
 \end{equation*}
@@ -760,7 +760,7 @@ The five relations of Grandis--Mauri~\cite{grandis03} describe commutation of re
 \end{equation*}
 These are zero-based absolute direction indices, ranging over the instances in which the composites are defined. At level $n$, the cell component of $\varepsilon_i$ is supplied by $L(n-i)$. The three cases distinguish a restriction before, at, or after the inserted direction.
 
-The mixed relation above is displayed in the simplifying direction. In the construction tables, the equality proofs are oriented in the direction used for transport, as in the formalization. Coherence names list the operations on the right--hand side of those construction--oriented equations, with the outer operation first. In particular, $\relRestrReflBelowId$ proves $d=\cRF{q}{\alpha}{\cSF{q}{d}}$, reversing the cancellation equation above.
+The mixed relation above is displayed in the simplifying direction. In the construction tables, the equality proofs are oriented in the direction used for transport, as in the formalisation. Coherence names list the operations on the right--hand side of those construction--oriented equations, with the outer operation first. In particular, $\relRestrReflBelowId$ proves $d=\cRF{q}{\alpha}{\cSF{q}{d}}$, reversing the cancellation equation above.
 
 In the indexed construction, these relations become equalities of partial boundaries. The Below/Above distinction refines $\relRestrReflSup$ into $\relRestrReflBelowSup$ and $\relRestrReflAboveSup$, and $\relReflRefl$ into $\relReflBelowBelow$, $\relReflBelowAbove$, and $\relReflAboveAbove$. Together with $\relRestrReflBelowInf$ and $\relRestrReflBelowId$, these are the seven degeneracy coherence families. The underlying $\nu$--set already supplies $\relRestrRestr$.
 
