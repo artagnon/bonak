@@ -1944,44 +1944,6 @@ Proof.
   - now exact (mkCohReflAboveAboveFrame deps h).
 Defined.
 
-(** Three Above degeneracies on frames. For h-sets, frame [UIP] fills
-    all twelve diagrams. The h-set coherence proofs use only the other
-    eleven. An extension to h-groupoids would also require this hexagon
-    and, at full frames, an assumption [coh2L] equating the two composites
-    of [cohL] over it. *)
-
-Definition mkCohReflAboveAboveAboveFrameType {p k} (deps: DepsReflCohs2 p.+1 k)
-  (d: FramePrev (RestrOfReflCohs2 deps)) (c: PaintingPrev (RestrOfReflCohs2 deps) d)
-  q r s (Hq: q <= r) (Hr: r <= s) (Hs: s <= p): Type :=
-  (f_equal
-    (fun x => mkReflFrameAbove (mkDepsReflCohsSup deps) s.+2 (⇑ (⇑ Hs)) x.1 x.2)
-    (= deps.(_cohReflAboveAboveFrames).2 q r Hq (Hr ↕ Hs) d c;
-       deps.(_cohReflAboveAbovePaintings).2 q r Hq (Hr ↕ Hs) d c)
-  • (mkCohReflAboveAboveFrames deps).2 q s.+1 (Hq ↕ ↑ Hr) (⇑ Hs)
-      ((ReflCohsInfOfReflCohs2 deps).(_reflFramesAbove).2 r (Hr ↕ Hs) d c)
-      (deps.(_depsReflCohsSup).(_reflPaintingsAbove).2 r (Hr ↕ Hs) d c))
-  • f_equal
-      (fun x => mkReflFrameAbove (mkDepsReflCohsSup deps) q (Hq ↕ Hr ↕ ↑ (↑ Hs)) x.1 x.2)
-      (= deps.(_cohReflAboveAboveFrames).2 r s Hr Hs d c;
-         deps.(_cohReflAboveAbovePaintings).2 r s Hr Hs d c) =
-  (mkCohReflAboveAboveFrames deps).2 r.+1 s.+1 (⇑ Hr) (⇑ Hs)
-    ((ReflCohsInfOfReflCohs2 deps).(_reflFramesAbove).2 q (Hq ↕ Hr ↕ Hs) d c)
-    (deps.(_depsReflCohsSup).(_reflPaintingsAbove).2 q (Hq ↕ Hr ↕ Hs) d c)
-  • (f_equal
-      (fun x => mkReflFrameAbove (mkDepsReflCohsSup deps) r.+1 (⇑ (Hr ↕ ↑ Hs)) x.1 x.2)
-      (= deps.(_cohReflAboveAboveFrames).2 q s (Hq ↕ Hr) Hs d c;
-         deps.(_cohReflAboveAbovePaintings).2 q s (Hq ↕ Hr) Hs d c)
-  • (mkCohReflAboveAboveFrames deps).2 q r Hq (Hr ↕ ↑ Hs)
-      ((ReflCohsInfOfReflCohs2 deps).(_reflFramesAbove).2 s Hs d c)
-      (deps.(_depsReflCohsSup).(_reflPaintingsAbove).2 s Hs d c)).
-
-Lemma mkCohReflAboveAboveAboveFrame {p k} (deps: DepsReflCohs2 p.+1 k)
-  d c q r s Hq Hr Hs:
-  mkCohReflAboveAboveAboveFrameType deps d c q r s Hq Hr Hs.
-Proof.
-  now apply (mkFrame (mkDepsRestr (mkDepsCohs (Cohs2OfReflCohs2 deps)))).(UIP).
-Defined.
-
 (** The compatibility required of the supplied degeneracies [L]:
     [refl↑-refl↑] on cells. For [q ≤ r ≤ p], a full frame [d] and a
     cell [c] over it, writing [L'] for the degeneracies of the previous
