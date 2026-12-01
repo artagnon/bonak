@@ -515,7 +515,7 @@ For arbitrary arity $\nu$, the indexed presentation is obtained from the preshea
   \label{fig:fibred-indexed-faces}
 \end{figure}
 
-We write $\X$ for the type of indexed presentations of $\nu$--sets. For the fixed arity $\nu$, assuming univalence, the fibred-indexed correspondence gives an equivalence of types\!\href{https://github.com/artagnon/bonak/tree/master/theories/Equiv}{\linkicon}.
+We write $\X$ for the type of indexed presentations of $\nu$--sets. For the fixed arity $\nu$, assuming univalence, the fibred-indexed correspondence gives an equivalence of types\!\!\href{https://github.com/artagnon/bonak/tree/master/theories/Equiv}{\linkicon}.
 \begin{equation*}
   \label{eq:nuset-correspondence}
   \operatorname{Functor}(\hexagon^{\mathrm{op}},\HSet)\simeq\X
@@ -553,7 +553,7 @@ We extend this correspondence to $\nu$--sets with parametric degeneracies. Figur
   \label{fig:fibred-indexed-degeneracies}
 \end{figure}
 
-We write $\Xrefl$ for the type of indexed presentations of $\nu$--sets equipped with cell degeneracy families and the compatibility data for their mutual coherences. Under the same assumptions, the correspondence extends to degeneracies\!\href{https://github.com/artagnon/bonak/tree/master/theories/Equiv/Dgn}{\linkicon}:
+We write $\Xrefl$ for the type of indexed presentations of $\nu$--sets equipped with cell degeneracy families and the compatibility data for their mutual coherences. Under the same assumptions, the correspondence extends to degeneracies\!\!\href{https://github.com/artagnon/bonak/tree/master/theories/Equiv/Dgn}{\linkicon}:
 \begin{equation*}
   \label{eq:nudgnset-correspondence}
   \operatorname{Functor}(\hexagon_d^{\mathrm{op}},\HSet)\simeq\Xrefl
@@ -565,7 +565,7 @@ The indexed structure on the right, including both the underlying $\nu$--set and
 \subsection{\texorpdfstring{Indexed $\nu$--sets}{Indexed nu-sets}}
 \label{sec:faces}
 
-We recall the indexed representation of $\nu$--sets\cite{hr25,hr26}\!\href{https://github.com/artagnon/bonak/tree/master/theories/%BDSet/%BDSet.v}{\linkicon}. A \emph{layer} groups the face data for one direction, with one component for each label in $\nu$. A \emph{frame} records a prefix of these boundary layers; a \emph{full frame} contains all of them. A \emph{painting} over a frame supplies the remaining boundary layers and a cell over the completed boundary.
+We recall the indexed representation of $\nu$--sets~\cite{hr25,hr26}\!\!\href{https://github.com/artagnon/bonak/tree/master/theories/%BDSet/%BDSet.v}{\linkicon}. A \emph{layer} groups the face data for one direction, with one component for each label in $\nu$. A \emph{frame} records a prefix of these boundary layers; a \emph{full frame} contains all of them. A \emph{painting} over a frame supplies the remaining boundary layers and a cell over the completed boundary.
 
 At construction level $n$, we first specify a boundary and then consider the cells that fill it. The earlier families $\Xof{0},\ldots,\Xof{n-1}$ determine the type of full frames, each consisting of $n$ layers; for each full frame $d$, the next family supplies the h--set $\Xof{n}(d)$ of cells with that boundary. Level $n$ corresponds to geometric dimension $n-1$ in the augmented unary case and to dimension $n$ in the binary case.
 
@@ -710,7 +710,7 @@ Figure~\ref{fig:arch-refl} shows how the Below and Above operations fit together
 \newcommandx{\Xreflto}[2][2]{\Xrefl[to][<#1][#2]}
 \newcommandx{\Xreflfrom}[2][2]{\Xrefl[from][\geq#1][#2]}
 
-An element of $\Xrefl$ is a \emph{dependent stream} whose successive entries supply the cell families together with their degeneracy data.\footnote{The Rocq formalization implements this stream as an $\omega$-limit~\cite{ahrens_et_al15}\!\href{https://github.com/artagnon/bonak/blob/master/theories/Lib/Limit.v}{\linkicon}.} Its first three entries are
+An element of $\Xrefl$ is a \emph{dependent stream} whose successive entries supply the cell families together with their degeneracy data.\footnote{The Rocq formalization implements this stream as an $\omega$-limit~\cite{ahrens_et_al15}\!\!\href{https://github.com/artagnon/bonak/blob/master/theories/Lib/Limit.v}{\linkicon}.} Its first three entries are
 \begin{equation*}
   \Xof{0},\qquad (\Xof{1},L_0),\qquad (\Xof{2},L_1,\mathsf{cohL}_1)
 \end{equation*}
