@@ -440,59 +440,57 @@ We call the axis-duplicating operation a \emph{connecting degeneracy} and the ax
 
 In Table~\ref{tab:dgn-flavors}, dimensions start at $-1$ in the unary case and at $0$ in the binary case. In particular, writing $\Xof{-1}$ for the augmentation set in the unary case, there is a parametric degeneracy $\paramdegen{-1}{-1}(a)$ for any $a:\Xof{-1}$ (not explicitly pictured below though).
 
+% ε₋₁a b
+% ε₋₁(b) = a
+
+% b    ε₋₁a
+% ε₀(b)  = a
+
+% ε₋₁b   ε₋₁c q
+% ε₋₁a b      c
+% ε₋₁(q) = a
+
+% ε₀b    q    ε₋₁c
+% b ε₋₁a      c
+% ε₀(q)  = a
+
+% q      ε₀b  ε₀c
+% b c      ε₋₁a
+% ε₁(q)  = a
 \begin{table}[tbp]
   \centering
   \input{figures/degeneracy-comparison-style.tex}
   \setlength{\tabcolsep}{3pt}
   \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{0.1\linewidth}YY@{}}
     \toprule
-    Source                  & Parametric degeneracies                                                                                                                       & Connecting degeneracies                                           \\
+    Source                  & Parametric degeneracies                                                                                                                          & Connecting degeneracies                                           \\
     \midrule
-    \multicolumn{3}{c}{Unary case ($\nu=1$), over $a:\Xof{-1}$}                                                                                                                                                                                 \\[0.4em]
-                            & $\paramdegen{n}{i}$, $-1\leq i\leq n$                                                                                                         & $\connectdegen{n}{i}{}$, $-1<i\leq n$                             \\
+    \multicolumn{3}{c}{Unary case ($\nu=1$), over $a:\Xof{-1}$}                                                                                                                                                                                    \\[0.4em]
+                            & $\paramdegen{n}{i}$, $-1\leq i\leq n$                                                                                                            & $\connectdegen{n}{i}{}$, $-1<i\leq n$                             \\
     \midrule
     \makecell{$n=0$ \\ $b$}
                             & \makecell{\comparisonEdge{\paramdegen{-1}{-1}(a)}{b}{\paramdegen{0}{-1}(b)}{} \\[1em]
                                 \comparisonEdge{b}{\paramdegen{-1}{-1}(a)}{\paramdegen{0}{0}(b)}{}}
-                            & \comparisonEdge{b}{b}{\connectdegen{0}{0}{}(b)}{}                                                                                                                                                                 \\[2.5em]
+                            & \comparisonEdge{b}{b}{\connectdegen{0}{0}{}(b)}{}                                                                                                                                                                    \\[2.5em]
     \makecell{$n=1$ \\ \comparisonSourceEdge{b}{c}{q}}
                             & \hspace*{3mm}\begin{tabular}{@{}cc@{}}
                                               & \comparisonTriangleRevL{\paramdegen{-1}{-1}(a)}{b}{c}{\paramdegen{0}{-1}(b)}{\paramdegen{0}{-1}(c)}{q}{\paramdegen{1}{-1}(q)}
-                                             \comparisonTriangle{c}{b}{\paramdegen{-1}{-1}(a)}{q}{\paramdegen{0}{-1}(c)}{\paramdegen{0}{0}(b)}{\paramdegen{1}{0}(q)}  \\
+                                             \comparisonTriangle{c}{b}{\paramdegen{-1}{-1}(a)}{q}{\paramdegen{0}{-1}(c)}{\paramdegen{0}{0}(b)}{\paramdegen{1}{0}(q)}          \\
                                              \multicolumn{2}{c}{\comparisonTriangleRevR{c}{\paramdegen{-1}{-1}(a)}{b}{\paramdegen{0}{0}(c)}{q}{\paramdegen{0}{0}(b)}{\paramdegen{1}{1}(q)}}
                                            \end{tabular}\hspace*{-3mm}
-\iffalse
-           ε₋₁a b 
-ε₋₁(b) = a 
-
-           b    ε₋₁a
-ε₀(b)  = a
-
-                  ε₋₁b   ε₋₁c q
-           ε₋₁a b      c 
-ε₋₁(q) = a            
-
-                  ε₀b    q    ε₋₁c
-           b ε₋₁a      c 
-ε₀(q)  = a            
-
-                  q      ε₀b  ε₀c
-           b c      ε₋₁a 
-ε₁(q)  = a            
-\fi
                             & \raisebox{-1.5mm}{%
                                 \comparisonTriangleConnect{b}{b}{c}{\connectdegen{0}{0}{}(b)}{q}{q}{\connectdegen{1}{0}{}(q)}\hspace{2mm}%
-                                \comparisonTriangle{c}{b}{c}{q}{\connectdegen{0}{0}{}(c)}{q}{\connectdegen{1}{1}{}(q)}}                                                                                                  \\
+                                \comparisonTriangle{c}{b}{c}{q}{\connectdegen{0}{0}{}(c)}{q}{\connectdegen{1}{1}{}(q)}}                                                                                              \\
     \midrule
-    \multicolumn{3}{c}{Binary case ($\nu=2$)}                                                                                                                                                                                                   \\[0.4em]
-                            & $\paramdegen{n}{i}$, $i\leq n$                                                                                                                & $\connectdegen{n}{i}{\alpha}$, $i<n$, $\alpha\in\{\LEFT,\RIGHT\}$ \\
+    \multicolumn{3}{c}{Binary case ($\nu=2$)}                                                                                                                                                                                                      \\[0.4em]
+                            & $\paramdegen{n}{i}$, $i\leq n$                                                                                                                   & $\connectdegen{n}{i}{\alpha}$, $i<n$, $\alpha\in\{\LEFT,\RIGHT\}$ \\
     \midrule
-    \makecell{$n=0$ \\ $b$} & \comparisonEdge{b}{b}{\paramdegen{0}{0}(b)}{}                                                                                                 & None                                                              \\[1em]
+    \makecell{$n=0$ \\ $b$} & \comparisonEdge{b}{b}{\paramdegen{0}{0}(b)}{}                                                                                                    & None                                                              \\[1em]
     \makecell{$n=1$ \\ \comparisonSourceEdge{b}{c}{q}}
-                            & \comparisonSquare{b}{c}{b}{c}{q}{\paramdegen{0}{0}(b)}{\paramdegen{0}{0}(c)}{q}{\paramdegen{1}{0}(q)}\hspace{2mm}                                                                                                 %
+                            & \comparisonSquare{b}{c}{b}{c}{q}{\paramdegen{0}{0}(b)}{\paramdegen{0}{0}(c)}{q}{\paramdegen{1}{0}(q)}\hspace{2mm}                                                                                                    %
     \comparisonSquare{b}{b}{c}{c}{\paramdegen{0}{0}(b)}{q}{q}{\paramdegen{0}{0}(c)}{\paramdegen{1}{1}(q)}
-                            & \comparisonSquare{b}{c}{c}{c}{q}{q}{\paramdegen{0}{0}(c)}{\paramdegen{0}{0}(c)}{\connectdegen{1}{0}{\LEFT}(q)}\hspace{2mm}                                                                                        %
-    \comparisonSquare{b}{b}{b}{c}{\paramdegen{0}{0}(b)}{\paramdegen{0}{0}(b)}{q}{q}{\connectdegen{1}{0}{\RIGHT}(q)}                                                                                                                             \\
+                            & \comparisonSquare{b}{c}{c}{c}{q}{q}{\paramdegen{0}{0}(c)}{\paramdegen{0}{0}(c)}{\connectdegen{1}{0}{\LEFT}(q)}\hspace{2mm}                                                                                           %
+    \comparisonSquare{b}{b}{b}{c}{\paramdegen{0}{0}(b)}{\paramdegen{0}{0}(b)}{q}{q}{\connectdegen{1}{0}{\RIGHT}(q)}                                                                                                                                \\
     \bottomrule
   \end{tabularx}
   \caption{Parametric and connecting degeneracies of $0$ and $1$-dimensional shapes in the unary and binary cases. Parametric degeneracies insert a new axis; connecting degeneracies duplicate an existing axis. In the unary case, where it matters, the axes -1, 0 and 1 go from the hidden $a$ to respectively the left, right and upper points. In the binary case, when axis 0 matters, it goes from left to right while axis 1 goes from top to bottom. The parametric degeneracy $\paramdegen{n}{i}(x)$ inserts axis $n-i$ (resp. $n-i-1$ if $\nu=1$) and lies on $x$ in the $\nu$ hyperplan(s) orthogonal to this axis. In every picture, the main arrow points to the hyperplan orthogonal to the last direction.}
@@ -647,7 +645,7 @@ The boundary of a degenerate cell contains a repeated layer at the inserted dire
     \cubePicture{\cubeSourceAxes}          & \cubePicture{\cubeSourceCell}                             &
     \cubePicture{\cubeSourceLayerFirst}    & \cubePicture{\cubeSourceLayerSecond}                      &
     ---                                    & \cubePicture{\cubeSourceLayerFirst\cubeSourceLayerSecond}
-                                          \\\addlinespace[0.7em]
+    \\\addlinespace[0.7em]
     \cubePicture{\cubeLastAxes}            & \cubePicture{\cubeLastCell}                               &
     \cubePicture{\cubeDegenLastLayerFirst} & \cubePicture{\cubeDegenLastLayerSecond}                   &
     \cubePicture{\cubeLastLayerThird}      &
@@ -656,12 +654,12 @@ The boundary of a degenerate cell contains a repeated layer at the inserted dire
     \cubePicture{\cubeMiddleLayerFirst}    & \cubePicture{\cubeMiddleLayerSecond}                      &
     \cubePicture{\cubeMiddleLayerThird}    &
     \cubePicture{\cubeMiddleLayerFirst\cubeMiddleLayerSecond\cubeMiddleLayerThird}
-                                          \\\addlinespace[0.7em]
+    \\\addlinespace[0.7em]
     \cubePicture{\cubeFirstAxes}           & \cubePicture{\cubeFirstCell}                              &
     \cubePicture{\cubeFirstLayerFirst}     & \cubePicture{\cubeFirstLayerSecond}                       &
     \cubePicture{\cubeFirstLayerThird}     &
     \cubePicture{\cubeFirstLayerFirst\cubeFirstLayerSecond\cubeFirstLayerThird}
-                                          \\    \bottomrule
+    \\    \bottomrule
   \end{tabularx}
   \endgroup
   \caption{Cubical degeneracies and their boundary layers, each consisting of two paintings, in the $n=2$ case. Below the original square $x$ that inhabits the full frame from the last column, the rows respectively insert directions $2$, $1$, and $0$, to respectively specify degeneracies $\varepsilon_0(x)$, $\varepsilon_1(x)$, and $\varepsilon_2(x)$ that inhabit full frames of dimension $3$ obtained by assembling layers as follows: green faces repeat the square, while blue and red faces are degeneracies in the lower dimension, shown with thicker lines and line-filled surfaces.}
