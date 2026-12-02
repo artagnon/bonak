@@ -23,21 +23,21 @@
 }
 
 \newcommand{\HexTopEdges}[3]{%
-  \draw[coh edge] (L) -- node[coh label,above left] {$#1$} (UL);
+  \draw[coh edge] (L) -- node[coh label,pos=.64,above left] {$#1$} (UL);
   \draw[coh edge] (UL) -- node[coh label,above] {$#2$} (UR);
-  \draw[coh edge] (UR) -- node[coh label,above right] {$#3$} (R);
+  \draw[coh edge] (UR) -- node[coh label,pos=.36,above right] {$#3$} (R);
 }
 
 \newcommand{\HexBottomEdges}[3]{%
-  \draw[coh edge] (L) -- node[coh label,below left] {$#1$} (LL);
+  \draw[coh edge] (L) -- node[coh label,pos=.64,below left] {$#1$} (LL);
   \draw[coh edge] (LL) -- node[coh label,below] {$#2$} (LR);
-  \draw[coh edge] (LR) -- node[coh label,below right] {$#3$} (R);
+  \draw[coh edge] (LR) -- node[coh label,pos=.36,below right] {$#3$} (R);
 }
 
 % Horizontal layout of the hexagon: the slanted edges span \HexSide,
 % the top and bottom edges \HexTop
-\newcommand{\HexSide}{2.8}
-\newcommand{\HexTop}{5.0}
+\newcommand{\HexSide}{2.4}
+\newcommand{\HexTop}{5.8}
 \newcommand{\HexTermCohDiagram}[8]{%
   \begin{tikzpicture}[y=0.85cm]
     \node[coh term] (L) at (0,0) {$#1$};
