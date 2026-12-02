@@ -363,17 +363,18 @@
 \end{abstract}
 
 \section{Introduction}
-Semi--simplicial sets and semi--cubical sets are commonly defined as presheaves from the semi--simplicial and semi--cubical categories respectively~\cite{rourkesanderson71}, termed in our previous work~\cite{hr25} as the \emph{fibred} approach. There, we exploit the observation that semi--simplicial and semi--cubical sets are naturally unary and binary cases of iterated parametricity~\cite{hr25} to propose a common generalisation of semi--simplicial and semi--cubical sets called $\nu$-sets, which, additionally, adopts an \emph{indexed} approach~\cite{hr25}, relying on the \emph{fibred-indexed correspondence}. That this indexed construction is equivalent to the fibred one is proved in~\cite{Laroche26}.
+Semi--simplicial sets and semi--cubical sets are commonly defined as presheaves from the semi--simplicial and semi--cubical categories respectively~\cite{rourkesanderson71}, termed in our previous work~\cite{hr25} as the \emph{fibred} approach. There, we exploit the observation that semi--simplicial and semi--cubical sets are naturally unary and binary cases of iterated parametricity~\cite{hr25} to propose a common generalisation called $\nu$-sets, which, following a suggestion made at the Univalent Foundations year~\cite{UFwiki2012}, we then define in \emph{indexed} form (reminded in Section~\ref{sec:faces}). Relying on the \emph{fibred-indexed correspondence}, this indexed construction is shown equivalent to the fibred one~\cite{Laroche26}.
 
-In this paper, we extend the construction with operations that insert a new coordinate axis: the usual cubical degeneracies in the binary case and their unary analogue~\cite{bernardy15,bernardy12}. The coherence conditions we use to complete our construction makes explicit the ones outlined in Grandis--Mauri~\cite{grandis03}. Our work includes a mechanically-checked formalisation in Rocq, and a proof of equivalence with Grandis--Mauri's definition of cubical sets with degeneracies.
+In this paper, we extend $\nu$-sets in indexed form with operations that insert a new coordinate axis: the usual cubical degeneracies in the binary case and their unary analogue~\cite{bernardy15,bernardy12} (see Sections~\ref{sec:fibred-nu-sets} and~\ref{sec:dgn-flavors}). As degeneracies are not decidable in the general case~\cite{Bezem201586}, we do not try to add them freely and instead specify their existence (see Section~\ref{sec:fibred-indexed}). Our indexed specification of degeneracies relies on a recursive definition of the boundary of degeneracies (see Section~\ref{sec:dgn-construction}) which requires refinements of the cubical coherence conditions outlined in Grandis--Mauri~\cite{grandis03} (see Section~\ref{sec:coherences}). Constructing $\nu$-sets in indexed form required to justify an hexagonal 2-dimensional coherence about compositions of face coherence proofs~\cite{hr25}. In the presence of degeneracies, we show that seven other hexagonal 2-dimensional coherences and four square coherences have to be justified (see Appendix~\ref{app:coh2} as well as Section~\ref{sec:last-direction} for the case of a degeneracy only in the last direction). Our work includes a mechanically-checked formalisation in Rocq\!\!\href{https://github.com/artagnon/bonak/tree/master/theories/%CE%BDSet/%CE%BDDgnSet.v}{\linkicon}, and a proof of equivalence with a definition of $\nu$-sets based on Grandis--Mauri's definition of cubical sets with degeneracies\!\!\href{https://github.com/artagnon/bonak/tree/master/theories/Equiv/Dgn}{\linkicon}.
 
-Large language models (LLMs) were used to assist with \LaTeX{} markup, editing TikZ diagrams, and proofreading; they were not used in the main formalisation of the indexed degeneracy construction. The indexed--fibred correspondence for $\nu$--sets was initially developed in Agda~\cite{Laroche26}; its port to Rocq and its extension to $\nu$--sets with degeneracies were developed with LLM assistance. Specifically, the contributions of the third author, Alice Laroche, did not use LLMs.
+\textbf{Use of AI.} Large language models (LLMs) were used to assist with \LaTeX{} markup, editing TikZ diagrams, and proofreading; they were not used in the main formalisation of the indexed degeneracy construction. The indexed--fibred correspondence for $\nu$--sets was initially developed in Agda without LLM assistance~\cite{Laroche26} but its port to Rocq and its extension to $\nu$--sets with degeneracies were developed with LLM assistance. Specifically, the contributions of the third author, Alice Laroche, did not use LLMs.
 
 \newcommand{\LEFT}{-}
 \newcommand{\RIGHT}{+}
 
 \section{Preliminaries}
 \subsection{Fibred \texorpdfstring{$\nu$}{nu}-sets}
+\label{sec:fibred-nu-sets}
 The categories of augmented semi--simplices and semi--cubes can both be seen as free monoidal categories over natural numbers generated either by elementary faces $\partial_i$ in the augmented semi-simplicial case~\cite{grandis01} or $\partial_i^+$ and $\partial_i^-$ in the semi-cubical case~\cite{grandis03,buchholtz17}. Alternatively, morphisms from $p$ to $n$ in these categories can be represented respectively as inclusions\footnote{equivalently, as monotone injections, i.e. strictly monotone functions from $[1;p]$ to $[1;n]$~\cite{maclane1998categories}} of $\{0\}^p$ to $\{0\}^n$ or as inclusions of $\{\LEFT,\RIGHT\}^p$ in $\{\LEFT,\RIGHT\}^n$~\cite{Fahrenberg_2024}. The definitions of categories of augmented semi-simplices and semi-cubes can thus be seen as only differing in arity $\nu$, used as the face label: the unary case uses a single label, and the binary case uses two labels. In particular, the resulting unified view was advocated in Moeneclaey~\cite{moeneclaey22phd} in connection with Reynolds' unary and binary parametricity~\cite{bernardy15, reynolds83}. We call $\nu$--semi-shape category the so-generalised category.
 
 \begin{definition}[$\hexagon$, \cite{hr25}]
@@ -498,6 +499,7 @@ In Table~\ref{tab:dgn-flavors}, dimensions start at $-1$ in the unary case and a
 \end{table}
 
 \subsection{Fibred-indexed correspondence}
+\label{sec:fibred-indexed}
 
 We now work in dependent type theory. A type $A$ is an \emph{h--set} if, for any $x,y:A$ and any two proofs $p,q:x=y$, we have $p=q$. Thus equality between elements of $A$ is proof-irrelevant: this is the uniqueness of identity proofs property for $A$ ($\UIP$). We write $\HSet$ for the universe of h--sets.
 
@@ -632,6 +634,7 @@ Restriction corresponds to taking a face. The operation $\restrf[n][p][][q][\alp
 \section{Our construction}
 \label{sec:construction}
 \subsection{Construction of degeneracies}
+\label{sec:dgn-construction}
 The boundary of a degenerate cell contains a repeated layer at the inserted direction, together with degeneracies of the original faces. This suggests building the boundary layer by layer, inserting the repeated layer when the prefix reaches the chosen direction. Figure~\ref{fig:degeneracy-layers} illustrates the three insertion positions for a square, showing the separate layers and their assembled full frame.
 
 \begin{figure}[tbp]
