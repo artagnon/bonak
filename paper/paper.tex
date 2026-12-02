@@ -373,7 +373,7 @@ Large language models (LLMs) were used to assist with \LaTeX{} markup, editing T
 \newcommand{\RIGHT}{+}
 
 \section{Preliminaries}
-\subsection{\texorpdfstring{$\nu$}{nu}-sets}
+\subsection{Fibred \texorpdfstring{$\nu$}{nu}-sets}
 The categories of augmented semi--simplices and semi--cubes can both be seen as free monoidal categories over natural numbers generated either by elementary faces $\partial_i$ in the augmented semi-simplicial case~\cite{grandis01} or $\partial_i^+$ and $\partial_i^-$ in the semi-cubical case~\cite{grandis03,buchholtz17}. Alternatively, morphisms from $p$ to $n$ in these categories can be represented respectively as inclusions\footnote{equivalently, as monotone injections, i.e. strictly monotone functions from $[1;p]$ to $[1;n]$~\cite{maclane1998categories}} of $\{0\}^p$ to $\{0\}^n$ or as inclusions of $\{\LEFT,\RIGHT\}^p$ in $\{\LEFT,\RIGHT\}^n$~\cite{Fahrenberg_2024}. The definitions of categories of augmented semi-simplices and semi-cubes can thus be seen as only differing in arity $\nu$, used as the face label: the unary case uses a single label, and the binary case uses two labels. In particular, the resulting unified view was advocated in Moeneclaey~\cite{moeneclaey22phd} in connection with Reynolds' unary and binary parametricity~\cite{bernardy15, reynolds83}. We call $\nu$--semi-shape category the so-generalised category.
 
 \begin{definition}[$\hexagon$, \cite{hr25}]
@@ -575,8 +575,6 @@ We extend this correspondence to $\nu$--sets with parametric degeneracies. Figur
 \end{equation*}
 The indexed structure on the right, including both the underlying $\nu$--set and its degeneracy data, is constructed in Section~\ref{sec:construction}. Both equivalences factor through the presentations by face maps, and by face and degeneracy maps with their identities, respectively.
 
-\section{Our construction}
-\label{sec:construction}
 \subsection{\texorpdfstring{Indexed $\nu$--sets}{Indexed nu-sets}}
 \label{sec:faces}
 
@@ -603,7 +601,7 @@ Figure~\ref{fig:cube-prefixes} illustrates the prefixes for $n=3$ and $\nu=2$. T
   \label{fig:cube-prefixes}
 \end{figure}
 
-    Restriction corresponds to taking a face. The operation $\restrf[n][p][][q][\alpha]$ maps a frame in $\framep[n+1][p]$ to one in $\framep[n][p]$. Its relative index $q\leq k$ denotes direction $p+q$, and $\alpha\in\nu$ selects a face in that direction. The corresponding layer and painting operations are written $\restrl$ and $\restrp$; a painting restriction includes the restriction of its indexing frame. Each component of a layer is a lower--dimensional painting over a suitable restricted frame.
+Restriction corresponds to taking a face. The operation $\restrf[n][p][][q][\alpha]$ maps a frame in $\framep[n+1][p]$ to one in $\framep[n][p]$. Its relative index $q\leq k$ denotes direction $p+q$, and $\alpha\in\nu$ selects a face in that direction. The corresponding layer and painting operations are written $\restrl$ and $\restrp$; a painting restriction includes the restriction of its indexing frame. Each component of a layer is a lower--dimensional painting over a suitable restricted frame.
 
 \newsavebox{\archrestrbox}
 \sbox{\archrestrbox}{\input{figures/architecture-restr.tex}}
@@ -619,7 +617,7 @@ Figure~\ref{fig:cube-prefixes} illustrates the prefixes for $n=3$ and $\nu=2$. T
 
     Figure~\ref{fig:arch-restr} displays this recursive decomposition. Arrows run from an input to the row that uses it; dashed arrows bring in painting operations from the preceding dimension. The boxes show the principal components of the defining terms, with arguments implicit. Inequality rows give the domains of the named operations and coherences; all direction indices are nonnegative. Recursive calls instantiate these bounds at the shifted indices shown in the tables.
 
-We write $\unitpoint$ for the unique inhabitant of a unit type. For an equality $e:x=y$ and $u:P(x)$, we write $\mathsf{rew}(e,u):P(y)$ for transport along $e$. In each layer box, the rows labelled $e$ and $u$ identify the equality and the painting transported by the displayed function. In the restriction layer, the equality is $\relRestrRestr$ on frames. It makes the preceding--dimensional painting restriction have the required type, whose proof is described in Section~\ref{sec:coherences}.
+    We write $\unitpoint$ for the unique inhabitant of a unit type. For an equality $e:x=y$ and $u:P(x)$, we write $\mathsf{rew}(e,u):P(y)$ for transport along $e$. In each layer box, the rows labelled $e$ and $u$ identify the equality and the painting transported by the displayed function. In the restriction layer, the equality is $\relRestrRestr$ on frames. It makes the preceding--dimensional painting restriction have the required type, whose proof is described in Section~\ref{sec:coherences}.
 
 
   \end{internallinenumbers}
@@ -631,6 +629,8 @@ We write $\unitpoint$ for the unique inhabitant of a unit type. For an equality 
 \end{minipage}
 \par\linenumbers\smallskip
 
+\section{Our construction}
+\label{sec:construction}
 \subsection{Construction of degeneracies}
 The boundary of a degenerate cell contains a repeated layer at the inserted direction, together with degeneracies of the original faces. This suggests building the boundary layer by layer, inserting the repeated layer when the prefix reaches the chosen direction. Figure~\ref{fig:degeneracy-layers} illustrates the three insertion positions for a square, showing the separate layers and their assembled full frame.
 
