@@ -1,0 +1,42 @@
+Comparing the formalisation of semi-simplicial and semi-cubical sets in indexed form ?
+Formalising semi-simplicial and semi-cubical sets in indexed form ?
+Formalising parametricity-based semi-simplicial and semi-cubical sets in indexed form ?
+
+Introduction, overview
+- indexed vs fibred semi-simplicial and semi-cubical sets
+- presentation matters (different presentations of the "matching object")
+  - composition-based: relatively simple
+  - d_i-based: relies on combinatorics
+  - n-ary parametricity-based -> closely follows the structure of homotopy type theory
+
+The iterated n-ary parametricity implementation in indexed form
+- reminding the short definition / or Agda
+- the "mathematical" termination argument
+- how to implement the recursion (guard, recursion)
+  - Alice's formulation in Agda needing "only" a big recursion but eq-types
+  - MSCS formulation with equations
+  - new Rocq formulation with only definitions
+  - Valerii's formulation in Agda with "n=p+k" and 2 rewrite
+  - issue without "n=p+k"
+- other logical issues
+  - n-ary as function (needs FunExt... but discuss FunExt on finite types with eta) or as tuple (needs recursion)
+    -> a modular definition
+  - presence of Strict Prop helps
+  - coinductive vs inverse limits (Agda/Rocq vs Lean)
+  - definitional equality of sigma-types matter (Cubical Agda, Narya) and even more in 1-groupoid
+- other implementation issues
+  - inference of implicit arguments
+  - folding of fixpoints
+  - without patches, Rocq took 8h for 1-groupoid
+  - definitional equality for equality of ∑-types in Agda
+  - (univalence vs equality in Prop)
+
+Type-theoretic features discussed
+- guard/recursion
+- sprop
+- definitional sigma-types
+- coinductive
+
+
+
+
