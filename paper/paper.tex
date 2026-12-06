@@ -328,47 +328,15 @@ Equations specifying $\nu$-sets in indexed form were given, and the well-founded
 
 We recall from the previous work how to formally define a type characterising the sequences $E_0, E_1, \ldots$. The type theory we consider is with $\Sigma$ and $\Pi$ types, Martin-L\"of identity type $=$, universes $U_m$, a unit type $\unittype$, natural numbers, a definitionally proof-irrelevant inequality on natural numbers, streams, and function extensionality. The non-dependent variants of $\Pi$ and $\Sigma$ are written $\rightarrow$ and $\times$ respectively. If $e$ is a proof of $x=y$ and $p$ a proof, we write $\overrightarrow{e}{p}$ for substituting $x$ with $y$ in the statement proved by $p$. The canonical inhabitant of $\unittype$ is written $\kstar$, and the subuniverse of types $T : U_m$ satisfying $\UIP : \Pi xy : T. \Pi pq : x = y. p = q$ is written $\HSet[m]$. The definitional proof-irrelevance of inequality is a priori not essential, and could be replaced with propositional proof-irrelevance up to a few extra transports. Our use of function extensionality comes from representing $n$-tuples as functions, and could be avoided by representing $n$-tuples as lists.
 
-Let us sketch how to define iterated parametricity in indexed form for arity $\nu$. The dependency of $E_{n+1}$ into all $E_p$ for $p \leq n$ makes the family $E$ a \emph{very dependent function}~\cite{Hickey96}. The standard way to express it is as a stream whose $(n+1)$-th element $E_{n+1}$ is dependent on the bundle of all previous elements of the stream. We write $\Xto{m}{n}$ for the bundle of all $E_0, \ldots, E_{n-1}$, and we write $\Xfrom{m}{n}{(D)}$ for the residual stream $E_{n}, E_{n+1}, \ldots$, which is dependent on the bundle $E:\Xto{m}{n}$ of previous $E_0, \ldots, E_{n-1}$. The type of $E_n$, also dependent on a bundle $D:\Xto{m}{n}$, is denoted $\Xcomp{m}{n}[D=\D]$, as shown on tables~\ref{tab:coind} and~\ref{tab:core}. When $n = 0$, $\Xto{m}{0}$ is degenerated, and reduced to $\unittype$. Then, $\Xfrom{m}{0}{(\kstar)}$ represents the type of the full stream.
+Let us sketch how to define iterated parametricity in indexed form for arity $\nu$. The dependency of $E_{n+1}$ into all $E_p$ for $p \leq n$ makes the family $E$ a \emph{very dependent function}~\cite{Hickey96}. The standard way to express it is as a stream whose $(n+1)$-th element $E_{n+1}$ is dependent on the bundle of all previous elements of the stream. We write $\Xto{m}{n}$ for the bundle of all $E_0, \ldots, E_{n-1}$, and we write $\Xfrom{m}{n}{(D)}$ for the residual stream $E_{n}, E_{n+1}, \ldots$, which is dependent on the bundle $E:\Xto{m}{n}$ of previous $E_0, \ldots, E_{n-1}$. The type of $E_n$, also dependent on a bundle $D:\Xto{m}{n}$, is denoted $\Xcomp{m}{n}[D=\D]$. When $n = 0$, $\Xto{m}{0}$ is degenerated, and reduced to $\unittype$. Then, $\Xfrom{m}{0}{(\kstar)}$ represents the type of the full stream.
 
-The type $\Xcomp{m}{n}[D={E_0,\ldots,E_{n-1}}]$ of $E_n$ represents a family. It can be canonically presented into a form $\fullframe(E_0,\ldots,E_{n-1}) \rightarrow \HSet$ where $\fullframe$ collects all the dependencies of $E_n$. It is recursively defined in table~\ref{tab:frames}, using $\framep$, $\layer$ and $\painting$. A $\fullframe$ describes a boundary of a standard form (simplex, cube), which we decompose into $n$ $\layer$, one per dimension, each of them made of $\nu$ $\painting$, where a $\painting$ corresponds to a filled frame. Notice that the type $\layer$ relies on an operator of frame restriction $\restrf$ which is defined in table~\ref{tab:faces} for any $\epsilon$ ranging between $1$ and $\nu$, and this restriction operator is in turn defined using $\restrl$ and $\restrp$.
-
-\def\lab{tab:coind}
-\input{tab-coind.tex}
-
-% For just the second table, keep the universe letter in fullframe
-\renewcommandx{\fullframe}[3][1,2,3]{\prim{fullframe}[#1][#2][][][#3]}
-
-\def\lab{tab:core}
-\input{tab-core.tex}
-
-\def\lab{tab:frames}
-\input{tab-frames.tex}
-
-% The third table mentions cohframe; keep ε, ω in this instance
-\renewcommandx{\cohf}[9][1,2,3,4,5,6,7,8,9]{\coh{frame}[][#2][#3][][][#6,#7][#8][#9]}
-
-\def\lab{tab:faces}
-\input{tab-faces-ett.tex}
-
-% Restriction for frame, layer, and painting
-% Drop just the universe letter for the coh table
-\renewcommandx{\restrf}[7][1,2,3,4,5,6,7]{\restr{frame}[][#2][#3][#4][#5][#6][#7]}
-\renewcommandx{\restrl}[7][1,2,3,4,5,6,7]{\restr{layer}[][#2][#3][#4][#5][#6][#7]}
-\renewcommandx{\restrp}[7][1,2,3,4,5,6,7]{\restr{painting}[][#2][#3][#4][#5][#6][#7]}
-
-% Coherence conditions for frame, layer, and painting
-\renewcommandx{\cohf}[9][1,2,3,4,5,6,7,8,9]{\coh{frame}[][#2][#3][#4][#5][#6,#7][#8][#9]}
-\renewcommandx{\cohl}[9][1,2,3,4,5,6,7,8,9]{\coh{layer}[][#2][#3][#4][#5][#6,#7][#8][#9]}
-\renewcommandx{\cohp}[9][1,2,3,4,5,6,7,8,9]{\coh{painting}[][#2][#3][#4][#5][#6,#7][#8][#9]}
-
-\def\lab{tab:coh}
-\input{tab-coh-ett.tex}
+The type $\Xcomp{m}{n}[D={E_0,\ldots,E_{n-1}}]$ of $E_n$ represents a family. It can be canonically presented into a form $\fullframe(E_0,\ldots,E_{n-1}) \rightarrow \HSet$ where $\fullframe$ collects all the dependencies of $E_n$. It is recursively defined, using $\framep$, $\layer$ and $\painting$. A $\fullframe$ describes a boundary of a standard form (simplex, cube), which we decompose into $n$ $\layer$, one per dimension, each of them made of $\nu$ $\painting$, where a $\painting$ corresponds to a filled frame. Notice that the type $\layer$ relies on an operator of frame restriction $\restrf$ which is defined for any $\epsilon$ ranging between $1$ and $\nu$, and this restriction operator is in turn defined using $\restrl$ and $\restrp$.
 
 \renewcommandx{\cohf}{\coh{frame}[][][][][][][][]}
 \renewcommandx{\cohl}{\coh{layer}[][][][][][][][]}
 \renewcommandx{\cohp}{\coh{painting}[][][][][][][][]}
 
-The definition of $\restrl$ relies on an equality expressing the commutation of the composition of two $\restrf$. The proof of this commutation is made explicit~\footnote{We however omit type conversions in the tables, as if working in extensional type theory. For instance, $\cohf$ is implicitly used in the definition of $\restrl$. For details on where coherence proofs are used, see~\cite{hr25}.} in table~\ref{tab:coh}. It is by recursion on the structure of $\framep$, $\layer$, and $\painting$. This is what $\cohf$ does using the proofs $\cohl$ and $\cohp$. Note that for a fixed $n$, the coherence conditions evaluate to a reflexivity proof, so that the construction builds an effective sequence of types not mentioning coherences anymore.
+The definition of $\restrl$ relies on an equality expressing the commutation of the composition of two $\restrf$. The proof of this commutation is made explicit~\footnote{We however omit type conversions in the tables, as if working in extensional type theory. For instance, $\cohf$ is implicitly used in the definition of $\restrl$. For details on where coherence proofs are used, see~\cite{hr25}.}. It is by recursion on the structure of $\framep$, $\layer$, and $\painting$. This is what $\cohf$ does using the proofs $\cohl$ and $\cohp$. Note that for a fixed $n$, the coherence conditions evaluate to a reflexivity proof, so that the construction builds an effective sequence of types not mentioning coherences anymore.
 
 \renewcommandx{\framep}[2][1,2]{\prim{frame}[][#1][#2][][]}
 \renewcommandx{\layer}[2][1,2]{\prim{layer}[][#1][#2][][]}
@@ -382,7 +350,7 @@ The definition of $\restrl$ relies on an equality expressing the commutation of 
 
 \section{Analysis of the recursive structure of iterated parametricity in indexed form\label{sec:detailed-construction}}
 
-The well-foundedness of the construction of tables~\ref{tab:coind} to~\ref{tab:coh}, was justified in the previous work by induction on a large structure involving equational reasoning. We show instead in this paper that equational reasoning can be avoided, and that it is enough to build by induction on $n$ the following structure:
+The well-foundedness of the construction was justified in the previous work by induction on a large structure involving equational reasoning. We show instead in this paper that equational reasoning can be avoided, and that it is enough to build by induction on $n$ the following structure:
 
 \begin{equation*}
   \smfontsize
