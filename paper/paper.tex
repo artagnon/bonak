@@ -241,23 +241,23 @@ The internalisation of parametricity in unary indexed form was studied in~\cite{
 \begin{table}[H]
   \begin{tabularx}{\linewidth}{cYcYYc}
     \toprule
-    \makecell{arity}  & \makecell{style}   & \makecell{iteration}    & \makecell{relevance}        & \makecell{logical structure}   \\
+    \makecell{arity}  & \makecell{style}   & \makecell{iteration}    & \makecell{relevance}        & \makecell{logical structure}                             \\
     \midrule
-    \makecell{unary}  & \makecell{indexed} & \makecell{non-iterated} & \makecell{proof-irrelevant} & \makecell{predicate}           \\
-                      &                    & \makecell{non-iterated} & \makecell{relevant}         & \makecell{family}              \\
-                      &                    & \makecell{iterated}     & \makecell{relevant}         & \makecell{\emph{this work}}    \\
+    \makecell{unary}  & \makecell{indexed} & \makecell{non-iterated} & \makecell{proof-irrelevant} & \makecell{predicate}                                     \\
+                      &                    & \makecell{non-iterated} & \makecell{relevant}         & \makecell{family}                                        \\
+                      &                    & \makecell{iterated}     & \makecell{relevant}         & \makecell{\emph{this work}}                              \\
     \midrule
-                      & \makecell{fibred}  & \makecell{non-iterated} & \makecell{proof-irrelevant} & \makecell{subobject}           \\
-                      &                    & \makecell{non-iterated} & \makecell{relevant}         & \makecell{fibration}           \\
+                      & \makecell{fibred}  & \makecell{non-iterated} & \makecell{proof-irrelevant} & \makecell{subobject}                                     \\
+                      &                    & \makecell{non-iterated} & \makecell{relevant}         & \makecell{fibration}                                     \\
                       &                    & \makecell{iterated}     & \makecell{relevant}         & \makecell{augmented            \\ semi-simplicial set}   \\
     \midrule
-    \makecell{binary} & \makecell{indexed} & \makecell{non-iterated} & \makecell{proof-irrelevant} & \makecell{relation}            \\
-                      &                    & \makecell{non-iterated} & \makecell{relevant}         & \makecell{correspondence}      \\
-                      &                    & \makecell{iterated}     & \makecell{relevant}         & \makecell{\emph{this work}}    \\
+    \makecell{binary} & \makecell{indexed} & \makecell{non-iterated} & \makecell{proof-irrelevant} & \makecell{relation}                                      \\
+                      &                    & \makecell{non-iterated} & \makecell{relevant}         & \makecell{correspondence}                                \\
+                      &                    & \makecell{iterated}     & \makecell{relevant}         & \makecell{\emph{this work}}                              \\
     \midrule
-                      & \makecell{fibred}  & \makecell{non-iterated} & \makecell{proof-irrelevant} & \makecell{fibred relation}     \\
-                      &                    & \makecell{non-iterated} & \makecell{relevant}         & span                         & \\
-                      &                    & \makecell{iterated}     & \makecell{relevant}         & \makecell{semi-cubical set}    \\
+                      & \makecell{fibred}  & \makecell{non-iterated} & \makecell{proof-irrelevant} & \makecell{fibred relation}                               \\
+                      &                    & \makecell{non-iterated} & \makecell{relevant}         & span                                                   & \\
+                      &                    & \makecell{iterated}     & \makecell{relevant}         & \makecell{semi-cubical set}                              \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -428,10 +428,10 @@ Using this recursive definition of $\framep[n+1][\lbrack 0,p \rbrack]$ and $\res
     \painting[n][p] & : & \framep[n][p] \rightarrow \HSet                   \\
     \restrf[n][p]   & : & \Pi q \leq n-p.\, \Pi \epsilon.\, \framep[n+1][p]
     \left(\begin{array}{l}
-              \framep[n][\lbrack 0,p-1 \rbrack]   \\
-              \painting[n][\lbrack 0,p-1 \rbrack] \\
-              \restrf[n][\lbrack 0,p-1 \rbrack]   \\
-            \end{array}\right)
+            \framep[n][\lbrack 0,p-1 \rbrack]   \\
+            \painting[n][\lbrack 0,p-1 \rbrack] \\
+            \restrf[n][\lbrack 0,p-1 \rbrack]   \\
+          \end{array}\right)
     \rightarrow \framep[n][p]                                               \\
   \end{array}
 \end{equation*}
@@ -443,10 +443,10 @@ This can be reformulated using sequences for appropriate definitions of $\framet
     \painting[n][\lbrack 0,p \rbrack] & : & \paintingtype[n][\lbrack 0,p \rbrack](\framep[n][\lbrack 0,p \rbrack]) \\
     \restrf[n][\lbrack 0,p \rbrack]   & : & \restrftype[n][\lbrack 0,p \rbrack]
     \left(\begin{array}{l}
-              \framep[n][\lbrack 0,p-1 \rbrack]   \\
-              \painting[n][\lbrack 0,p-1 \rbrack] \\
-              \restrf[n][\lbrack 0,p-1 \rbrack]   \\
-            \end{array}\right)                                                                      \\
+            \framep[n][\lbrack 0,p-1 \rbrack]   \\
+            \painting[n][\lbrack 0,p-1 \rbrack] \\
+            \restrf[n][\lbrack 0,p-1 \rbrack]   \\
+          \end{array}\right)                                                                    \\
   \end{array}
 \end{equation*}
 
@@ -508,80 +508,80 @@ Once a $\deps: \depstype$ is assumed, we freely refer to $\framep$, $\painting$,
 \begin{equation*}
   \smfontsize
   \begin{array}{llcl}
-    \depstype[n][\lbrack 0,p-1 \rbrack]    &        & \defeq                               &
+    \depstype[n][\lbrack 0,p-1 \rbrack]      &        & \defeq                               &
     \left(\begin{array}{lll}
-              \framep[n][\lbrack 0,p-1 \rbrack]   & : & \frametype[n][\lbrack 0,p-1 \rbrack]    \\
-              \painting[n][\lbrack 0,p-1 \rbrack] & : & \paintingtype[n][\lbrack 0,p-1 \rbrack]
-              (\framep[n][\lbrack 0,p-1 \rbrack])                                               \\
-              \restrf[n][\lbrack 0,p-1 \rbrack]   & : & \restrftype[n][\lbrack 0,p-1 \rbrack]
-              \left(\begin{array}{l}
-                  \framep[n][\lbrack 0,p-1 \rbrack]   \\
-                  \painting[n][\lbrack 0,p-1 \rbrack] \\
-                \end{array}\right)                                         \\
-            \end{array}\right)  \\
-    \framep[n+1][\lbrack 0,p \rbrack]      &
-    \deps[n][\lbrack 0,p-1 \rbrack]        & :      & \frametype[n+1][\lbrack 0,p \rbrack]   \\
-    \framep[n+1][\lbrack 0,0 \rbrack]      &
-    \deps[n]                               & \defeq & (\unitpoint,\unittype)                 \\
-    \framep[n+1][\lbrack 0,p+1 \rbrack]    &
-    \deps[n][\lbrack 0,p \rbrack]          & \defeq &
+            \framep[n][\lbrack 0,p-1 \rbrack]   & : & \frametype[n][\lbrack 0,p-1 \rbrack]    \\
+            \painting[n][\lbrack 0,p-1 \rbrack] & : & \paintingtype[n][\lbrack 0,p-1 \rbrack]
+            (\framep[n][\lbrack 0,p-1 \rbrack])                                               \\
+            \restrf[n][\lbrack 0,p-1 \rbrack]   & : & \restrftype[n][\lbrack 0,p-1 \rbrack]
+            \left(\begin{array}{l}
+                    \framep[n][\lbrack 0,p-1 \rbrack]   \\
+                    \painting[n][\lbrack 0,p-1 \rbrack] \\
+                  \end{array}\right)                                       \\
+          \end{array}\right)  \\
+    \framep[n+1][\lbrack 0,p \rbrack]        &
+    \deps[n][\lbrack 0,p-1 \rbrack]          & :      & \frametype[n+1][\lbrack 0,p \rbrack]   \\
+    \framep[n+1][\lbrack 0,0 \rbrack]        &
+    \deps[n]                                 & \defeq & (\unitpoint,\unittype)                 \\
+    \framep[n+1][\lbrack 0,p+1 \rbrack]      &
+    \deps[n][\lbrack 0,p \rbrack]            & \defeq &
     \left(\begin{array}{l}
-              \framep[n+1][\lbrack 0,p \rbrack]
-              (\deps[n][\lbrack 0,p-1 \rbrack]), \\
-              \Sigma d:\framep[n+1][p]
-              (\deps[n][\lbrack 0,p-1 \rbrack]).
-              \, \layer[n][p]
-              (\deps[n][\lbrack 0,p \rbrack])
-              (d)                                \\
-            \end{array}\right)                                                 \\
-    \restrftype[n][\lbrack 0,p-1 \rbrack]  &
+            \framep[n+1][\lbrack 0,p \rbrack]
+            (\deps[n][\lbrack 0,p-1 \rbrack]), \\
+            \Sigma d:\framep[n+1][p]
+            (\deps[n][\lbrack 0,p-1 \rbrack]).
+            \, \layer[n][p]
+            (\deps[n][\lbrack 0,p \rbrack])
+            (d)                                \\
+          \end{array}\right)                                                 \\
+    \restrftype[n][\lbrack 0,p-1 \rbrack]    &
     \left(\begin{array}{l}
-              \framep[n][\lbrack 0,p-1 \rbrack]   \\
-              \painting[n][\lbrack 0,p-1 \rbrack] \\
-            \end{array}\right) & :      & \HSet                                                \\
-    \restrftype[n]                         &
+            \framep[n][\lbrack 0,p-1 \rbrack]   \\
+            \painting[n][\lbrack 0,p-1 \rbrack] \\
+          \end{array}\right) & :      & \HSet                                                \\
+    \restrftype[n]                           &
     \left(\begin{array}{l}
-              \unitpoint \\
-              \unitpoint \\
-            \end{array}\right)                 & \defeq &
-    \unittype                                                                                \\
-    \restrftype[n][\lbrack 0,p \rbrack]    &
+            \unitpoint \\
+            \unitpoint \\
+          \end{array}\right)                   & \defeq &
+    \unittype                                                                                  \\
+    \restrftype[n][\lbrack 0,p \rbrack]      &
     \left(\begin{array}{l}
-              \framep[n][\lbrack 0,p \rbrack]   \\
-              \painting[n][\lbrack 0,p \rbrack] \\
-            \end{array}\right)   & \defeq &
+            \framep[n][\lbrack 0,p \rbrack]   \\
+            \painting[n][\lbrack 0,p \rbrack] \\
+          \end{array}\right)   & \defeq &
     \left\{\begin{array}{l}
              \Sigma \restrf[n][\lbrack 0,p-1 \rbrack]
              :\restrftype[n][\lbrack 0,p-1 \rbrack]
              \left(\begin{array}{l}
-                \framep[n][\lbrack 0,p-1 \rbrack]   \\
-                \painting[n][\lbrack 0,p-1 \rbrack] \\
-              \end{array}\right).         \\
+                     \framep[n][\lbrack 0,p-1 \rbrack]   \\
+                     \painting[n][\lbrack 0,p-1 \rbrack] \\
+                   \end{array}\right).         \\
              \Pi q \leq n-p.\,\Pi \epsilon.                      \\
              \framep[n+1][p]
              \left(\begin{array}{l}
-                \framep[n][\lbrack 0,p-1 \rbrack]   \\
-                \painting[n][\lbrack 0,p-1 \rbrack] \\
-                \restrf[n+1][\lbrack 0,p-1 \rbrack] \\
-              \end{array}\right) \rightarrow  \framep[n][p] \\
-           \end{array}\right.                \\
-    \layertype[n][p]                       &
+                     \framep[n][\lbrack 0,p-1 \rbrack]   \\
+                     \painting[n][\lbrack 0,p-1 \rbrack] \\
+                     \restrf[n+1][\lbrack 0,p-1 \rbrack] \\
+                   \end{array}\right) \rightarrow  \framep[n][p] \\
+           \end{array}\right.                               \\
+    \layertype[n][p]                         &
     \deps[n][\lbrack 0,p \rbrack]
-                                           & :      & \HSet                                  \\
-    \layertype[n][p]                       &
+                                             & :      & \HSet                                  \\
+    \layertype[n][p]                         &
     \deps[n][\lbrack 0,p \rbrack]
-                                           & \defeq & \framep[n+1][p]
+                                             & \defeq & \framep[n+1][p]
     (\deps[n][\lbrack 0,p-1 \rbrack])
-    \rightarrow \HSet                                                                        \\
-    \layer[n][p]                           &
+    \rightarrow \HSet                                                                          \\
+    \layer[n][p]                             &
     \deps[n][\lbrack 0,p \rbrack]
-                                           & :      & \layertype[n][p]
+                                             & :      & \layertype[n][p]
     (\deps[n][\lbrack 0,p \rbrack])
     \\
-    \layer[n][p]                           &
+    \layer[n][p]                             &
     \deps[n][\lbrack 0,p \rbrack]
-                                           & \defeq &
-    \lambda d.\, \Pi\epsilon.\,\painting[n][p](\restrf[n][p][0][\epsilon](d))                \\
+                                             & \defeq &
+    \lambda d.\, \Pi\epsilon.\,\painting[n][p](\restrf[n][p][0][\epsilon](d))                  \\
   \end{array}
 \end{equation*}
 
@@ -593,9 +593,9 @@ To define $\painting[n+1][p]$, let us introduce another abbreviation that combin
   \smfontsize
   \fulldepstype[n] \defeq
   \left(\begin{array}{lcl}
-      \deps[n][\lbrack 0,n \rbrack] & : & \depstype[n][\lbrack 0,n \rbrack]                                  \\
-      E                             & : & \framep[n+1][n+1](\deps[n][\lbrack 0,n \rbrack]) \rightarrow \HSet \\
-    \end{array}\right)
+    \deps[n][\lbrack 0,n \rbrack] & : & \depstype[n][\lbrack 0,n \rbrack]                                  \\
+    E                             & : & \framep[n+1][n+1](\deps[n][\lbrack 0,n \rbrack]) \rightarrow \HSet \\
+  \end{array}\right)
 \end{equation*}
 
 Then, $\painting[n+1][p]$ is defined for $p \leq n+1$ by recursion from the base case $n+1$, and down to $p$.
@@ -646,9 +646,9 @@ To go further, we need to specify the type of sequences of painting restrictions
                                           & \defeq       & \restrptype[n][\lbrack 0,p-1 \rbrack] \times
     \left(
     \begin{array}{l}
-        \Pi q \leq n-p.\Pi \epsilon.\Pi d:\framep[n+1][p](\deps[n][\lbrack 0,p-1 \rbrack]). \\
-        \painting[n+1][p]
-        (\fulldeps[n])(d) \rightarrow                                                       \\ \painting[n][p](\restrf[n][p][q][\epsilon](d))\end{array}
+      \Pi q \leq n-p.\Pi \epsilon.\Pi d:\framep[n+1][p](\deps[n][\lbrack 0,p-1 \rbrack]). \\
+      \painting[n+1][p]
+      (\fulldeps[n])(d) \rightarrow                                                       \\ \painting[n][p](\restrf[n][p][q][\epsilon](d))\end{array}
     \right)                                                                                                         \\
   \end{array}
 \end{equation*}
@@ -662,85 +662,85 @@ We can now mutually define $\restrf[n+1][\lbrack 0,p \rbrack]$ and specify $\coh
   \begin{array}{llcl}
     \depscohstype[n][\lbrack 0,p-1 \rbrack] &                                     & \defeq                                                         &
     \left(\begin{array}{lcl}
-              \fulldeps[n]                      & : & \fulldepstype[n]                                    \\
-              \restrp[n][\lbrack 0,p-1 \rbrack] & : & \restrptype[n][\lbrack 0,p-1 \rbrack](\fulldeps[n]) \\
-              \cohf[n][\lbrack 0,p-1 \rbrack]   & : & \cohftype[n][\lbrack 0,p-1 \rbrack]
-              \left(\begin{array}{l}
-                  \fulldeps[n]                      \\
-                  \restrp[n][\lbrack 0,p-1 \rbrack] \\
-                \end{array}\right)                                                     \\
-            \end{array}\right)                                                \\
+            \fulldeps[n]                      & : & \fulldepstype[n]                                    \\
+            \restrp[n][\lbrack 0,p-1 \rbrack] & : & \restrptype[n][\lbrack 0,p-1 \rbrack](\fulldeps[n]) \\
+            \cohf[n][\lbrack 0,p-1 \rbrack]   & : & \cohftype[n][\lbrack 0,p-1 \rbrack]
+            \left(\begin{array}{l}
+                    \fulldeps[n]                      \\
+                    \restrp[n][\lbrack 0,p-1 \rbrack] \\
+                  \end{array}\right)                                                   \\
+          \end{array}\right)                                              \\
     \overline{\deps}                        &
     \depscohs[n][\lbrack 0,p-1 \rbrack]     & :                                   & \depstype[n+1][\lbrack 0,p \rbrack]                              \\
     \overline{\deps}                        & \depscohs[n][\lbrack 0,p-1 \rbrack] & \defeq                                                         &
     \left(\begin{array}{l}
-              \framep[n+1][\lbrack 0,p \rbrack](\deps[n][\lbrack 0,p-1 \rbrack])     \\
-              \painting[n+1][\lbrack 0,p \rbrack](\fulldeps[n])                      \\
-              \restrf[n+1][\lbrack 0,p \rbrack](\depscohs[n][\lbrack 0,p-1 \rbrack]) \\
-            \end{array}\right)                                                                     \\
+            \framep[n+1][\lbrack 0,p \rbrack](\deps[n][\lbrack 0,p-1 \rbrack])     \\
+            \painting[n+1][\lbrack 0,p \rbrack](\fulldeps[n])                      \\
+            \restrf[n+1][\lbrack 0,p \rbrack](\depscohs[n][\lbrack 0,p-1 \rbrack]) \\
+          \end{array}\right)                                                                   \\
     \restrf[n+1][\lbrack 0,p \rbrack]       &
     \depscohs[n][\lbrack 0,p-1 \rbrack]     & :                                   &
     \restrftype[n+1][\lbrack 0,p \rbrack]
     \left(\begin{array}{l}
-              \framep[n+1][\lbrack 0,p \rbrack](\deps[n][\lbrack 0,p \rbrack]) \\
-              \painting[n+1][\lbrack 0,p \rbrack](\fulldeps[n])                \\
-            \end{array}\right)                                                                           \\
+            \framep[n+1][\lbrack 0,p \rbrack](\deps[n][\lbrack 0,p \rbrack]) \\
+            \painting[n+1][\lbrack 0,p \rbrack](\fulldeps[n])                \\
+          \end{array}\right)                                                                         \\
     \restrf[n+1][\lbrack 0,0 \rbrack]       &
-    \depscohs[n]    
+    \depscohs[n]
                                             & \defeq                              & (\unitpoint,\lambda q. \lambda\epsilon. \lambda \_.\unitpoint)   \\
     \restrf[n+1][\lbrack 0,p+1 \rbrack]     &
     \depscohs[n][\lbrack 0,p \rbrack]       & \defeq                              &
     \left(\begin{array}{l}
-              \restrf[n+1][\lbrack 0,p \rbrack][q][\epsilon]
-              (\depscohs[n][\lbrack 0,p-1 \rbrack]),
-              \lambda q.\lambda \epsilon.\lambda (d,l).        \\
-              \left(\restrf[n+1][p][q][\epsilon]
-                (\depscohs[n][\lbrack 0,p-1 \rbrack])(d), \restrl[n][p][q][\epsilon]
-              (\depscohs[n][\lbrack 0,p \rbrack])(d)(l)\right) \\
-            \end{array} \right)                                                                              \\
+            \restrf[n+1][\lbrack 0,p \rbrack][q][\epsilon]
+            (\depscohs[n][\lbrack 0,p-1 \rbrack]),
+            \lambda q.\lambda \epsilon.\lambda (d,l).        \\
+            \left(\restrf[n+1][p][q][\epsilon]
+            (\depscohs[n][\lbrack 0,p-1 \rbrack])(d), \restrl[n][p][q][\epsilon]
+            (\depscohs[n][\lbrack 0,p \rbrack])(d)(l)\right) \\
+          \end{array} \right)                                                                      \\
     \cohftype[n][\lbrack 0,p-1 \rbrack]     &
     \left(\begin{array}{l}
-              \fulldeps[n]                      \\
-              \restrp[n][\lbrack 0,p-1 \rbrack] \\
-            \end{array}\right)    & :                                   & \HSet                                                                        \\
+            \fulldeps[n]                      \\
+            \restrp[n][\lbrack 0,p-1 \rbrack] \\
+          \end{array}\right)  & :                                   & \HSet                                                                          \\
     \cohftype[n]                            &
     \left(\begin{array}{l}
-              \fulldeps[n] \\
-              \unitpoint   \\
-            \end{array}\right)                  & \defeq                              &
+            \fulldeps[n] \\
+            \unitpoint   \\
+          \end{array}\right)                  & \defeq                              &
     \unittype                                                                                                                                        \\
     \cohftype[n][\lbrack 0,p \rbrack]       &
     \left(\begin{array}{l}
-              \fulldeps[n]                    \\
-              \restrp[n][\lbrack 0,p \rbrack] \\
-            \end{array}\right)      & \defeq                              &
+            \fulldeps[n]                    \\
+            \restrp[n][\lbrack 0,p \rbrack] \\
+          \end{array}\right)    & \defeq                              &
     \left\{\begin{array}{l}
              \Sigma \cohf[n][\lbrack 0,p-1 \rbrack][q][r][\epsilon][\omega]
              :\cohftype[n][\lbrack 0,p-1 \rbrack]
              \left(\begin{array}{l}
-                \fulldeps[n]                      \\
-                \restrp[n][\lbrack 0,p-1 \rbrack] \\
-              \end{array}\right).                          \\
+                     \fulldeps[n]                      \\
+                     \restrp[n][\lbrack 0,p-1 \rbrack] \\
+                   \end{array}\right).                        \\
              \Pi d:\framep[n+2][p]
              \left(\overline{\deps}\left(\begin{array}{l}
-                                        \fulldeps[n]                      \\
-                                        \restrp[n][\lbrack 0,p-1 \rbrack] \\
-                                        \cohf[n][\lbrack 0,p-1 \rbrack]
-                                      \end{array}\right)\right)          . \\
+                                           \fulldeps[n]                      \\
+                                           \restrp[n][\lbrack 0,p-1 \rbrack] \\
+                                           \cohf[n][\lbrack 0,p-1 \rbrack]
+                                         \end{array}\right)\right)          . \\
              \\
              \restrf[n][p][q][\epsilon](\restrf[n+1][p][r][\omega]
              \left(\begin{array}{l}
-                \fulldeps[n]                      \\
-                \restrp[n][\lbrack 0,p-1 \rbrack] \\
-                \cohf[n][\lbrack 0,p-1 \rbrack]
-              \end{array}\right)(d)) =                          \\
+                     \fulldeps[n]                      \\
+                     \restrp[n][\lbrack 0,p-1 \rbrack] \\
+                     \cohf[n][\lbrack 0,p-1 \rbrack]
+                   \end{array}\right)(d)) =                        \\
              \restrf[n][p][r][\omega](\restrf[n+1][p][q+1][\epsilon]
              \left(\begin{array}{l}
-                \fulldeps[n]                      \\
-                \restrp[n][\lbrack 0,p-1 \rbrack] \\
-                \cohf[n][\lbrack 0,p-1 \rbrack]
-              \end{array}\right)(d))                          \\
-           \end{array}\right.                                                                    \\
+                     \fulldeps[n]                      \\
+                     \restrp[n][\lbrack 0,p-1 \rbrack] \\
+                     \cohf[n][\lbrack 0,p-1 \rbrack]
+                   \end{array}\right)(d))                        \\
+           \end{array}\right.                                                                        \\
     \restrltype[n][p]                       &
     \depscohs[n][\lbrack 0,p \rbrack]
                                             & :                                   & \HSet                                                            \\
@@ -752,7 +752,7 @@ We can now mutually define $\restrf[n+1][\lbrack 0,p \rbrack]$ and specify $\coh
              \layer[n+1][p](\overline{\deps}(\depscohs[n][\lbrack 0,p-2 \rbrack])(d) \rightarrow                            \\
              \layer[n][p](\deps[n][\lbrack 0,p \rbrack])(\restrf[n][p]
              (\depscohs[n][\lbrack 0,p-1 \rbrack])(d))
-           \end{array}\right.                            \\
+           \end{array}\right.                          \\
     \restrl[n][p]                           &
     \depscohs[n][\lbrack 0,p \rbrack]       & :                                   &
     \restrltype[n][p] (\depscohs[n][\lbrack 0,p \rbrack])                                                                                            \\
@@ -773,9 +773,9 @@ Armed with $\restrf[n+1][\lbrack 0,p \rbrack]$ and $\cohftype[n][\lbrack 0,p-1 \
   \smfontsize
   \fulldepscohstype[n] \defeq
   \left(\begin{array}{lcl}
-      \depscohs[n][\lbrack 0,n \rbrack] & : & \depscohstype[n][\lbrack 0,n \rbrack]                                                   \\
-      E'                                & : & \framep[n+2][n+2](\overline{\deps}(\depscohs[n][\lbrack 0,n \rbrack]))\rightarrow \HSet \\
-    \end{array}\right)
+    \depscohs[n][\lbrack 0,n \rbrack] & : & \depscohstype[n][\lbrack 0,n \rbrack]                                                   \\
+    E'                                & : & \framep[n+2][n+2](\overline{\deps}(\depscohs[n][\lbrack 0,n \rbrack]))\rightarrow \HSet \\
+  \end{array}\right)
 \end{equation*}
 
 We can then extend $\overline{\deps}$ to build $\fulldeps$ from $\fulldepscohs$.
@@ -786,9 +786,9 @@ We can then extend $\overline{\deps}$ to build $\fulldeps$ from $\fulldepscohs$.
     \overline{\fulldeps} & \fulldepscohs[n] & :      & \fulldepstype[n+1] \\
     \overline{\fulldeps} & \fulldepscohs[n] & \defeq & \left(
     \begin{array}{l}
-        \overline{\deps}(\depscohs[n][\lbrack 0,n \rbrack]) \\
-        E'                                                  \\
-      \end{array}\right)                   \\
+      \overline{\deps}(\depscohs[n][\lbrack 0,n \rbrack]) \\
+      E'                                                  \\
+    \end{array}\right)                 \\
   \end{array}
 \end{equation*}
 
@@ -801,20 +801,20 @@ Then we can define $\restrp[n+1][p]$ for $p \leq n+1$ by recursion on $n+1-p$.
     \fulldepscohs[n]                    & :      &
     \left(
     \begin{array}{l}
-        \Pi d:\framep[n+2][p]
-        (\overline{\deps}(\depscohs[n][\lbrack 0,p-2 \rbrack])). \\
-        \painting[n+2][p]
-        (\overline{\fulldeps}(\fulldepscohs[n]))(d) \rightarrow  \\
-        \painting[n+1][p](\fulldeps[n])
-        (\restrf[n+1][p](\depscohs[n][\lbrack 0,p-1 \rbrack])(d))\end{array}\right)                                         \\
+      \Pi d:\framep[n+2][p]
+      (\overline{\deps}(\depscohs[n][\lbrack 0,p-2 \rbrack])). \\
+      \painting[n+2][p]
+      (\overline{\fulldeps}(\fulldepscohs[n]))(d) \rightarrow  \\
+      \painting[n+1][p](\fulldeps[n])
+      (\restrf[n+1][p](\depscohs[n][\lbrack 0,p-1 \rbrack])(d))\end{array}\right)       \\
     \restrp[n+1][n+1][q][\epsilon]      &
     \fulldepscohs[n]                    & \defeq & \lambda d. \lambda (l,c). l_\epsilon \\
     \restrp[n+1][p \leq n][q][\epsilon] &
     \fulldepscohs[n]                    & \defeq & \lambda d. \lambda (l,c).
     \left(\begin{array}{l}
-              \restrl[n][p][q][\epsilon](\depscohs[n][\lbrack 0,p \rbrack])(d)(l), \\
-              \restrp[n+1][p+1][q][\epsilon](\fulldepscohs[n])(d,l)(c)             \\
-            \end{array}\right)          \\
+            \restrl[n][p][q][\epsilon](\depscohs[n][\lbrack 0,p \rbrack])(d)(l), \\
+            \restrp[n+1][p+1][q][\epsilon](\fulldepscohs[n])(d,l)(c)             \\
+          \end{array}\right)        \\
   \end{array}
 \end{equation*}
 
@@ -841,9 +841,9 @@ To go further, we need to specify the type $\cohptype[n][\lbrack 0,p-1 \rbrack]$
 \begin{equation*}
   \smfontsize
   \begin{array}{llcl}
-    \cohptype[n][\lbrack 0,p-1 \rbrack] & \fulldepscohs[n] & :      & \HSet                                                        \\
-    \cohptype[n]                        & \unitpoint       & \defeq & \unittype                                                    \\
-    \cohptype[n][\lbrack 0,p \rbrack]   & \fulldepscohs[n] & \defeq & \cohptype[n][\lbrack 0,p-1 \rbrack](\fulldepscohs[n]) \times \\
+    \cohptype[n][\lbrack 0,p-1 \rbrack] & \fulldepscohs[n] & :      & \HSet                                                                             \\
+    \cohptype[n]                        & \unitpoint       & \defeq & \unittype                                                                         \\
+    \cohptype[n][\lbrack 0,p \rbrack]   & \fulldepscohs[n] & \defeq & \cohptype[n][\lbrack 0,p-1 \rbrack](\fulldepscohs[n]) \times                      \\
     \multicolumn{4}{c}{\left\{
       \begin{array}{l}
         \Pi q \leq n-p.\,\Pi r\leq q.\,\Pi \epsilon.\,\Pi \omega.                                                                                       \\
@@ -853,7 +853,7 @@ To go further, we need to specify the type $\cohptype[n][\lbrack 0,p-1 \rbrack]$
         \restrp[n][p][r][\omega](\restrf[n+1][p](\depscohs[n][\lbrack 0,p-1 \rbrack])(d))(\restrp[n+1][p][q+1][\epsilon]
         (\fulldepscohs[n])(d)(c))
       \end{array}
-    \right.}                                                                                                                       \\
+      \right.} \\
   \end{array}
 \end{equation*}
 where we use the ``equality over'' notation $t =_e u$ to mean $\overrightarrow{e}(t) = u$ whenever $t$ is of some type $P(a)$, $u$ of type $P(b)$ and $e$ a proof of $a = b$.
@@ -869,40 +869,40 @@ It is also convenient to build $\depscohs[n+1][\lbrack 0,p \rbrack]$ from $\deps
   \begin{array}{llcl}
     \depscohttype[n][\lbrack 0,p-1 \rbrack]     &                                     & \defeq                                                                            &
     \left(\begin{array}{lll}
-              \fulldepscohs[n]                & : & \fulldepscohstype[n]                                  \\
-              \cohp[n][\lbrack 0,p-1 \rbrack] & : & \cohptype[n][\lbrack 0,p-1 \rbrack](\fulldepscohs[n]) \\
-            \end{array}
-    \right)                                                                                                                                                                                                         \\
-    \overline{\depscohs}                        & \depscoht[n][\lbrack 0,p-1 \rbrack] & :                                                                                 & \depscohstype[n+1][\lbrack 0,p \rbrack] \\
+            \fulldepscohs[n]                & : & \fulldepscohstype[n]                                  \\
+            \cohp[n][\lbrack 0,p-1 \rbrack] & : & \cohptype[n][\lbrack 0,p-1 \rbrack](\fulldepscohs[n]) \\
+          \end{array}
+    \right)                                                                                                                                                                                                                                                   \\
+    \overline{\depscohs}                        & \depscoht[n][\lbrack 0,p-1 \rbrack] & :                                                                                 & \depscohstype[n+1][\lbrack 0,p \rbrack]                                           \\
     \overline{\depscohs}                        & \depscoht[n][\lbrack 0,p-1 \rbrack] & \defeq                                                                            &
     \left(\begin{array}{l}
-              \overline{\fulldeps}(\fulldepscohs[n])             \\
-              \restrp[n+1][p](\fulldepscohs[n])                  \\
-              \cohf[n+1][p](\depscoht[n][\lbrack 0,p-1 \rbrack]) \\
-            \end{array}\right)                                                                                                                                                        \\
+            \overline{\fulldeps}(\fulldepscohs[n])             \\
+            \restrp[n+1][p](\fulldepscohs[n])                  \\
+            \cohf[n+1][p](\depscoht[n][\lbrack 0,p-1 \rbrack]) \\
+          \end{array}\right)                                                                                                                                                                                                \\
     \cohf[n+1][\lbrack 0,p \rbrack]             &
     \depscoht[n][\lbrack 0,p-1 \rbrack]         & :                                   & \cohftype[n+1][\lbrack 0,p \rbrack]
     \left(\begin{array}{l}
-              \overline{\fulldeps}(\fulldepscohs[n])              \\
-              \restrp[n+1][\lbrack 0,p \rbrack](\fulldepscohs[n]) \\
-            \end{array}\right)                                                                                                                                                       \\
+            \overline{\fulldeps}(\fulldepscohs[n])              \\
+            \restrp[n+1][\lbrack 0,p \rbrack](\fulldepscohs[n]) \\
+          \end{array}\right)                                                                                                                                                                                               \\
     \\
     \cohf[n+1][\lbrack 0,0 \rbrack]             &
-    \depscoht[n]                                & \defeq                              & (\unitpoint,\lambda q.\lambda r. \lambda\epsilon. \lambda\omega.\lambda \_.\refl)                                           \\
+    \depscoht[n]                                & \defeq                              & (\unitpoint,\lambda q.\lambda r. \lambda\epsilon. \lambda\omega.\lambda \_.\refl)                                                                                     \\
     \cohf[n+1][\lbrack 0,p+1 \rbrack]           &
     \depscoht[n][\lbrack 0,p \rbrack]           & \defeq                              &
     \left(\begin{array}{l}
-              \cohf[n+1][\lbrack 0,p \rbrack]
-              (\depscoht[n][\lbrack 0,p-1 \rbrack]),                             \\
-              \lambda q.\lambda r.\lambda \epsilon.\lambda \omega.\lambda (d,l). \\
-              (\cohf[n+1][p][q][r][\epsilon][\omega]
-              (\depscoht[n][\lbrack 0,p \rbrack])(d), \cohl[n][p][q][r][\epsilon][\omega]
-              (\depscoht[n][\lbrack 0,p \rbrack])(d)(l))                         \\
-            \end{array}\right)                                                                                                                                \\
+            \cohf[n+1][\lbrack 0,p \rbrack]
+            (\depscoht[n][\lbrack 0,p-1 \rbrack]),                             \\
+            \lambda q.\lambda r.\lambda \epsilon.\lambda \omega.\lambda (d,l). \\
+            (\cohf[n+1][p][q][r][\epsilon][\omega]
+            (\depscoht[n][\lbrack 0,p \rbrack])(d), \cohl[n][p][q][r][\epsilon][\omega]
+            (\depscoht[n][\lbrack 0,p \rbrack])(d)(l))                         \\
+          \end{array}\right)                                                                                                                                                                        \\
     \coht[n][p]                                 &
-    \fulldepscohs[n]                            & :                                   & \cohttype[n][p](\fulldepscohs[n])                                                                                           \\
+    \fulldepscohs[n]                            & :                                   & \cohttype[n][p](\fulldepscohs[n])                                                                                                                                     \\
     \coht[n][p][q][r][\epsilon][\omega][\theta] &
-    \fulldepscohs[n]                            & \defeq                              & \lambda d.\,\UIP                                                                                                            \\
+    \fulldepscohs[n]                            & \defeq                              & \lambda d.\,\UIP                                                                                                                                                      \\
 
     \cohl[n][p]                                 &
     \depscoht[n][\lbrack 0,p \rbrack]           & :                                   &
@@ -910,7 +910,7 @@ It is also convenient to build $\depscohs[n+1][\lbrack 0,p \rbrack]$ from $\deps
              \Pi q \leq n-p.\,\Pi r\leq q.\,\Pi \epsilon.\,\Pi \omega.\,\Pi d.\,\Pi l.                                                                               \\
              \restrl[n][p][q][\epsilon](\depscohs[n][\lbrack 0,p \rbrack])(\restrl[n+1][p][r][\omega](\overline{\depscohs}(\depscoht[n][\lbrack 0,p-2 \rbrack]))(l)) \\ =_{\cohf[n+1][p][r+1][q+1][\epsilon][\omega](\depscoht[n][\lbrack 0,p-1 \rbrack])(d)} \\
              \restrl[n][p][r][\omega](\depscohs[n][\lbrack 0,p \rbrack])(\restrl[n+1][p][q+1][\epsilon](\overline{\depscohs}(\depscoht[n][\lbrack 0,p-2 \rbrack]))(l))
-           \end{array}\right.                                    \\
+           \end{array}\right. \\
     \cohl[n][p][q][r][\epsilon][\omega]         &
     \depscoht[n][\lbrack 0,p \rbrack]           & \defeq                              &
     \left\{\begin{array}{l}
@@ -963,14 +963,14 @@ to the unfolding of the type of $\cohl[n][p][q][r][\epsilon][\omega]$ below
   \smfontsize
   \overrightarrow{\cohf[n+1][p][q+1][r+1][\epsilon][\omega]}\,\lambda \theta.\!\left(
   \!\!\!\begin{array}{l}
-      \overrightarrow{\cohf[n][p][q][0][\epsilon][\theta]}(\restrp[n][p][q][\epsilon] \\
-      (\overrightarrow{\cohf[n+1][p][r][0][\omega][\theta]}(\restrp[n+1][p][r][\omega](l_\theta))))
-    \end{array}\!\!\!\right) \!\!=\!
+    \overrightarrow{\cohf[n][p][q][0][\epsilon][\theta]}(\restrp[n][p][q][\epsilon] \\
+    (\overrightarrow{\cohf[n+1][p][r][0][\omega][\theta]}(\restrp[n+1][p][r][\omega](l_\theta))))
+  \end{array}\!\!\!\right) \!\!=\!
   \lambda \theta.\!\left(
   \!\!\!\begin{array}{l}
-      \overrightarrow{\cohf[n][p][r][0][\omega][\theta]}(\restrp[n][p][r][\omega] \\
-      (\overrightarrow{\cohf[n+1][p][q+1][0][\epsilon][\theta]}(\restrp[n+1][p][q+1][\epsilon](l_\theta))))
-    \end{array}\!\!\!\right)
+    \overrightarrow{\cohf[n][p][r][0][\omega][\theta]}(\restrp[n][p][r][\omega] \\
+    (\overrightarrow{\cohf[n+1][p][q+1][0][\epsilon][\theta]}(\restrp[n+1][p][q+1][\epsilon](l_\theta))))
+  \end{array}\!\!\!\right)
 \end{equation*}
 
 \subsection{Defining painting coherence laws\href{https://artagnon.github.io/bonak/docs/Bonak.\%CE\%BDSet.\%CE\%BDSet.html\#mkCohPaintings}{\linkicon}\label{sec:mkcohp}}
@@ -981,9 +981,9 @@ It is convenient to introduce a notion of full dependencies at the level of the 
   \smfontsize
   \fulldepscohttype[n] \defeq
   \left(\begin{array}{lll}
-      \depscoht[n][\lbrack 0,n \rbrack] & : & \depscohttype[n][\lbrack 0,n \rbrack]                                                                         \\
-      E''                               & : & \framep[n+3][n+3](\overline{\deps}(\overline{\depscohs}(\depscoht[n][\lbrack 0,n \rbrack])))\rightarrow \HSet \\
-    \end{array}\right)
+    \depscoht[n][\lbrack 0,n \rbrack] & : & \depscohttype[n][\lbrack 0,n \rbrack]                                                                         \\
+    E''                               & : & \framep[n+3][n+3](\overline{\deps}(\overline{\depscohs}(\depscoht[n][\lbrack 0,n \rbrack])))\rightarrow \HSet \\
+  \end{array}\right)
 \end{equation*}
 
 We can then extend $\overline{\depscohs}$ to build $\fulldepscohs[n+1]$ from $\fulldepscoht[n]$.
@@ -994,9 +994,9 @@ We can then extend $\overline{\depscohs}$ to build $\fulldepscohs[n+1]$ from $\f
     \overline{\fulldepscohs} & \fulldepscoht[n] & :      & \fulldepscohstype[n+1] \\
     \overline{\fulldepscohs} & \fulldepscoht[n] & \defeq & \left(
     \begin{array}{l}
-        \overline{\depscohs}(\depscoht[n][\lbrack 0,n \rbrack]) \\
-        E''                                                     \\
-      \end{array}\right)                       \\
+      \overline{\depscohs}(\depscoht[n][\lbrack 0,n \rbrack]) \\
+      E''                                                     \\
+    \end{array}\right)                     \\
   \end{array}
 \end{equation*}
 
@@ -1015,9 +1015,9 @@ We are then ready to define the final component of the construction, namely $\co
     \fulldepscoht[n]
                                                  & \defeq & \lambda d. \lambda (l,c).
     \left(\begin{array}{l}
-              \cohl[n][p][q][r][\epsilon][\omega](\depscoht[n][\lbrack 0,p-1 \rbrack])(d)(l), \\
-              \cohp[n+1][p+1][q][r][\epsilon][\omega](\fulldepscoht[n])(d,l))(c)              \\
-            \end{array}\right)        \\
+            \cohl[n][p][q][r][\epsilon][\omega](\depscoht[n][\lbrack 0,p-1 \rbrack])(d)(l), \\
+            \cohp[n+1][p+1][q][r][\epsilon][\omega](\fulldepscoht[n])(d,l))(c)              \\
+          \end{array}\right)      \\
   \end{array}
 \end{equation*}
 
@@ -1049,43 +1049,43 @@ Armed with all the constructions, we are now able to specify the whole structure
     \restrf[n][\lbrack 0,n \rbrack]      & :      & \restrftype[n][\lbrack 0,n \rbrack]
     \left(
     \begin{array}{l}
-        \framep[n][\lbrack 0,n \rbrack]   \\
-        \painting[n][\lbrack 0,n \rbrack] \\
-      \end{array}\right)                                                                                      \\
+      \framep[n][\lbrack 0,n \rbrack]   \\
+      \painting[n][\lbrack 0,n \rbrack] \\
+    \end{array}\right)                                                                                    \\
     \deps[n][\lbrack 0,n \rbrack]        & \defeq &
     \left(
     \begin{array}{l}
-        \framep[n][\lbrack 0,n \rbrack]   \\
-        \painting[n][\lbrack 0,n \rbrack] \\
-        \restrf[n][\lbrack 0,n \rbrack]   \\
-      \end{array}\right)                                                                                      \\
+      \framep[n][\lbrack 0,n \rbrack]   \\
+      \painting[n][\lbrack 0,n \rbrack] \\
+      \restrf[n][\lbrack 0,n \rbrack]   \\
+    \end{array}\right)                                                                                    \\
     \fulldeps[n](E)                      & \defeq &
     \left(
     \begin{array}{l}
-        \deps[n][\lbrack 0,n \rbrack] \\
-        E                             \\
-      \end{array}\right)                                                                                          \\
+      \deps[n][\lbrack 0,n \rbrack] \\
+      E                             \\
+    \end{array}\right)                                                                                        \\
     \restrp[n][\lbrack 0,n \rbrack](E)   & :      & \restrptype[n][\lbrack 0,n \rbrack]
     (\fulldeps[n](E))                                                                                                      \\
     \cohf[n][\lbrack 0,n \rbrack](E)     & :      & \cohftype[n][\lbrack 0,n \rbrack]
     \left(
     \begin{array}{l}
-        \fulldeps[n](E)                    \\
-        \restrp[n][\lbrack 0,n \rbrack](E) \\
-      \end{array}\right)                                                                                     \\
+      \fulldeps[n](E)                    \\
+      \restrp[n][\lbrack 0,n \rbrack](E) \\
+    \end{array}\right)                                                                                   \\
     \depscohs[n][\lbrack 0,n \rbrack](E) & \defeq &
     \left(
     \begin{array}{l}
-        \fulldeps[n](E)                    \\
-        \restrp[n][\lbrack 0,n \rbrack](E) \\
-        \cohf[n][\lbrack 0,n \rbrack](E)   \\
-      \end{array}\right)                                                                                     \\
+      \fulldeps[n](E)                    \\
+      \restrp[n][\lbrack 0,n \rbrack](E) \\
+      \cohf[n][\lbrack 0,n \rbrack](E)   \\
+    \end{array}\right)                                                                                   \\
     \fulldepscohs[n](E)(E')              & \defeq &
     \left(
     \begin{array}{l}
-        \depscohs[n][\lbrack 0,n \rbrack](E) \\
-        E'                                   \\
-      \end{array}\right)                                                                                   \\
+      \depscohs[n][\lbrack 0,n \rbrack](E) \\
+      E'                                   \\
+    \end{array}\right)                                                                                 \\
     \cohp[n][\lbrack 0,n \rbrack](E)(E') & :      & \cohptype[n][\lbrack 0,n \rbrack]
     (\fulldepscohs[n](E)(E'))                                                                                              \\
   \end{array}
