@@ -39,6 +39,18 @@ Type-theoretic features discussed
 - coinductive
 
 1. Introduction
+
+- semi-simplicial sets in indexed and fibred forms
+- The problem of semi-simplicial types
+
+Our contributions:
+
+- we explore constructions of indexed semi-simplicial sets (0-types) and groupoids (1-types)
+- in this paper we present varios difficulties we encounter
+- and explore how different type theories and proof assistants can handle them
+
+- comparison with other constructions (?)
+
 2. Our construction
 
 - Tables showing types and definitions for:
@@ -48,25 +60,32 @@ Type-theoretic features discussed
 - The coh2-frame type
 - The coh-layer decomposition lemma (`cohLayerP`)
 - coh2-frame is UIP for h-sets
-- compariosn with MSCS, relative (`k`) vs absolute indices for paintings
+- compariosn with MSCS
+  - definitional rules vs computation for previos stages proositionally
+  - relative (`k`) vs absolute indices for paintings
+
+Dependent equality types:
+
+- Rocq: `rew` expression vs inductive type for path-over-equality
+- Cubical Agda: native `PathP`, that can be iterated
 
 3. Recursion, with different termination checkers
 
 - Agda: one `mutual` block, recursion on `n`, `p`, `k`
   - features of Agda termination checker that make this possible
+  - `--termination-depth` and why it matters
   - the rewrite rules for `nat`
 - Rocq: how we make it work without fancy termination checker
   - the `*Deps` and `*Block` structures
   - mutual fixpoints for frame and type of rest-frame; restr-frame and type of coh-frame
   - the explosion of conversion problems
+  - (un)folding of fixpoints
 
 4. Layers: products indexed by the arity
 
-Rocq:
-
 - functions of the arity
   - advantage: definitional eta-rule
-  - disadvantage: funext axiom, doesn't compute
+  - disadvantage: funext axiom, doesn't compute in Rocq, computes in Agda
 - vectors
   - advantage: extensionality is provable, computes
   - disadvantage: eta-rule propositional, more rewrites needed
@@ -79,18 +98,13 @@ Abstract layer signature
 - a version for grouoids, with higher paths
 - encasulating additional coherence that arises due to absense of definitional eta
 
-Cubical Agda:
-
-- functions
-  - advantage: definitional eta-rule
-  - disadvantage: none, funext computes in Cubical
-
 5. Infinite structures without coinductive types
 
 Coinductive types:
 
 - advantage: definitional equalities
-- disadvantage: have to postulate extensionality (or universal property) for coinductive types we define
+- disadvantage: to prove equivalence, have to postulate extensionality
+  (or universal property) for coinductive types we define
 
 The ⍵-limit construction:
 
@@ -105,15 +119,23 @@ Cubical Agda:
 
 6. Paths in Σ-types
 
-- ## the decomposition lemma for coh2-frame
-  -
-  -
+- decomposition lemmas for coh-frame and coh-painting ("pairing")
+  - Trivial in Cubical Agda
+
+- the decomposition lemma for coh2-frame
+  - (a) applying a map commutes with pairing (trivial in Cubical Agda)
+  - (b) composition commutes with pairing
+    - _not_ trivial in Cubical Agda (absence of regularity)
+    - but can be with more clever `hcomp` rules
+  - (c) paired paths are equal when their comonents are (trivial in Cubical Agda)
+  - not trivial due to (b)
 - type and decomposition lemma for coh2-painting
-
-## Cubical Agda:
-
--
+  - not trivial in Cubical Agda, even with more clever `hcomp` rules
 
 Narya (HOTT):
 
-- observational identity types for Σ-types makes decomposition trivial
+- observational identity types for Σ-types makes decomposition trivial for all of the above
+
+7. Other technical details
+
+- definitional proof-irrelevance (e.g. Rocq's `SProp`) for inequalities of indices is nice to have

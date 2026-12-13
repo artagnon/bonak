@@ -469,22 +469,37 @@ Then, $\cohp[n][p]$ has to be specified, for which the same analysis done for sp
 The specification of the six fields being complete, the induction step can be built. All of $\framep[n+1][\lbrack 0,p \rbrack]$, $\painting[n+1][\lbrack 0,p \rbrack]$, $\restrf[n+1][\lbrack 0,p \rbrack]$ and $\restrp[n+1][\lbrack 0,p \rbrack]$ have already been built, so only the construction of $\cohf[n+1][\lbrack 0,p \rbrack]$ and $\cohp[n+1][\lbrack 0,p \rbrack]$ remain. Details follow.
 
 \section{Recursion, with different termination checkers}
+In Agda, there is one \texttt{mutual} block, recursion on $n$, $p$, $k$. Some features of Agda termination checker that make this possible. Additionally, Agda's rewrite rule engine can be used to further simplify the formalisation.
+
+Rocq's termination checker is much weaker, and we need to carry forward the dependencies explicitly, and perform the construction step-wise, in blocks. This elaborate construction creates an explosion of conversion problem in Rocq's core type checking engine, which can be fixed with a cache.
 
 \section{Layers: products indexed by the arity}
+We can express $\layer$ as a function of the arity $\nu$, which has the upside of having a definitional $\eta$-rule. It doesn't have any downsides in Adga, as functional extensionality computes. However, functional extensionality is an axiom in Rocq that doesn't compute, and this leads to look for alternative representations.
+
+We can represent it as a vector, to make extensionality computable, but the downside is that the $\eta$-rule becomes propositional, necessitating more rewrites.
+
+Finally, we can use an abstract layer signature, which makes extensionality computable for each instance, and the $\eta$-rule is propositional only when working with abstract signature: we do not have an issue with finer instances, for example, $\layer$ is just a $\painting$ for the simplicial case. We note that we need to encapsulate an additional coherence that arises due to absense of definitional $\eta$, when working with groupoids.
 
 \section{Infinite structures without coinductive types}
 
+Coinductive types have the upside of providing definitional equalities, with the downside that extensionality (or universal property) is not provable in Rocq, although provable in Cubical Agda.
+
+We explored an alternative known as the $\omega$-limit construction, which has the upside of provable extensionality, and the downside that some additional coherences are needed, although these are quite bounded and manageable. There is no alternative when working with Lean, which lacks coinductives altogether.
+
 \section{Paths in \texorpdfstring{$\Sigma$}{Σ}-types}
 
-\section{Summary}
+The decomposition lemmas for $\cohf$ and $\cohp$, otherwise referred to as ``pairings'', are trivial in Cubical Agda.
 
-For our purpose, where higher-order coherences and cubical (heterogeneous) equality matter, Narya is the system offering the type theory with the higher number of definitional properties, followed by Cubical Agda. Narya had no termination checker at the time of writing though, which makes the formalisation incomplete.
+The decomposition lemma for coh2-frame has several steps:
+\begin{enumerate}
+  \item[(a)] Applying a map that commutes with pairings is trivial in Cubical Agda.
+  \item[(b)] Commutation of composition with pairings not trivial in Cubical Agda due to absence of regularity, but can be with more clever \texttt{hcomp} rules.
+  \item[(c)] Paired paths are equal when their components are, and this is trivial in Cubical Agda.
+\end{enumerate}
 
-Agda and Cubical Agda have the most expressive termination checkers, leading to the smoothest definitions among the different systems. On the other side, the termination checkers of Agda and Cubical Agda re
+Type and decomposition lemma for coh2-painting are not trivial in Cubical Agda, even with more clever \texttt{hcomp} rules.
 
-\section{Comparison with previous work\label{sec:previous-work}}
-
-To address the dependency of $\restrf[n][p]$ in $\framep[n+1][p]$, and that of $\cohf[n][p]$ in $\framep[n+2][p]$ and $\restrf[n+1][p]$ without having to mix the specification of the induction hypothesis and the construction of the next step, the previous work~\cite{hr25} was assuming all of $\framep[n][p]$, $\framep[n+1][p]$, $\framep[n+2][p]$, $\restrf[n][p]$, $\restrf[n+1][p]$, and $\cohf[n][p]$, together with propositional equations defining $\framep[n+1][p]$, $\framep[n+2][p]$, and $\restrf[n+1][p]$. The induction step then constructed $\framep[n+3][p]$, $\restrf[n+2][p]$ and $\cohf[n+1][p]$ and inherited $\framep[n+1][p]$, $\framep[n+2][p]$ and $\restrf[n+1][p]$ from the induction hypothesis. The current work can be seen as the result of analysing how dependencies are finely organised so that those propositional equations are replaced by definitions of $\framep[n+1][p]$, $\framep[n+2][p]$ and $\restrf[n+1][p]$. In other words, in the previous work, the induction hypothesis combines assumptions of the form $\framep[n+1][p] : \HSet$ with equations of the form $\framep[n+1][0] = \unittype$ and $\framep[n+1][p+1] = \Sigma d:\framep[n+1][p].\Pi \epsilon.\painting[n][p](\restrf[n][p][0][\epsilon](d))$. These are replaced by a \emph{definition} of $\framep[n+1][p]$. And similarly for $\framep[n+2][p]$, $\restrf[n+1][p]$, as well as for $\painting[n+1][p]$, $\painting[n+2][p]$, $\restrp[n+1][p]$, in the current work.
+In Narya, which implements Higher Observational Type Theory, we get observational identity types for $\Sigma$-types makes decomposition trivial for all of the above.
 
 \bibliographystyle{plainurl}
 \bibliography{paper}
