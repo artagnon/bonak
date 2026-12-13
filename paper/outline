@@ -39,7 +39,7 @@ Type-theoretic features discussed
 - coinductive
 
 1. Introduction
-2. The construction
+2. Our construction
 
 - Tables showing types and definitions for:
   - frame, layer, painting
@@ -48,10 +48,16 @@ Type-theoretic features discussed
 - The coh2-frame type
 - The coh-layer decomposition lemma (`cohLayerP`)
 - coh2-frame is UIP for h-sets
+- compariosn with MSCS, relative (`k`) indices vs for paintings
 
 3. Recursion
 
--
-- Rocq problem: the exlosion of conversion problems
+- Agda: one `mutual` block, recursion on `n`, `p`, `k`
+  - features of Agda termination checker that make this possible
+  - the rewrite rules for `nat`
+- Rocq: how we make it work without fancy termination checker
+  - the `*Deps` structures and `*Block` structures
+  - mutual fixpoints for frame and types of rest-frame; restr-frame and types of coh-frame
+  - the explosion of conversion problems
 
 - 2-coherence type for frames, closed by UIP for h-sets
