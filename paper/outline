@@ -50,7 +50,7 @@ Type-theoretic features discussed
 - coh2-frame is UIP for h-sets
 - compariosn with MSCS, relative (`k`) vs absolute indices for paintings
 
-3. Recursion
+3. Recursion, with different termination checkers
 
 - Agda: one `mutual` block, recursion on `n`, `p`, `k`
   - features of Agda termination checker that make this possible
@@ -60,22 +60,60 @@ Type-theoretic features discussed
   - mutual fixpoints for frame and type of rest-frame; restr-frame and type of coh-frame
   - the explosion of conversion problems
 
-4. Layers
+4. Layers: products indexed by the arity
 
 Rocq:
 
 - functions of the arity
   - advantage: definitional eta-rule
-  - disadvantage: funext doesn't compute
+  - disadvantage: funext axiom, doesn't compute
 - vectors
-  - advantage:
-  -
-- abstract layer signature
-  - advantage:
-  - disadvantage:
+  - advantage: extensionality is provable, computes
+  - disadvantage: eta-rule propositional, more rewrites needed
+
+Abstract layer signature
+
+- advantage: prove extensionality for each instance, computable
+- disadvantage: eta-rule propositional when working with abstract signature
+- but, finer instances (layer is literally painting for simplicial, no `λ (u: unit), ...`)
+- a version for grouoids, with higher paths
+- encasulating additional coherence that arises due to absense of definitional eta
 
 Cubical Agda:
 
 - functions
   - advantage: definitional eta-rule
   - disadvantage: none, funext computes in Cubical
+
+5. Infinite structures without coinductive types
+
+Coinductive types:
+
+- advantage: definitional equalities
+- disadvantage: have to postulate extensionality (or universal property) for coinductive types we define
+
+The ⍵-limit construction:
+
+- advantage: provable extensionality
+- disadvantage: some coherence needed, but bounded and manageable
+- suitable for Lean
+- The `Telescope` and `Limit` interfaces
+
+Cubical Agda:
+
+- extensionality for coinductive types is provable
+
+6. Paths in Σ-types
+
+- ## the decomposition lemma for coh2-frame
+  -
+  -
+- type and decomposition lemma for coh2-painting
+
+## Cubical Agda:
+
+-
+
+Narya (HOTT):
+
+- observational identity types for Σ-types makes decomposition trivial

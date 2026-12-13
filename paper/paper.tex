@@ -312,6 +312,14 @@ An informal description of semi-simplicial sets in indexed form was given in~\ci
 
 Equations specifying $\nu$-sets in indexed form were given, and the well-foundedness of the construction was by induction on a large structure involving equational reasoning. The current work presents a refined construction which expresses the computational essence of the construction.
 
+\begin{itemize}
+  \item how to justify that the construction is well-founded?
+  \item the construction relies on higher-dimensional properties of equality: how to manage them avoiding transport hell?
+  \item the construction builds a coinductive family of families: what alternative encodings are available when coinductive types are not available?
+  \item the construction is expected to be fully compatible, how functional extensionality and strict propositions eventually enter the picture and impact or not the computability?
+  \item the construction highly stressed the proof assistant implementations: what can be said about it?
+\end{itemize}
+
 \section{Our construction}
 
 We recall from the previous work how to formally define a type characterising the sequences $E_0, E_1, \ldots$. The type theory we consider is with $\Sigma$ and $\Pi$ types, Martin-L\"of identity type $=$, universes $U_m$, a unit type $\unittype$, natural numbers, a definitionally proof-irrelevant inequality on natural numbers, streams, and function extensionality. The non-dependent variants of $\Pi$ and $\Sigma$ are written $\rightarrow$ and $\times$ respectively. If $e$ is a proof of $x=y$ and $p$ a proof, we write $\overrightarrow{e}{p}$ for substituting $x$ with $y$ in the statement proved by $p$. The canonical inhabitant of $\unittype$ is written $\kstar$, and the subuniverse of types $T : U_m$ satisfying $\UIP : \Pi xy : T. \Pi pq : x = y. p = q$ is written $\HSet[m]$. The definitional proof-irrelevance of inequality is a priori not essential, and could be replaced with propositional proof-irrelevance up to a few extra transports. Our use of function extensionality comes from representing $n$-tuples as functions, and could be avoided by representing $n$-tuples as lists.
@@ -460,26 +468,15 @@ Then, $\cohp[n][p]$ has to be specified, for which the same analysis done for sp
 
 The specification of the six fields being complete, the induction step can be built. All of $\framep[n+1][\lbrack 0,p \rbrack]$, $\painting[n+1][\lbrack 0,p \rbrack]$, $\restrf[n+1][\lbrack 0,p \rbrack]$ and $\restrp[n+1][\lbrack 0,p \rbrack]$ have already been built, so only the construction of $\cohf[n+1][\lbrack 0,p \rbrack]$ and $\cohp[n+1][\lbrack 0,p \rbrack]$ remain. Details follow.
 
-\section{Discussion on the formalisation of the construction}
+\section{Recursion, with different termination checkers}
 
-We formalised the construction in several implementations of type theory, namely Lean, Rocq, Cubical Agda, as well as, partially, Narya, with the objective to eventually extend it to $\nu$-groupoids and further dimensions without encountering a transport hell. The following questions arise:
-\begin{itemize}
-  \item how to justify that the construction is well-founded?
-  \item the construction relies on higher-dimensional properties of equality: how to manage them avoiding transport hell?
-  \item the construction builds a coinductive family of families: what alternative encodings are available when coinductive types are not available?
-  \item the construction is expected to be fully compatible, how functional extensionality and strict propositions eventually enter the picture and impact or not the computability?
-  \item the construction highly stressed the proof assistant implementations: what can be said about it?
-\end{itemize}
+\section{Layers: products indexed by the arity}
 
-We address these different points in the next sections.
+\section{Infinite structures without coinductive types}
 
-\subsection{Higher-dimensional properties of equality}
+\section{Paths in \texorpdfstring{$\Sigma$}{Σ}-types}
 
-\subsection{The use of coinductive types}
-
-\subsection{The representation of tuples: impact of functional extensionality}
-
-\subsection{Summary of advantages and drawbacks of the different proof assistants}
+\section{Summary}
 
 For our purpose, where higher-order coherences and cubical (heterogeneous) equality matter, Narya is the system offering the type theory with the higher number of definitional properties, followed by Cubical Agda. Narya had no termination checker at the time of writing though, which makes the formalisation incomplete.
 
