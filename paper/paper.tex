@@ -469,22 +469,22 @@ Then, $\cohp[n][p]$ has to be specified, for which the same analysis done for sp
 The specification of the six fields being complete, the induction step can be built. All of $\framep[n+1][\lbrack 0,p \rbrack]$, $\painting[n+1][\lbrack 0,p \rbrack]$, $\restrf[n+1][\lbrack 0,p \rbrack]$ and $\restrp[n+1][\lbrack 0,p \rbrack]$ have already been built, so only the construction of $\cohf[n+1][\lbrack 0,p \rbrack]$ and $\cohp[n+1][\lbrack 0,p \rbrack]$ remain. Details follow.
 
 \section{Recursion, with different termination checkers}
-In Agda, there is one \texttt{mutual} block, recursion on $n$, $p$, $k$. Some features of Agda termination checker that make this possible. Additionally, Agda's rewrite rule engine can be used to further simplify the formalisation.
+In Agda, the entire construction is one \texttt{mutual} block, with recursion on $n$, $p$, and $k$. Its sophisticated termination checker makes this possible. Additionally, its rewrite-rule engine can be used to further simplify the formalisation.
 
-Rocq's termination checker is much weaker, and we need to carry forward the dependencies explicitly, and perform the construction step-wise, in blocks. This elaborate construction creates an explosion of conversion problem in Rocq's core type checking engine, which can be fixed with a cache.
+Rocq's termination checker is much weaker, and necessitating carrying forward the dependencies explicitly, and perform the construction step-wise, in blocks. This elaborate construction creates an explosion of conversions in Rocq's core type-checking engine, which can be fixed with a cache.
 
 \section{Layers: products indexed by the arity}
-We can express $\layer$ as a function of the arity $\nu$, which has the upside of having a definitional $\eta$-rule. It doesn't have any downsides in Adga, as functional extensionality computes. However, functional extensionality is an axiom in Rocq that doesn't compute, and this leads to look for alternative representations.
+We can express $\layer$ as a function of the arity $\nu$ which has the upside of having a definitional $\eta$-rule. It doesn't have any downsides in Adga, as functional extensionality computes. However, functional extensionality is an axiom in Rocq that doesn't compute, and this leads to look for alternatives.
 
-We can represent it as a vector, to make extensionality computable, but the downside is that the $\eta$-rule becomes propositional, necessitating more rewrites.
+We can represent it as a vector to make extensionality computable, but the downside is that the $\eta$-rule becomes propositional, necessitating more rewrites.
 
-Finally, we can use an abstract layer signature, which makes extensionality computable for each instance, and the $\eta$-rule is propositional only when working with abstract signature: we do not have an issue with finer instances, for example, $\layer$ is just a $\painting$ for the simplicial case. We note that we need to encapsulate an additional coherence that arises due to absense of definitional $\eta$, when working with groupoids.
+Finally, we can use an abstract layer signature which makes extensionality computable for each instance, and the $\eta$-rule is propositional only when working with abstract signature: we do not have an issue with finer instances; for example, $\layer$ is just a $\painting$ for the simplicial case. We note that we need to encapsulate an additional coherence that arises due to absence of definitional $\eta$ when working with groupoids.
 
 \section{Infinite structures without coinductive types}
 
-Coinductive types have the upside of providing definitional equalities, with the downside that extensionality (or universal property) is not provable in Rocq, although provable in Cubical Agda.
+Coinductive types in Rocq have the upside of providing definitional equalities, but have the downside that extensionality (or universal property) is not provable. They are provable in Cubical Agda.
 
-We explored an alternative known as the $\omega$-limit construction, which has the upside of provable extensionality, and the downside that some additional coherences are needed, although these are quite bounded and manageable. There is no alternative when working with Lean, which lacks coinductives altogether.
+We explored an alternative known as the $\omega$-limit construction which has the upside of provable extensionality, and the downside that some additional coherences are needed, although these are quite bounded and manageable. There is no alternative when working with Lean, which lacks coinductives altogether.
 
 \section{Paths in \texorpdfstring{$\Sigma$}{Σ}-types}
 
@@ -493,13 +493,13 @@ The decomposition lemmas for $\cohf$ and $\cohp$, otherwise referred to as ``pai
 The decomposition lemma for coh2-frame has several steps:
 \begin{enumerate}
   \item[(a)] Applying a map that commutes with pairings is trivial in Cubical Agda.
-  \item[(b)] Commutation of composition with pairings not trivial in Cubical Agda due to absence of regularity, but can be with more clever \texttt{hcomp} rules.
+  \item[(b)] Commutation of composition with pairings non-trivial in Cubical Agda due to absence of regularity, but can be with more clever \texttt{hcomp} rules.
   \item[(c)] Paired paths are equal when their components are, and this is trivial in Cubical Agda.
 \end{enumerate}
 
-Type and decomposition lemma for coh2-painting are not trivial in Cubical Agda, even with more clever \texttt{hcomp} rules.
+Type and decomposition lemma for coh2-painting are non-trivial in Cubical Agda, even with \texttt{hcomp} rules.
 
-In Narya, which implements Higher Observational Type Theory, we get observational identity types for $\Sigma$-types makes decomposition trivial for all of the above.
+In Narya, which implements Higher Observational Type Theory, we get observational identity types for $\Sigma$-types which make all the above decomposition lemmas trivial.
 
 \bibliographystyle{plainurl}
 \bibliography{paper}

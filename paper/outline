@@ -38,6 +38,8 @@ Type-theoretic features discussed
 - definitional sigma-types
 - coinductive
 
+## Outline
+
 1. Introduction
 
 - semi-simplicial sets in indexed and fibred forms
@@ -48,6 +50,8 @@ Our contributions:
 - we explore constructions of indexed semi-simplicial sets (0-types) and groupoids (1-types)
 - in this paper we present varios difficulties we encounter
 - and explore how different type theories and proof assistants can handle them
+
+Related work:
 
 - comparison with other constructions (?)
 
