@@ -222,15 +222,7 @@
 
 \section{Introduction}
 
-\paragraph*{Parametricity and its ramifications}
-
-Introduced by Reynolds in the context of programming language semantics~\cite{reynolds83}, relational parametricity is connected to several similar concepts in logic and mathematics. In its original formulation, it associates binary propositional relations to types. The variant in~\cite{GhaniNordvallOrsanigo16} associates proof-relevant binary relations to types, and the variant in~\cite{bernardy10} associates relations of arbitrary arity to types. This includes the case of unary relations which assigns predicates to types in the proof-irrelevant case, and families to types in the proof-relevant case. The unary relation case expresses what it means to belong in a type, and the binary relation case expresses what it means to be observationally equal in a type. The canonical predicate associated to $A \rightarrow B$ is the predicate over functions $f$ in $A \rightarrow B$ such that, for all $a$ in the canonical predicate associated to $A$, $f(a)$ is in the canonical predicate associated to $B$. Similarly, the canonical relation associated to $A \rightarrow B$ is the relation over functions $f$ and $f'$ in $A \rightarrow B$ such that, for all $a$ and $a'$ related through the canonical relation associated to $A$, $f(a)$ and $f'(a')$ are related through the canonical relation associated to $B$.
-
-Unary parametricity over a language is an extreme form of realisability using the language itself as language of realisers. As such, it relates to \emph{reducibility}, also known as \emph{Tait computability}~\cite{Tait67}, which is a semantic form of realisability. In the same vein, binary parametricity over a language can be seen as defining \emph{logical relations}~\cite{Plotkin73} over itself, since logical relations are a binary form of reducibility.
-
 Parametricity, like realisability, reducibility, and logical relations, is commonly expressed in \emph{indexed} form. Let us use a type-theoretic language featuring a type of subsingleton types called $\HProp$ and a type of sets $\HSet$. Then, predicates have type $A \rightarrow \HProp$, families have type $A \rightarrow \HSet$, relations have type $A \times A \rightarrow \HProp$, and relevant relations, sometimes called \emph{correspondences}, have type $A \times A \rightarrow \HSet$. All constructions in indexed form can also be expressed in the \emph{fibred} form, via the indexed-fibred correspondence: there is an equivalence between $A \rightarrow \HProp$ and $\Sigma B: \HSet. (B \stackrel{inj}{\rightarrow} A)$ in the proof-irrelevant case, and between $A \rightarrow \HSet$ and $\Sigma B: \HSet. (B \rightarrow A)$ in the proof-relevant case, for $A: \HSet$. A fibred approach to parametricity was considered in~\cite{atkey14}, who also suggested to iterate parametricity.
-
-\paragraph*{Iterated parametricity}
 
 The internalisation of parametricity in unary indexed form was studied in~\cite{bernardy12} leading to a type theory of iterated parametricity. Such a type theory can be interpreted in the ``unary'' form of cubical sets~\cite{bernardy15}. Cubical sets, in their standard definition as presheaves over a cubical category, can be seen as living on the fibred side of iterated parametricity.\footnote{Interestingly, this contrasts with the case of Grothendieck construction where presheaves live on the indexed side and fibrations on the fibred side} This was particularly emphasised in~\cite{johann17} which interprets cubical sets as higher-dimensional parametricity in fibred form. While iterated binary parametricity produces semi-cubical sets, it was also observed that iterated unary parametricity produces augmented semi-simplicial sets.\footnote{The authors learned it from Hugo Moeneclaey and Thorsten Altenkirch}
 
@@ -378,9 +370,30 @@ The definition of $\restrl$ relies on an equality expressing the commutation of 
 
 \section{Discussion on the formalisation of the construction}
 
-Formalising the construction
+We formalised the construction in several implementations of type theory, namely Lean, Rocq, Cubical Agda, as well as, partially, Narya, with the objective to eventually extend it to $\nu$-groupoids and further dimensions without encountering a transport hell. The following questions arise:
+\begin{itemize}
+  \item how to justify that the construction is well-founded?
+  \item the construction relies on higher-dimensional properties of equality: how to manage them avoiding transport hell?
+  \item the construction builds a coinductive family of families: what alternative encodings are available when coinductive types are not available?
+  \item the construction is expected to be fully compatible, how functional extensionality and strict propositions eventually enter the picture and impact or not the computability?
+  \item the construction highly stressed the proof assistant implementations: what can be said about it?
+\end{itemize}
 
-\section{Analysis of the recursive structure of iterated parametricity in indexed form\label{sec:detailed-construction}}
+We address these different points in the next sections.
+
+\subsection{Higher-dimensional properties of equality}
+
+\subsection{The use of coinductive types}
+
+\subsection{The representation of tuples: impact of functional extensionality}
+
+\subsection{Summary of advantages and drawbacks of the different proof assistants}
+
+For our purpose, where higher-order coherences and cubical (heterogeneous) equality matter, Narya is the system offering the type theory with the higher number of definitional properties, followed by Cubical Agda. Narya had no termination checker at the time of writing though, which makes the formalisation incomplete.
+
+Agda and Cubical Agda have the most expressive termination checkers, leading to the smoothest definitions among the different systems.
+
+\subsection{Well-foundedness of the construction}
 
 The well-foundedness of the construction of tables~\ref{tab:coind} to~\ref{tab:coh}, was justified in the previous work by induction on a large structure involving equational reasoning. We show instead in this paper that equational reasoning can be avoided, and that it is enough to build by induction on $n$ the following structure:
 
@@ -474,21 +487,9 @@ Then, $\cohp[n][p]$ has to be specified, for which the same analysis done for sp
 
 The specification of the six fields being complete, the induction step can be built. All of $\framep[n+1][\lbrack 0,p \rbrack]$, $\painting[n+1][\lbrack 0,p \rbrack]$, $\restrf[n+1][\lbrack 0,p \rbrack]$ and $\restrp[n+1][\lbrack 0,p \rbrack]$ have already been built, so only the construction of $\cohf[n+1][\lbrack 0,p \rbrack]$ and $\cohp[n+1][\lbrack 0,p \rbrack]$ remain. Details follow.
 
-\section{Differences between presentation and Rocq formalisation}
-\begin{itemize}
-  \item The formalisation is not parameterised by $n$ but instead by $k \defeq n - p$. This makes the presentation less intuitive since the dimension has to be mentally recomputed by adding $p$ to $k$, but it eases formalisation. The interesting information when building some component up to $p$ is not the dimension, but the distance from to the expected dimension, computationally speaking.
-  \item The structures $\fulldeps$, $\fulldepscohs$ and $\fulldepscoht$ from the informal presentation are implemented by using a ``zipper'' structure~\cite{Huet97}: anytime we build some construction at $p$, we split $\framep[n][\lbrack 0,n \rbrack]$ into two lists constructed in opposite directions: $\framep[n][\lbrack 0,p-1 \rbrack]$ and $\framep[n][\lbrack p,n \rbrack]$, which aids in proofs of induction on $p$.
-  \item In section \ref{sec:detailed-construction}, we left implicit the management of inequality proofs occurring in restrictions and coherence conditions. In practice, we stated inequalities as strict propositions~\cite{gilbert19}, or propositions whose proofs are all definitionally equal, which simplified formalisation.
-  \item Rocq does not support mutual fixpoints for which one component depends on another component in its type\footnote{also termed as a recursive-recursive definition~\cite{Forsberg13}}, nor mutual fixpoints including abbreviations, as we expect in sections~\ref{sec:mkframe}, \ref{sec:mkrestrf}, and \ref{sec:mkcohf}. We address the absence of abbreviations by defining abbreviations in advance and address the absence of recursive-recursive definitions by instead recursively building the $\Sigma$-type of the two components of the recursive-recursive definition, and recovering the individual components using projections.
-\end{itemize}
-
 \section{Comparison with previous work\label{sec:previous-work}}
 
 To address the dependency of $\restrf[n][p]$ in $\framep[n+1][p]$, and that of $\cohf[n][p]$ in $\framep[n+2][p]$ and $\restrf[n+1][p]$ without having to mix the specification of the induction hypothesis and the construction of the next step, the previous work~\cite{hr25} was assuming all of $\framep[n][p]$, $\framep[n+1][p]$, $\framep[n+2][p]$, $\restrf[n][p]$, $\restrf[n+1][p]$, and $\cohf[n][p]$, together with propositional equations defining $\framep[n+1][p]$, $\framep[n+2][p]$, and $\restrf[n+1][p]$. The induction step then constructed $\framep[n+3][p]$, $\restrf[n+2][p]$ and $\cohf[n+1][p]$ and inherited $\framep[n+1][p]$, $\framep[n+2][p]$ and $\restrf[n+1][p]$ from the induction hypothesis. The current work can be seen as the result of analysing how dependencies are finely organised so that those propositional equations are replaced by definitions of $\framep[n+1][p]$, $\framep[n+2][p]$ and $\restrf[n+1][p]$. In other words, in the previous work, the induction hypothesis combines assumptions of the form $\framep[n+1][p] : \HSet$ with equations of the form $\framep[n+1][0] = \unittype$ and $\framep[n+1][p+1] = \Sigma d:\framep[n+1][p].\Pi \epsilon.\painting[n][p](\restrf[n][p][0][\epsilon](d))$. These are replaced by a \emph{definition} of $\framep[n+1][p]$. And similarly for $\framep[n+2][p]$, $\restrf[n+1][p]$, as well as for $\painting[n+1][p]$, $\painting[n+2][p]$, $\restrp[n+1][p]$, in the current work.
-
-\section{Perspectives}
-
-Our construction shows a pattern: start from $\frametype$, define $\paintingtype$, mutually define $\framep$ and $\restrftype$, define $\painting$, define $\restrptype$, mutually define $\restrf$ and $\cohftype$, define $\restrp$, define $\cohptype$, mutually define $\cohf$ and $\cohttype$, define $\cohptype$. On $\HSet$, $\cohttype$ is trivially provable and the construction stops here. If we were working in an untruncated universe $U$, the construction would continue recursively: prove the coherence at dimension $i$ on frames mutually with the type of coherence on frames at dimension $i+1$, prove the coherence on paintings at dimension $i$, define the type of coherence on paintings at dimension $i+1$. Such an infinite process can again be represented using streams, so that from a stream at level $n$, a stream at level $n+1$ can be built, as in section~\ref{sec:detailed-construction}. This would solve the semi-simplicial type problem~\cite{UFwiki2012}.
 
 \bibliographystyle{plainurl}
 \bibliography{paper}

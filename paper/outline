@@ -37,3 +37,21 @@ Type-theoretic features discussed
 - sprop
 - definitional sigma-types
 - coinductive
+
+1. Introduction
+2. The construction
+
+- Tables showing types and definitions for:
+  - frame, layer, painting
+  - restr-frame, restr-layer, restr-painting
+  - coh-frame, coh-layer coh-painting
+- The coh2-frame type
+- The coh-layer decomposition lemma (`cohLayerP`)
+- coh2-frame is UIP for h-sets
+
+3. Recursion
+
+-
+- Rocq problem: the exlosion of conversion problems
+
+- 2-coherence type for frames, closed by UIP for h-sets
