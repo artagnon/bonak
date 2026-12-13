@@ -48,7 +48,7 @@ Type-theoretic features discussed
 - The coh2-frame type
 - The coh-layer decomposition lemma (`cohLayerP`)
 - coh2-frame is UIP for h-sets
-- compariosn with MSCS, relative (`k`) indices vs for paintings
+- compariosn with MSCS, relative (`k`) vs absolute indices for paintings
 
 3. Recursion
 
@@ -56,8 +56,26 @@ Type-theoretic features discussed
   - features of Agda termination checker that make this possible
   - the rewrite rules for `nat`
 - Rocq: how we make it work without fancy termination checker
-  - the `*Deps` structures and `*Block` structures
-  - mutual fixpoints for frame and types of rest-frame; restr-frame and types of coh-frame
+  - the `*Deps` and `*Block` structures
+  - mutual fixpoints for frame and type of rest-frame; restr-frame and type of coh-frame
   - the explosion of conversion problems
 
-- 2-coherence type for frames, closed by UIP for h-sets
+4. Layers
+
+Rocq:
+
+- functions of the arity
+  - advantage: definitional eta-rule
+  - disadvantage: funext doesn't compute
+- vectors
+  - advantage:
+  -
+- abstract layer signature
+  - advantage:
+  - disadvantage:
+
+Cubical Agda:
+
+- functions
+  - advantage: definitional eta-rule
+  - disadvantage: none, funext computes in Cubical
