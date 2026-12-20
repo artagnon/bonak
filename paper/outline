@@ -78,7 +78,7 @@ Dependent equality types:
 - Agda: one `mutual` block, recursion on `n`, `p`, `k`
   - features of Agda termination checker that make this possible
   - `--termination-depth` and why it matters
-  - the rewrite rules for `nat`
+  - the rewrite rules for `nat` (not necessary)
 - Rocq: how we make it work without fancy termination checker
   - the `*Deps` and `*Block` structures
   - mutual fixpoints for frame and type of rest-frame; restr-frame and type of coh-frame
@@ -100,7 +100,7 @@ Abstract layer signature
 - disadvantage: eta-rule propositional when working with abstract signature
 - but, finer instances (layer is literally painting for simplicial, no `λ (u: unit), ...`)
 - a version for grouoids, with higher paths
-- encasulating additional coherence that arises due to absense of definitional eta
+- encapsulating additional coherence that arises due to absense of definitional eta
 
 5. Infinite structures without coinductive types
 
@@ -135,6 +135,11 @@ Cubical Agda:
   - not trivial due to (b)
 - type and decomposition lemma for coh2-painting
   - not trivial in Cubical Agda, even with more clever `hcomp` rules
+
+- In Cubical Agda, we can alternatively represent hexagon as a triple (diagonal,
+  left square, right square), instead of the square with 2 paths being
+  composites. With this representation, we don't need (b), and the decomposition
+  lemma becomes definitional pairing.
 
 Narya (HOTT):
 
