@@ -286,7 +286,7 @@
 % The eqntable environment
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
 \NewEnviron{eqntable}[1]{
-  \begin{table}[H]
+  \begin{table}[htbp]
   \smfontsize
   \begin{tabularx}{\linewidth}{
     @{}
@@ -310,6 +310,16 @@
 % \eqnarg is slightly more involved: output ( ... ) if not in mask,
 % and { ... } if in mask
 \newcommandx*{\eqnarg}[3]{\ifinmask[bonak]{#1}[#2]{\{#2:#3\}}{(#2:#3)}}
+
+% Float placement: fill pages with text, and stack the floats of a
+% float page from the top.
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
 
 \begin{document}
 \title{An indexed construction of degeneracies in simplicial and cubical sets}
@@ -344,6 +354,7 @@ In this paper, we extend $\nu$-sets in indexed form with operations that insert 
 \newcommand{\LEFT}{-}
 \newcommand{\RIGHT}{+}
 
+\clearpage
 \section{Preliminaries}
 \subsection{Fibred \texorpdfstring{$\nu$}{nu}-sets}
 \label{sec:fibred-nu-sets}
@@ -430,20 +441,20 @@ In Table~\ref{tab:dgn-flavors}, dimensions start at $-1$ in the unary case and a
 % q      ε₀b  ε₀c
 % b c      ε₋₁a
 % ε₁(q)  = a
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \input{figures/degeneracy-comparison-style.tex}
   \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{0.152\linewidth}YY@{}}
     \toprule
     Source                  & Parametric degeneracies                                                                                                                          & Connecting degeneracies                                           \\
     \midrule
-    \multicolumn{3}{c}{Unary case ($\nu=1$), over $a:\Xof{-1}$}                                                                                                                                                                                    \\[0.4em]
+    \multicolumn{3}{c}{Unary case ($\nu=1$), over $a:\Xof{-1}$}                                                                                                                                                                                    \\
                             & $\paramdegen{n}{i}$, $-1\leq i\leq n$                                                                                                            & $\connectdegen{n}{i}{}$, $-1<i\leq n$                             \\
     \midrule
     \makecell{$n=0$ \\ $b$}
-                            & \makecell{\comparisonEdge{\paramdegen{-1}{-1}(a)}{b}{\paramdegen{0}{-1}(b)}{} \\[1em]
+                            & \makecell{\comparisonEdge{\paramdegen{-1}{-1}(a)}{b}{\paramdegen{0}{-1}(b)}{} \\[0.5em]
                                 \comparisonEdge{b}{\paramdegen{-1}{-1}(a)}{\paramdegen{0}{0}(b)}{}}
-                            & \comparisonEdge{b}{b}{\connectdegen{0}{0}{}(b)}{}                                                                                                                                                                    \\[1em]
+                            & \comparisonEdge{b}{b}{\connectdegen{0}{0}{}(b)}{}                                                                                                                                                                    \\[0.5em]
     \makecell{$n=1$ \\ \comparisonEdge{b}{c}{q}{}}
                             & \begin{tabular}{@{}cc@{}}
                                 \comparisonTriangleRevL{\paramdegen{-1}{-1}(a)}{b}{c}{\paramdegen{0}{-1}(b)}{\paramdegen{0}{-1}(c)}{q}{\paramdegen{1}{-1}(q)} &
@@ -454,10 +465,10 @@ In Table~\ref{tab:dgn-flavors}, dimensions start at $-1$ in the unary case and a
                                 \comparisonTriangleConnect{b}{b}{c}{\connectdegen{0}{0}{}(b)}{q}{q}{\connectdegen{1}{0}{}(q)}\hspace{3mm}%
                                 \comparisonTriangle{c}{b}{c}{q}{\connectdegen{0}{0}{}(c)}{q}{\connectdegen{1}{1}{}(q)}                                                                                              \\
     \midrule
-    \multicolumn{3}{c}{Binary case ($\nu=2$)}                                                                                                                                                                                                      \\[0.4em]
+    \multicolumn{3}{c}{Binary case ($\nu=2$)}                                                                                                                                                                                                      \\
                             & $\paramdegen{n}{i}$, $i\leq n$                                                                                                                   & $\connectdegen{n}{i}{\alpha}$, $i<n$, $\alpha\in\{\LEFT,\RIGHT\}$ \\
     \midrule
-    \makecell{$n=0$ \\ $b$} & \comparisonEdge{b}{b}{\paramdegen{0}{0}(b)}{}                                                                                                    & None                                                              \\[1em]
+    \makecell{$n=0$ \\ $b$} & \comparisonEdge{b}{b}{\paramdegen{0}{0}(b)}{}                                                                                                    & None                                                              \\[0.5em]
     \makecell{$n=1$ \\ \comparisonEdge{b}{c}{q}{}}
                             & \comparisonSquare{b}{c}{b}{c}{q}{\paramdegen{0}{0}(b)}{\paramdegen{0}{0}(c)}{q}{\paramdegen{1}{0}(q)}\hspace{3mm}                                                                                                    %
     \comparisonSquare{b}{b}{c}{c}{\paramdegen{0}{0}(b)}{q}{q}{\paramdegen{0}{0}(c)}{\paramdegen{1}{1}(q)}
@@ -485,11 +496,12 @@ For arbitrary arity $\nu$, the indexed presentation is obtained from the preshea
   (\Sigma A : \HSet. A \rightarrow B) \simeq (B \rightarrow \HSet)
 \]
 
-\begin{figure}[H]
-  \begin{equation*}
+\begin{figure}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{0.95}
+  $\displaystyle
     \begin{array}{cllccllll}
-      \multicolumn{3}{c}{\mbox{\emph{fibred form}}} & \quad\mathit{vs}\quad & \multicolumn{3}{l}{\mbox{\emph{indexed form}}}                                                                                                                                                                                                                                                                                                                        \\
-      \\
+      \multicolumn{3}{c}{\mbox{\emph{fibred form}}} & \quad\mathit{vs}\quad & \multicolumn{3}{l}{\mbox{\emph{indexed form}}}                                                                                                                                                                                                                                                                                                                        \\[0.3em]
       \Yof{0}                                       & :                     & \HSet                                          &  & \Xof{0}                                                                                                                                 & :                & \HSet                                                                                                                            & \mbox{(points)}   \\
       \uparrow\uparrow                                                                                                                                                                                                                                                                                                                                                                                                                              \\
       \Yof{1}                                       & :                     & \HSet                                          &  & \Xof{1}                                                                                                                                 & :                & \Xof{0} \times \Xof{0} \rightarrow \HSet                                                                                         & \mbox{(segments)} \\
@@ -498,8 +510,7 @@ For arbitrary arity $\nu$, the indexed presentation is obtained from the preshea
                                                     &                       &                                                &  &                                                                                                                                         &                  & \Pi (\xof{0}{\RIGHT\LEFT},\xof{0}{\RIGHT\RIGHT}).\, \Pi \xof{1}{\RIGHT*}:\Xof{1} (\xof{0}{\RIGHT\LEFT},\xof{0}{\RIGHT\RIGHT}).\,                     \\
       \multicolumn{3}{c}{\mbox{~+ coherences}}      &                       &                                                &  & \Xof{1} (\xof{0}{\LEFT\LEFT},\xof{0}{\RIGHT\LEFT}) \times \Xof{1} (\xof{0}{\LEFT\RIGHT},\xof{0}{\RIGHT\RIGHT}) \rightarrow \HSet \qquad & \mbox{(squares)}                                                                                                                                                        \\
       \vdots                                        &                       &                                                &  & \vdots                                                                                                                                                                                                                                                                                                            \\
-    \end{array}
-  \end{equation*}
+    \end{array}$
   \caption{Fibred and indexed presentations of semi--cubical sets.}
   \label{fig:fibred-indexed-faces}
 \end{figure}
@@ -511,11 +522,12 @@ We write $\X$ for the type of indexed presentations of $\nu$--sets. For the fixe
 \end{equation*}
 Here $\operatorname{Functor}(C,\HSet)$ denotes the type of set-valued functors on $C$. This correspondence is an iterated variant of the \emph{Grothendieck construction}; in contrast to the usual equivalence between discrete fibrations and presheaves, presheaves are now seen as living on the fibred side, as $\hexagon$ is a direct category.
 
-\begin{figure}[H]
-  \begin{equation*}
+\begin{figure}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{0.95}
+  $\displaystyle
     \begin{array}{cllccllll}
-      \multicolumn{3}{c}{\mbox{\emph{fibred form}}}            & \quad\mathit{vs}\quad                                                                                                                 & \multicolumn{3}{l}{\mbox{\emph{indexed form}}}                                                                                                                                                                                                                                                                                                                                                                                                                                                   \\
-      \\
+      \multicolumn{3}{c}{\mbox{\emph{fibred form}}}            & \quad\mathit{vs}\quad                                                                                                                 & \multicolumn{3}{l}{\mbox{\emph{indexed form}}}                                                                                                                                                                                                                                                                                                                                                                                                                                                   \\[0.3em]
       \Yof{0}                                                  & :                                                                                                                                     & \HSet                                                                                                                    &  & \Xof{0}                                                                                                                                 & :                & \HSet                                                                                                                                                                             & \mbox{(points)}   \\
       \uparrow\!\downarrow\uparrow                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \\
       \Yof{1}                                                  & :                                                                                                                                     & \HSet                                                                                                                    &  & \Xof{1}                                                                                                                                 & :                & \Xof{0} \times \Xof{0} \rightarrow \HSet                                                                                                                                          & \mbox{(segments)} \\
@@ -530,11 +542,9 @@ Here $\operatorname{Functor}(C,\HSet)$ denotes the type of set-valued functors o
                                                                &                                                                                                                                       &                                                                                                                          &  &                                                                                                                                         &                  & \Xof{2}((\xof{0}{\LEFT},\xof{0}{\RIGHT}),\xofonearg{1},(\xof{0}{\LEFT},\xof{0}{\RIGHT}),\xofonearg{1},(\varepsilonof{0}{0}(\xof{0}{\LEFT}),\varepsilonof{0}{0}(\xof{0}{\RIGHT})))                     \\
                                                                &                                                                                                                                       &                                                                                                                          &  &
       \mathsf{cohL}_1                                          &
-      :                                                        & \Pi x^0:\Xof{0}.\, \varepsilonof{1}{0} (x^0, x^0,\varepsilonof{0}{0} (x^0)) = \varepsilonof{1}{1} (x^0,x^0,\varepsilonof{0}{0} (x^0))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    \\
-
+      :                                                        & \Pi x^0:\Xof{0}.\, \varepsilonof{1}{0} (x^0, x^0,\varepsilonof{0}{0} (x^0)) = \varepsilonof{1}{1} (x^0,x^0,\varepsilonof{0}{0} (x^0))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    \\[0em]
       \vdots                                                   &                                                                                                                                       &                                                                                                                          &  & \vdots                                                                                                                                                                                                                                                                                                                                                             \\
-    \end{array}
-  \end{equation*}
+    \end{array}$
   \caption{Fibred and indexed presentations of cubical sets with degeneracies. The indexed presentation explicitly supplies degeneracies and their mutual coherences.}
   \label{fig:fibred-indexed-degeneracies}
 \end{figure}
@@ -557,7 +567,7 @@ Let $p\leq n$ be the prefix height and $k:=n-p$ the number of remaining layers. 
 
 Figure~\ref{fig:cube-prefixes} illustrates the prefixes for $n=3$ and $\nu=2$. The first layer supplies the left and right face paintings. The next adds the bottom and top face paintings over the edges already supplied by the first layer. The final layer adds the front and back face paintings over their completed boundaries, yielding the full frame. Thus each new layer uses the boundary data in the preceding prefix. A painting over the first prefix supplies the remaining four faces, compatible with the two already supplied, together with a cube cell filling the completed boundary. Over the full frame, a painting supplies only the cube cell.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begingroup
   \input{figures/cubical-boundaries-style.tex}
@@ -599,7 +609,7 @@ Figure~\ref{fig:cube-prefixes} illustrates the prefixes for $n=3$ and $\nu=2$. T
 \label{sec:dgn-construction}
 The boundary of a degenerate cell contains a repeated layer at the inserted direction, together with degeneracies of the original faces. This suggests building the boundary layer by layer, inserting the repeated layer when the prefix reaches the chosen direction. Figure~\ref{fig:degeneracy-layers} illustrates the three insertion positions for a square, showing the separate layers and their assembled full frame.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begingroup
   \input{figures/cubical-boundaries-style.tex}
@@ -657,7 +667,7 @@ The families $L$ supply the cell degeneracies. The face--degeneracy laws are pro
 
 Figure~\ref{fig:arch-refl} shows how the Below and Above operations fit together. The frame operations proceed from Below to Above, while the painting operations proceed in the reverse order, ending with the supplied $L$ when $k=0$. The zero-direction layer is the common boundary case: it transports the input painting to form the constant layer. The layer definitions use the frame coherences $\relRestrReflBelowInf$, $\relRestrReflBelowId$, and $\relRestrReflAboveSup$, whose types and proofs are developed in Section~\ref{sec:coherences}. Purple arrows mark dependencies in the boundary cases, including the transition between Below and Above.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \input{figures/architecture-refl.tex}
   \caption{Construction of Below and Above degeneracies. The equations and types are given in Tables~\ref{tab:reflbelow} and~\ref{tab:reflabove}.}
@@ -796,7 +806,7 @@ Figure~\ref{fig:arch-coh-refl} shows the three stages. The frame proofs proceed 
 
 Each transition introduces a zero-direction layer proof. The mixed stage uses the square in Figure~\ref{fig:coh2-refl-ba-zero}, and the Above--Above stage uses the square in Figure~\ref{fig:coh2-refl-aa-zero}. Together with the preceding families, there are seven hexagonal and four square obligations, all discharged by $\UIP$.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \input{figures/architecture-coh-refl.tex}
   \caption{Three stages of $\relReflRefl$. The frame and painting dependencies run in opposite directions. The full-frame painting base uses supplied compatibility $\mathsf{cohL}$.}

@@ -1,9 +1,10 @@
-% Fixed geometry for Table 1: edges and square sides are 18 mm;
-% isosceles triangles have a 23.4 mm base and a height of 9 sqrt(3) mm.
+% Fixed geometry for Table 1: edges and square sides are 15 mm;
+% isosceles triangles have a 22.5 mm base and a height of 15 mm.
+% Each picture reserves 6.8 mm beside its outer vertices for labels.
 \tikzset{
-  comparison diagram/.style={x=18mm,y=18mm,baseline=(current bounding box.center),
-      font=\small,line width=.4pt,
-      every node/.style={inner sep=3pt}},
+  comparison diagram/.style={x=15mm,y=15mm,baseline=(current bounding box.center),
+      font=\footnotesize,line width=.4pt,
+      every node/.style={inner sep=2pt}},
   comparison edge/.style={-{Latex[length=1.3mm]},shorten <=.6mm,shorten >=.6mm},
   comparison cell/.style={comparison edge,double,double distance=.5pt},
   comparison label/.style={fill=white,inner xsep=2.5pt,inner ysep=3pt}
@@ -15,72 +16,80 @@
     \draw[comparison edge,#4] (0,0) -- node[above] {$#3$} (1,0);
   \end{tikzpicture}%
 }
+% A shorter edge for the source column
+\newcommand{\comparisonSourceEdge}[3]{%
+  \begin{tikzpicture}[comparison diagram,x=8mm]
+    \node[left] at (0,0) {$#1$};
+    \node[right] at (1,0) {$#2$};
+    \draw[comparison edge] (0,0) -- node[above] {$#3$} (1,0);
+  \end{tikzpicture}%
+}
 % Top, left, right vertices; left, right, bottom edges; filling.
 \newcommand{\comparisonTriangleRevL}[7]{%
   \begin{tikzpicture}[comparison diagram]
-    \coordinate (T) at (.5,{sqrt(3)/2});
-    \coordinate (L) at (-.15,0);
-    \coordinate (R) at (1.15,0);
+    \coordinate (T) at (.5,1);
+    \coordinate (L) at (-.25,0);
+    \coordinate (R) at (1.25,0);
     \node[above] at (T) {$#1$};
     \node[left] at (L) {$#2$};
     \node[right] at (R) {$#3$};
-    \draw[comparison cell] (.5,.74) -- node[comparison label,inner xsep=1pt,inner ysep=2pt] {$#7$} (.5,.06);
+    \draw[comparison cell] (.5,.90) -- node[comparison label,inner sep=1pt] {$#7$} (.5,.02);
     \draw[comparison edge] (T) -- node[left=1pt] {$#4$} (L);
     \draw[comparison edge] (T) -- node[right=1pt] {$#5$} (R);
     \draw[comparison edge] (L) -- node[below] {$#6$} (R);
     \pgfresetboundingbox
-    \path[use as bounding box] (-.65cm,-.5cm) rectangle (2.45cm,2cm);
+    \path[use as bounding box] (-.68cm,-.4cm) rectangle ([shift={(.68cm,.3cm)}]1,1);
   \end{tikzpicture}%
 }
 % Top, left, right vertices; left, right, bottom edges; filling.
 \newcommand{\comparisonTriangle}[7]{%
   \begin{tikzpicture}[comparison diagram]
-    \coordinate (T) at (.5,{sqrt(3)/2});
-    \coordinate (L) at (-.15,0);
-    \coordinate (R) at (1.15,0);
+    \coordinate (T) at (.5,1);
+    \coordinate (L) at (-.25,0);
+    \coordinate (R) at (1.25,0);
     \node[above] at (T) {$#1$};
     \node[left] at (L) {$#2$};
     \node[right] at (R) {$#3$};
-    \draw[comparison cell] (.5,.74) -- node[comparison label,inner xsep=1pt,inner ysep=2pt] {$#7$} (.5,.06);
+    \draw[comparison cell] (.5,.90) -- node[comparison label,inner sep=1pt] {$#7$} (.5,.02);
     \draw[comparison edge] (L) -- node[left=1pt] {$#4$} (T);
     \draw[comparison edge] (R) -- node[right=1pt] {$#5$} (T);
     \draw[comparison edge] (L) -- node[below] {$#6$} (R);
     \pgfresetboundingbox
-    \path[use as bounding box] (-.65cm,-.5cm) rectangle (2.45cm,2cm);
+    \path[use as bounding box] (-.68cm,-.4cm) rectangle ([shift={(.68cm,.3cm)}]1,1);
   \end{tikzpicture}%
 }
 % Top, left, right vertices; left, right, bottom edges; filling.
 \newcommand{\comparisonTriangleRevR}[7]{%
   \begin{tikzpicture}[comparison diagram]
-    \coordinate (T) at (.5,{sqrt(3)/2});
-    \coordinate (L) at (-.15,0);
-    \coordinate (R) at (1.15,0);
+    \coordinate (T) at (.5,1);
+    \coordinate (L) at (-.25,0);
+    \coordinate (R) at (1.25,0);
     \node[above] at (T) {$#1$};
     \node[left] at (L) {$#2$};
     \node[right] at (R) {$#3$};
-    \draw[comparison cell] (.5,.74) -- node[comparison label,inner xsep=1pt,inner ysep=2pt] {$#7$} (.5,.06);
+    \draw[comparison cell] (.5,.90) -- node[comparison label,inner sep=1pt] {$#7$} (.5,.02);
     \draw[comparison edge] (T) -- node[left=1pt] {$#4$} (L);
     \draw[comparison edge] (R) -- node[right=1pt] {$#5$} (T);
     \draw[comparison edge] (R) -- node[below] {$#6$} (L);
     \pgfresetboundingbox
-    \path[use as bounding box] (-.65cm,-.5cm) rectangle (2.45cm,2cm);
+    \path[use as bounding box] (-.68cm,-.4cm) rectangle ([shift={(.68cm,.3cm)}]1,1);
   \end{tikzpicture}%
 }
 % Top, left, right vertices; left, right, bottom edges; filling.
 \newcommand{\comparisonTriangleConnect}[7]{%
   \begin{tikzpicture}[comparison diagram]
-    \coordinate (T) at (.5,{sqrt(3)/2});
-    \coordinate (L) at (-.15,0);
-    \coordinate (R) at (1.15,0);
+    \coordinate (T) at (.5,1);
+    \coordinate (L) at (-.25,0);
+    \coordinate (R) at (1.25,0);
     \node[above] at (T) {$#1$};
     \node[left] at (L) {$#2$};
     \node[right] at (R) {$#3$};
-    \draw[comparison cell] (.5,.74) -- node[comparison label,inner xsep=1pt,inner ysep=2pt] {$#7$} (.5,.06);
+    \draw[comparison cell] (.5,.90) -- node[comparison label,inner sep=1pt] {$#7$} (.5,.02);
     \draw[comparison edge] (L) -- node[left=1pt] {$#4$} (T);
     \draw[comparison edge] (T) -- node[right=1pt] {$#5$} (R);
     \draw[comparison edge] (L) -- node[below] {$#6$} (R);
     \pgfresetboundingbox
-    \path[use as bounding box] (-.65cm,-.5cm) rectangle (2.45cm,2cm);
+    \path[use as bounding box] (-.68cm,-.4cm) rectangle ([shift={(.68cm,.3cm)}]1,1);
   \end{tikzpicture}%
 }
 % Top-left, top-right, bottom-left, bottom-right vertices;
@@ -97,6 +106,6 @@
     \draw[comparison edge] (0,0) -- node[below] {$#8$} (1,0);
     \draw[comparison cell] (.5,.92) -- node[comparison label] {$#9$} (.5,.08);
     \pgfresetboundingbox
-    \path[use as bounding box] (-.65cm,-.5cm) rectangle (2.45cm,2.25cm);
+    \path[use as bounding box] (-.68cm,-.45cm) rectangle ([shift={(.68cm,.4cm)}]1,1);
   \end{tikzpicture}%
 }
