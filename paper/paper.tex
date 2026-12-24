@@ -169,7 +169,8 @@
 \newcommandx{\depscohttype}[2][1,2]{\depsmacro{DEPS}{coh2}{chestnut}[#1][#2]}
 \newcommandx{\fulldepscohttype}[1][1]{\depsmacro{DEPS}{fullcoh2}{chestnut}[#1]}
 
-\newcommandx{\coht}[7][1,2,3,4,5,6,7]{\cohtwo{frame}[#3][#4][#5][#6][#7][#1][#2][]}
+\newcommandx{\cohtf}[7][1,2,3,4,5,6,7]{\cohtwo{frame}[#3][#4][#5][#6][#7][#1][#2][]}
+\newcommandx{\cohtp}[7][1,2,3,4,5,6,7]{\cohtwo{painting}[#3][#4][#5][#6][#7][#1][#2][]}
 
 % Kerning for star
 \newcommand{\kstar}{{\star}}
@@ -482,7 +483,7 @@ Finally, we can use an abstract layer signature which makes extensionality compu
 
 \section{Infinite structures without coinductive types}
 
-Coinductive types in Rocq have the upside of providing definitional equalities, but have the downside that extensionality (or universal property) is not provable. They are provable in Cubical Agda.
+Coinductive types in Rocq have the upside of providing $\beta$-reduction rules, but have the downside that extensionality (or universal property) is not provable. They are provable in Cubical Agda.
 
 We explored an alternative known as the $\omega$-limit construction which has the upside of provable extensionality, and the downside that some additional coherences are needed, although these are quite bounded and manageable. There is no alternative when working with Lean, which lacks coinductives altogether.
 
@@ -490,14 +491,14 @@ We explored an alternative known as the $\omega$-limit construction which has th
 
 The decomposition lemmas for $\cohf$ and $\cohp$, otherwise referred to as ``pairings'', are trivial in Cubical Agda.
 
-The decomposition lemma for coh2-frame has several steps:
+The decomposition lemma for $\cohtf$ has several steps:
 \begin{enumerate}
   \item[(a)] Applying a map that commutes with pairings is trivial in Cubical Agda.
   \item[(b)] Commutation of composition with pairings non-trivial in Cubical Agda due to absence of regularity, but can be with more clever \texttt{hcomp} rules.
   \item[(c)] Paired paths are equal when their components are, and this is trivial in Cubical Agda.
 \end{enumerate}
 
-Type and decomposition lemma for coh2-painting are non-trivial in Cubical Agda, even with \texttt{hcomp} rules.
+Type and decomposition lemma for $\cohtp$ are non-trivial in Cubical Agda, even with \texttt{hcomp} rules.
 
 In Narya, which implements Higher Observational Type Theory, we get observational identity types for $\Sigma$-types which make all the above decomposition lemmas trivial.
 
