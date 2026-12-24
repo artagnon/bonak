@@ -6,8 +6,8 @@
   \eqnline{\cIF{n}{p}{q}{r}}
   {\makecell{\eqnarg{cohframe}{d}{\framep[n+1][p]} \\
       \ensuremath{r\leq q\leq k}}}
-  {:}{\eqnsplit{\cSF{q}{\cRF{r}{\alpha}{d}}}
-        {\cRF{r}{\alpha}{\cSF{q+1}{d}}}}
+  {:}{\mbox{$\cSF{q}{\cRF{r}{\alpha}{d}}
+        =\cRF{r}{\alpha}{\cSF{q+1}{d}}$}}
   \eqnline{\cIF{n}{0}{q}{r}}{\unitpoint}{\defeq}{\mathsf{refl}}
   \eqnline{\cIF{n}{p+1}{q}{r}}{(d,l)}{\defeq}
   {\left(\begin{aligned}
@@ -19,8 +19,9 @@
   {\makecell{\eqnarg{cohlayer}{d}{\framep[n+1][p]} \\
       \eqnarg{cohlayer}{l}{\layer[n+1][p](d)} \\
       \ensuremath{r\leq q<k}}}
-  {:}{\eqnsplitover{\cIF{n}{p}{q+1}{r+1}(d)}{\cSL{q}{\cRL{r}{\alpha}{l}}}
-        {\cRL{r}{\alpha}{\cSL{q+1}{l}}}}
+  {:}{\mbox{$\cSL{q}{\cRL{r}{\alpha}{l}}
+        =_{\cIF{n}{p}{q+1}{r+1}(d)}
+        \cRL{r}{\alpha}{\cSL{q+1}{l}}$}}
   \eqnline{\cIL{n}{p}{q}{r}}{d~l}{\defeq}
   {\lambda\gamma.\,\cIP{n-1}{p}{q}{r}
     (\cRF{0}{\gamma}{d},l(\gamma))}
@@ -29,8 +30,9 @@
   {\makecell{\eqnarg{cohpainting}{d}{\framep[n+1][p]} \\
       \eqnarg{cohpainting}{c}{\painting[n+1][p](d)} \\
       \ensuremath{r\leq q\leq k}}}
-  {:}{\eqnsplitover{\cIF{n}{p}{q}{r}(d)}{\cSP{q}{\cRP{r}{\alpha}{c}}}
-        {\cRP{r}{\alpha}{\cSP{q+1}{c}}}}
+  {:}{\mbox{$\cSP{q}{\cRP{r}{\alpha}{c}}
+        =_{\cIF{n}{p}{q}{r}(d)}
+        \cRP{r}{\alpha}{\cSP{q+1}{c}}$}}
   \eqnline{\cIP{n}{p}{q}{0}}{d~(l,c)}{\defeq}{\mathsf{refl}}
   \eqnline{\cIP{n}{p}{q+1}{r+1}}{d~(l,c)}{\defeq}
   {\left(\begin{aligned}

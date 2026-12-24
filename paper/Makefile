@@ -1,2 +1,2 @@
 all:
-	latexmk -pdf --halt-on-error --interaction=nonstopmode paper
+	latexmk -lualatex --halt-on-error --interaction=nonstop -shell-escape paper
