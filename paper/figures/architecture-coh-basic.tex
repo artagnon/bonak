@@ -1,239 +1,239 @@
 % Principal defining-term dependencies.
 \begingroup
 \scriptsize
-\input{figures/architecture-style.tex}%
+\input{figures/architecture-style.tex}
 \begin{tikzpicture}[x=1cm,y=-1cm,scale=0.95]
   % s0-UIP
-  \fill[grayink!4] (0,0) rectangle (2.9975,0.88);
-  \fill[grayink!16] (0,0) rectangle (2.9975,0.44);
-  \draw[grayink,line width=.6pt] (0,0) rectangle (2.9975,0.88);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (0.14,0.22) {UIP};
-  \draw[grayink!35,line width=.35pt] (0,0.44) -- (2.9975,0.44);
-  \node[anchor=west,inner sep=0pt] at (0.14,0.66) {frame types are sets};
+  \fill[grayink!4] (0.214,0) rectangle (2.986,0.88);
+  \fill[grayink!16] (0.214,0) rectangle (2.986,0.44);
+  \draw[grayink,line width=.6pt] (0.214,0) rectangle (2.986,0.88);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (0.354,0.22) {UIP};
+  \draw[grayink!35,line width=.35pt] (0.214,0.44) -- (2.986,0.44);
+  \node[anchor=west,inner sep=0pt] at (0.354,0.66) {frame types are sets};
   % s0-C
-  \fill[frameink!4] (0.32,2.08) rectangle (2.522,3.4);
-  \fill[frameink!16] (0.32,2.08) rectangle (2.522,2.52);
-  \draw[frameink,line width=.6pt] (0.32,2.08) rectangle (2.522,3.4);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (0.46,2.3) {$\cname{coh2}{}{frame}{}{}$};
-  \draw[frameink!35,line width=.35pt] (0.32,2.52) -- (2.522,2.52);
-  \node[anchor=west,inner sep=0pt] at (0.46,2.74) {$s\leq r\leq q\leq k$};
-  \draw[frameink!35,line width=.35pt] (0.32,2.96) -- (2.522,2.96);
-  \node[anchor=west,inner sep=0pt] at (0.46,3.18) {\hyperref[fig:coh2-dd]{\textbf{hex.}~\ref*{fig:coh2-dd}}};
+  \fill[frameink!4] (0.1619,1.23) rectangle (2.1181,2.55);
+  \fill[frameink!16] (0.1619,1.23) rectangle (2.1181,1.67);
+  \draw[frameink,line width=.6pt] (0.1619,1.23) rectangle (2.1181,2.55);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (0.3019,1.45) {$\cname{coh2}{}{frame}{}{}$};
+  \draw[frameink!35,line width=.35pt] (0.1619,1.67) -- (2.1181,1.67);
+  \node[anchor=west,inner sep=0pt] at (0.3019,1.89) {$s\leq r\leq q\leq k$};
+  \draw[frameink!35,line width=.35pt] (0.1619,2.11) -- (2.1181,2.11);
+  \node[anchor=west,inner sep=0pt] at (0.3019,2.33) {\hyperref[fig:coh2-dd]{\textbf{hex.}~\ref*{fig:coh2-dd}}};
   % s0-old
-  \fill[paintingink!4] (1.7267,1.04) rectangle (4.7647,1.92);
-  \fill[paintingink!16] (1.7267,1.04) rectangle (4.7647,1.48);
-  \draw[paintingink,line width=.6pt] (1.7267,1.04) rectangle (4.7647,1.92);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (1.8667,1.26) {$\cname{coh}{}{painting}{}{n-1}$};
-  \draw[paintingink!35,line width=.35pt] (1.7267,1.48) -- (4.7647,1.48);
-  \node[anchor=west,inner sep=0pt] at (1.8667,1.7) {preceding dimension};
+  \fill[paintingink!4] (2.4561,1.23) rectangle (5.25,2.11);
+  \fill[paintingink!16] (2.4561,1.23) rectangle (5.25,1.67);
+  \draw[paintingink,line width=.6pt] (2.4561,1.23) rectangle (5.25,2.11);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (2.5961,1.45) {$\cname{coh}{}{painting}{}{n-1}$};
+  \draw[paintingink!35,line width=.35pt] (2.4561,1.67) -- (5.25,1.67);
+  \node[anchor=west,inner sep=0pt] at (2.5961,1.89) {preceding dimension};
   % s0-L
-  \fill[green!4] (2.872,2.08) rectangle (4.5347,3.84);
-  \fill[green!16] (2.872,2.08) rectangle (4.5347,2.52);
-  \draw[green,line width=.6pt] (2.872,2.08) rectangle (4.5347,3.84);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (3.012,2.3) {$\cname{coh}{}{layer}{}{}$};
-  \draw[green!35,line width=.35pt] (2.872,2.52) -- (4.5347,2.52);
-  \node[anchor=west,inner sep=0pt] at (3.012,2.74) {$r\leq q<k$};
-  \draw[green!35,line width=.35pt] (2.872,2.96) -- (4.5347,2.96);
-  \node[anchor=west,inner sep=0pt] at (3.012,3.18) {$\cname{coh2}{}{frame}{}{}$};
-  \draw[green!35,line width=.35pt] (2.872,3.4) -- (4.5347,3.4);
-  \node[anchor=west,inner sep=0pt] at (3.012,3.62) {$\cname{coh}{}{painting}{}{n-1}$};
+  \fill[green!4] (2.0042,2.9) rectangle (3.4958,4.66);
+  \fill[green!16] (2.0042,2.9) rectangle (3.4958,3.34);
+  \draw[green,line width=.6pt] (2.0042,2.9) rectangle (3.4958,4.66);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (2.1442,3.12) {$\cname{coh}{}{layer}{}{}$};
+  \draw[green!35,line width=.35pt] (2.0042,3.34) -- (3.4958,3.34);
+  \node[anchor=west,inner sep=0pt] at (2.1442,3.56) {$r\leq q<k$};
+  \draw[green!35,line width=.35pt] (2.0042,3.78) -- (3.4958,3.78);
+  \node[anchor=west,inner sep=0pt] at (2.1442,4) {$\cname{coh2}{}{frame}{}{}$};
+  \draw[green!35,line width=.35pt] (2.0042,4.22) -- (3.4958,4.22);
+  \node[anchor=west,inner sep=0pt] at (2.1442,4.44) {$\cname{coh}{}{painting}{}{n-1}$};
   % s0-F
-  \fill[frameink!4] (0.916,4) rectangle (3.9747,6.64);
-  \fill[frameink!16] (0.916,4) rectangle (3.9747,4.44);
-  \draw[frameink,line width=.6pt] (0.916,4) rectangle (3.9747,6.64);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (1.056,4.22) {$\cname{coh}{}{frame}{}{}$};
-  \draw[frameink!35,line width=.35pt] (0.916,4.44) -- (3.9747,4.44);
-  \node[anchor=west,inner sep=0pt] at (1.056,4.66) {$r\leq q\leq k$};
-  \draw[frameink!35,line width=.35pt] (0.916,4.88) -- (3.9747,4.88);
-  \node[anchor=west,inner sep=0pt] at (1.056,5.1) {$p=0$: reflexivity};
-  \draw[frameink!35,line width=.35pt] (0.916,5.32) -- (3.9747,5.32);
-  \node[anchor=west,inner sep=0pt] at (1.056,5.54) {$p=p'+1$:};
-  \draw[frameink!35,line width=.35pt] (0.916,5.76) -- (3.9747,5.76);
-  \node[anchor=west,inner sep=0pt] at (1.056,5.98) {\quad $\cname{coh}{}{frame}{}{}$ (recursive)};
-  \draw[frameink!35,line width=.35pt] (0.916,6.2) -- (3.9747,6.2);
-  \node[anchor=west,inner sep=0pt] at (1.056,6.42) {\quad $\cname{coh}{}{layer}{}{}$};
+  \fill[frameink!4] (1.2715,5.29) rectangle (4.2285,7.93);
+  \fill[frameink!16] (1.2715,5.29) rectangle (4.2285,5.73);
+  \draw[frameink,line width=.6pt] (1.2715,5.29) rectangle (4.2285,7.93);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (1.4115,5.51) {$\cname{coh}{}{frame}{}{}$};
+  \draw[frameink!35,line width=.35pt] (1.2715,5.73) -- (4.2285,5.73);
+  \node[anchor=west,inner sep=0pt] at (1.4115,5.95) {$r\leq q\leq k$};
+  \draw[frameink!35,line width=.35pt] (1.2715,6.17) -- (4.2285,6.17);
+  \node[anchor=west,inner sep=0pt] at (1.4115,6.39) {$p=0$: reflexivity};
+  \draw[frameink!35,line width=.35pt] (1.2715,6.61) -- (4.2285,6.61);
+  \node[anchor=west,inner sep=0pt] at (1.4115,6.83) {$p=p'+1$:};
+  \draw[frameink!35,line width=.35pt] (1.2715,7.05) -- (4.2285,7.05);
+  \node[anchor=west,inner sep=0pt] at (1.4115,7.27) {\quad $\cname{coh}{}{frame}{}{}$ (recursive)};
+  \draw[frameink!35,line width=.35pt] (1.2715,7.49) -- (4.2285,7.49);
+  \node[anchor=west,inner sep=0pt] at (1.4115,7.71) {\quad $\cname{coh}{}{layer}{}{}$};
   % s0-P
-  \fill[paintingink!4] (0.857,6.8) rectangle (4.1147,9.44);
-  \fill[paintingink!16] (0.857,6.8) rectangle (4.1147,7.24);
-  \draw[paintingink,line width=.6pt] (0.857,6.8) rectangle (4.1147,9.44);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (0.997,7.02) {$\cname{coh}{}{painting}{}{}$};
-  \draw[paintingink!35,line width=.35pt] (0.857,7.24) -- (4.1147,7.24);
-  \node[anchor=west,inner sep=0pt] at (0.997,7.46) {$r\leq q\leq k$};
-  \draw[paintingink!35,line width=.35pt] (0.857,7.68) -- (4.1147,7.68);
-  \node[anchor=west,inner sep=0pt] at (0.997,7.9) {$r=0$: reflexivity};
-  \draw[paintingink!35,line width=.35pt] (0.857,8.12) -- (4.1147,8.12);
-  \node[anchor=west,inner sep=0pt] at (0.997,8.34) {$r=r'+1$:};
-  \draw[paintingink!35,line width=.35pt] (0.857,8.56) -- (4.1147,8.56);
-  \node[anchor=west,inner sep=0pt] at (0.997,8.78) {\quad $\cname{coh}{}{layer}{}{}$};
-  \draw[paintingink!35,line width=.35pt] (0.857,9) -- (4.1147,9);
-  \node[anchor=west,inner sep=0pt] at (0.997,9.22) {\quad $\cname{coh}{}{painting}{}{}$ (recursive)};
+  \fill[paintingink!4] (1.1577,8.28) rectangle (4.3423,10.92);
+  \fill[paintingink!16] (1.1577,8.28) rectangle (4.3423,8.72);
+  \draw[paintingink,line width=.6pt] (1.1577,8.28) rectangle (4.3423,10.92);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (1.2977,8.5) {$\cname{coh}{}{painting}{}{}$};
+  \draw[paintingink!35,line width=.35pt] (1.1577,8.72) -- (4.3423,8.72);
+  \node[anchor=west,inner sep=0pt] at (1.2977,8.94) {$r\leq q\leq k$};
+  \draw[paintingink!35,line width=.35pt] (1.1577,9.16) -- (4.3423,9.16);
+  \node[anchor=west,inner sep=0pt] at (1.2977,9.38) {$r=0$: reflexivity};
+  \draw[paintingink!35,line width=.35pt] (1.1577,9.6) -- (4.3423,9.6);
+  \node[anchor=west,inner sep=0pt] at (1.2977,9.82) {$r=r'+1$:};
+  \draw[paintingink!35,line width=.35pt] (1.1577,10.04) -- (4.3423,10.04);
+  \node[anchor=west,inner sep=0pt] at (1.2977,10.26) {\quad $\cname{coh}{}{layer}{}{}$};
+  \draw[paintingink!35,line width=.35pt] (1.1577,10.48) -- (4.3423,10.48);
+  \node[anchor=west,inner sep=0pt] at (1.2977,10.7) {\quad $\cname{coh}{}{painting}{}{}$ (recursive)};
   % s1-UIP
-  \fill[grayink!4] (5.1447,0) rectangle (8.1422,0.88);
-  \fill[grayink!16] (5.1447,0) rectangle (8.1422,0.44);
-  \draw[grayink,line width=.6pt] (5.1447,0) rectangle (8.1422,0.88);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (5.2847,0.22) {UIP};
-  \draw[grayink!35,line width=.35pt] (5.1447,0.44) -- (8.1422,0.44);
-  \node[anchor=west,inner sep=0pt] at (5.2847,0.66) {frame types are sets};
+  \fill[grayink!4] (5.714,0) rectangle (8.486,0.88);
+  \fill[grayink!16] (5.714,0) rectangle (8.486,0.44);
+  \draw[grayink,line width=.6pt] (5.714,0) rectangle (8.486,0.88);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (5.854,0.22) {UIP};
+  \draw[grayink!35,line width=.35pt] (5.714,0.44) -- (8.486,0.44);
+  \node[anchor=west,inner sep=0pt] at (5.854,0.66) {frame types are sets};
   % s1-C
-  \fill[frameink!4] (5.4647,2.08) rectangle (7.1217,3.4);
-  \fill[frameink!16] (5.4647,2.08) rectangle (7.1217,2.52);
-  \draw[frameink,line width=.6pt] (5.4647,2.08) rectangle (7.1217,3.4);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (5.6047,2.3) {$\cname{coh2}{\downarrow}{frame}{}{}$};
-  \draw[frameink!35,line width=.35pt] (5.4647,2.52) -- (7.1217,2.52);
-  \node[anchor=west,inner sep=0pt] at (5.6047,2.74) {$s\leq q\leq k$};
-  \draw[frameink!35,line width=.35pt] (5.4647,2.96) -- (7.1217,2.96);
-  \node[anchor=west,inner sep=0pt] at (5.6047,3.18) {\hyperref[fig:coh2-id]{\textbf{sq.}~\ref*{fig:coh2-id}}};
+  \fill[frameink!4] (5.7779,1.23) rectangle (7.3449,2.55);
+  \fill[frameink!16] (5.7779,1.23) rectangle (7.3449,1.67);
+  \draw[frameink,line width=.6pt] (5.7779,1.23) rectangle (7.3449,2.55);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (5.9179,1.45) {$\cname{coh2}{\downarrow}{frame}{}{}$};
+  \draw[frameink!35,line width=.35pt] (5.7779,1.67) -- (7.3449,1.67);
+  \node[anchor=west,inner sep=0pt] at (5.9179,1.89) {$s\leq q\leq k$};
+  \draw[frameink!35,line width=.35pt] (5.7779,2.11) -- (7.3449,2.11);
+  \node[anchor=west,inner sep=0pt] at (5.9179,2.33) {\hyperref[fig:coh2-id]{\textbf{sq.}~\ref*{fig:coh2-id}}};
   % s1-old
-  \fill[paintingink!4] (6.3094,1.04) rectangle (9.3474,1.92);
-  \fill[paintingink!16] (6.3094,1.04) rectangle (9.3474,1.48);
-  \draw[paintingink,line width=.6pt] (6.3094,1.04) rectangle (9.3474,1.92);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (6.4494,1.26) {$\cname{coh}{\downarrow}{painting}{}{n-1}$};
-  \draw[paintingink!35,line width=.35pt] (6.3094,1.48) -- (9.3474,1.48);
-  \node[anchor=west,inner sep=0pt] at (6.4494,1.7) {preceding dimension};
+  \fill[paintingink!4] (7.9561,1.23) rectangle (10.75,2.11);
+  \fill[paintingink!16] (7.9561,1.23) rectangle (10.75,1.67);
+  \draw[paintingink,line width=.6pt] (7.9561,1.23) rectangle (10.75,2.11);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (8.0961,1.45) {$\cname{coh}{\downarrow}{painting}{}{n-1}$};
+  \draw[paintingink!35,line width=.35pt] (7.9561,1.67) -- (10.75,1.67);
+  \node[anchor=west,inner sep=0pt] at (8.0961,1.89) {preceding dimension};
   % s1-L
-  \fill[green!4] (7.4717,2.08) rectangle (9.1174,3.84);
-  \fill[green!16] (7.4717,2.08) rectangle (9.1174,2.52);
-  \draw[green,line width=.6pt] (7.4717,2.08) rectangle (9.1174,3.84);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (7.6117,2.3) {$\cname{coh}{\downarrow}{layer}{}{}$};
-  \draw[green!35,line width=.35pt] (7.4717,2.52) -- (9.1174,2.52);
-  \node[anchor=west,inner sep=0pt] at (7.6117,2.74) {$q<k$};
-  \draw[green!35,line width=.35pt] (7.4717,2.96) -- (9.1174,2.96);
-  \node[anchor=west,inner sep=0pt] at (7.6117,3.18) {$\cname{coh2}{\downarrow}{frame}{}{}$};
-  \draw[green!35,line width=.35pt] (7.4717,3.4) -- (9.1174,3.4);
-  \node[anchor=west,inner sep=0pt] at (7.6117,3.62) {$\cname{coh}{\downarrow}{painting}{}{n-1}$};
+  \fill[green!4] (7.3728,2.9) rectangle (9.1272,4.66);
+  \fill[green!16] (7.3728,2.9) rectangle (9.1272,3.34);
+  \draw[green,line width=.6pt] (7.3728,2.9) rectangle (9.1272,4.66);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (7.5128,3.12) {$\cname{coh}{\downarrow}{layer}{}{}$};
+  \draw[green!35,line width=.35pt] (7.3728,3.34) -- (9.1272,3.34);
+  \node[anchor=west,inner sep=0pt] at (7.5128,3.56) {$q<k$};
+  \draw[green!35,line width=.35pt] (7.3728,3.78) -- (9.1272,3.78);
+  \node[anchor=west,inner sep=0pt] at (7.5128,4) {$\cname{coh2}{\downarrow}{frame}{}{}$};
+  \draw[green!35,line width=.35pt] (7.3728,4.22) -- (9.1272,4.22);
+  \node[anchor=west,inner sep=0pt] at (7.5128,4.44) {$\cname{coh}{\downarrow}{painting}{}{n-1}$};
   % s1-F
-  \fill[frameink!4] (5.3471,4) rectangle (8.5574,6.64);
-  \fill[frameink!16] (5.3471,4) rectangle (8.5574,4.44);
-  \draw[frameink,line width=.6pt] (5.3471,4) rectangle (8.5574,6.64);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (5.4871,4.22) {$\cname{coh}{\downarrow}{frame}{}{}$};
-  \draw[frameink!35,line width=.35pt] (5.3471,4.44) -- (8.5574,4.44);
-  \node[anchor=west,inner sep=0pt] at (5.4871,4.66) {$q\leq k$};
-  \draw[frameink!35,line width=.35pt] (5.3471,4.88) -- (8.5574,4.88);
-  \node[anchor=west,inner sep=0pt] at (5.4871,5.1) {$p=0$: reflexivity};
-  \draw[frameink!35,line width=.35pt] (5.3471,5.32) -- (8.5574,5.32);
-  \node[anchor=west,inner sep=0pt] at (5.4871,5.54) {$p=p'+1$:};
-  \draw[frameink!35,line width=.35pt] (5.3471,5.76) -- (8.5574,5.76);
-  \node[anchor=west,inner sep=0pt] at (5.4871,5.98) {\quad $\cname{coh}{\downarrow}{frame}{}{}$ (recursive)};
-  \draw[frameink!35,line width=.35pt] (5.3471,6.2) -- (8.5574,6.2);
-  \node[anchor=west,inner sep=0pt] at (5.4871,6.42) {\quad $\cname{coh}{\downarrow}{layer}{}{}$};
+  \fill[frameink!4] (6.6947,5.29) rectangle (9.8053,7.93);
+  \fill[frameink!16] (6.6947,5.29) rectangle (9.8053,5.73);
+  \draw[frameink,line width=.6pt] (6.6947,5.29) rectangle (9.8053,7.93);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (6.8347,5.51) {$\cname{coh}{\downarrow}{frame}{}{}$};
+  \draw[frameink!35,line width=.35pt] (6.6947,5.73) -- (9.8053,5.73);
+  \node[anchor=west,inner sep=0pt] at (6.8347,5.95) {$q\leq k$};
+  \draw[frameink!35,line width=.35pt] (6.6947,6.17) -- (9.8053,6.17);
+  \node[anchor=west,inner sep=0pt] at (6.8347,6.39) {$p=0$: reflexivity};
+  \draw[frameink!35,line width=.35pt] (6.6947,6.61) -- (9.8053,6.61);
+  \node[anchor=west,inner sep=0pt] at (6.8347,6.83) {$p=p'+1$:};
+  \draw[frameink!35,line width=.35pt] (6.6947,7.05) -- (9.8053,7.05);
+  \node[anchor=west,inner sep=0pt] at (6.8347,7.27) {\quad $\cname{coh}{\downarrow}{frame}{}{}$ (recursive)};
+  \draw[frameink!35,line width=.35pt] (6.6947,7.49) -- (9.8053,7.49);
+  \node[anchor=west,inner sep=0pt] at (6.8347,7.71) {\quad $\cname{coh}{\downarrow}{layer}{}{}$};
   % s1-P
-  \fill[paintingink!4] (5.2882,6.8) rectangle (8.6974,9.44);
-  \fill[paintingink!16] (5.2882,6.8) rectangle (8.6974,7.24);
-  \draw[paintingink,line width=.6pt] (5.2882,6.8) rectangle (8.6974,9.44);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (5.4282,7.02) {$\cname{coh}{\downarrow}{painting}{}{}$};
-  \draw[paintingink!35,line width=.35pt] (5.2882,7.24) -- (8.6974,7.24);
-  \node[anchor=west,inner sep=0pt] at (5.4282,7.46) {$q\leq k$};
-  \draw[paintingink!35,line width=.35pt] (5.2882,7.68) -- (8.6974,7.68);
-  \node[anchor=west,inner sep=0pt] at (5.4282,7.9) {$q=0$: reflexivity};
-  \draw[paintingink!35,line width=.35pt] (5.2882,8.12) -- (8.6974,8.12);
-  \node[anchor=west,inner sep=0pt] at (5.4282,8.34) {$q=q'+1$:};
-  \draw[paintingink!35,line width=.35pt] (5.2882,8.56) -- (8.6974,8.56);
-  \node[anchor=west,inner sep=0pt] at (5.4282,8.78) {\quad $\cname{coh}{\downarrow}{layer}{}{}$};
-  \draw[paintingink!35,line width=.35pt] (5.2882,9) -- (8.6974,9);
-  \node[anchor=west,inner sep=0pt] at (5.4282,9.22) {\quad $\cname{coh}{\downarrow}{painting}{}{}$ (recursive)};
+  \fill[paintingink!4] (6.581,8.28) rectangle (9.919,10.92);
+  \fill[paintingink!16] (6.581,8.28) rectangle (9.919,8.72);
+  \draw[paintingink,line width=.6pt] (6.581,8.28) rectangle (9.919,10.92);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (6.721,8.5) {$\cname{coh}{\downarrow}{painting}{}{}$};
+  \draw[paintingink!35,line width=.35pt] (6.581,8.72) -- (9.919,8.72);
+  \node[anchor=west,inner sep=0pt] at (6.721,8.94) {$q\leq k$};
+  \draw[paintingink!35,line width=.35pt] (6.581,9.16) -- (9.919,9.16);
+  \node[anchor=west,inner sep=0pt] at (6.721,9.38) {$q=0$: reflexivity};
+  \draw[paintingink!35,line width=.35pt] (6.581,9.6) -- (9.919,9.6);
+  \node[anchor=west,inner sep=0pt] at (6.721,9.82) {$q=q'+1$:};
+  \draw[paintingink!35,line width=.35pt] (6.581,10.04) -- (9.919,10.04);
+  \node[anchor=west,inner sep=0pt] at (6.721,10.26) {\quad $\cname{coh}{\downarrow}{layer}{}{}$};
+  \draw[paintingink!35,line width=.35pt] (6.581,10.48) -- (9.919,10.48);
+  \node[anchor=west,inner sep=0pt] at (6.721,10.7) {\quad $\cname{coh}{\downarrow}{painting}{}{}$ (recursive)};
   % s2-UIP
-  \fill[grayink!4] (9.7274,0) rectangle (12.7249,0.88);
-  \fill[grayink!16] (9.7274,0) rectangle (12.7249,0.44);
-  \draw[grayink,line width=.6pt] (9.7274,0) rectangle (12.7249,0.88);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (9.8674,0.22) {UIP};
-  \draw[grayink!35,line width=.35pt] (9.7274,0.44) -- (12.7249,0.44);
-  \node[anchor=west,inner sep=0pt] at (9.8674,0.66) {frame types are sets};
+  \fill[grayink!4] (11.214,0) rectangle (13.986,0.88);
+  \fill[grayink!16] (11.214,0) rectangle (13.986,0.44);
+  \draw[grayink,line width=.6pt] (11.214,0) rectangle (13.986,0.88);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (11.354,0.22) {UIP};
+  \draw[grayink!35,line width=.35pt] (11.214,0.44) -- (13.986,0.44);
+  \node[anchor=west,inner sep=0pt] at (11.354,0.66) {frame types are sets};
   % s2-C
-  \fill[frameink!4] (10.0474,2.08) rectangle (12.2494,3.4);
-  \fill[frameink!16] (10.0474,2.08) rectangle (12.2494,2.52);
-  \draw[frameink,line width=.6pt] (10.0474,2.08) rectangle (12.2494,3.4);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (10.1874,2.3) {$\cname{coh2}{\downarrow}{frame}{}{}$};
-  \draw[frameink!35,line width=.35pt] (10.0474,2.52) -- (12.2494,2.52);
-  \node[anchor=west,inner sep=0pt] at (10.1874,2.74) {$s\leq r\leq q\leq k$};
-  \draw[frameink!35,line width=.35pt] (10.0474,2.96) -- (12.2494,2.96);
-  \node[anchor=west,inner sep=0pt] at (10.1874,3.18) {\hyperref[fig:coh2-inf]{\textbf{hex.}~\ref*{fig:coh2-inf}}};
+  \fill[frameink!4] (11.0833,1.23) rectangle (13.0395,2.55);
+  \fill[frameink!16] (11.0833,1.23) rectangle (13.0395,1.67);
+  \draw[frameink,line width=.6pt] (11.0833,1.23) rectangle (13.0395,2.55);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (11.2233,1.45) {$\cname{coh2}{\downarrow}{frame}{}{}$};
+  \draw[frameink!35,line width=.35pt] (11.0833,1.67) -- (13.0395,1.67);
+  \node[anchor=west,inner sep=0pt] at (11.2233,1.89) {$s\leq r\leq q\leq k$};
+  \draw[frameink!35,line width=.35pt] (11.0833,2.11) -- (13.0395,2.11);
+  \node[anchor=west,inner sep=0pt] at (11.2233,2.33) {\hyperref[fig:coh2-inf]{\textbf{hex.}~\ref*{fig:coh2-inf}}};
   % s2-old
-  \fill[paintingink!4] (11.4541,1.04) rectangle (14.4921,1.92);
-  \fill[paintingink!16] (11.4541,1.04) rectangle (14.4921,1.48);
-  \draw[paintingink,line width=.6pt] (11.4541,1.04) rectangle (14.4921,1.92);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (11.5941,1.26) {$\cname{coh}{\downarrow}{painting}{}{n-1}$};
-  \draw[paintingink!35,line width=.35pt] (11.4541,1.48) -- (14.4921,1.48);
-  \node[anchor=west,inner sep=0pt] at (11.5941,1.7) {preceding dimension};
+  \fill[paintingink!4] (13.4561,1.23) rectangle (16.25,2.11);
+  \fill[paintingink!16] (13.4561,1.23) rectangle (16.25,1.67);
+  \draw[paintingink,line width=.6pt] (13.4561,1.23) rectangle (16.25,2.11);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (13.5961,1.45) {$\cname{coh}{\downarrow}{painting}{}{n-1}$};
+  \draw[paintingink!35,line width=.35pt] (13.4561,1.67) -- (16.25,1.67);
+  \node[anchor=west,inner sep=0pt] at (13.5961,1.89) {preceding dimension};
   % s2-L
-  \fill[green!4] (12.5994,2.08) rectangle (14.2621,3.84);
-  \fill[green!16] (12.5994,2.08) rectangle (14.2621,2.52);
-  \draw[green,line width=.6pt] (12.5994,2.08) rectangle (14.2621,3.84);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (12.7394,2.3) {$\cname{coh}{\downarrow}{layer}{}{}$};
-  \draw[green!35,line width=.35pt] (12.5994,2.52) -- (14.2621,2.52);
-  \node[anchor=west,inner sep=0pt] at (12.7394,2.74) {$r\leq q<k$};
-  \draw[green!35,line width=.35pt] (12.5994,2.96) -- (14.2621,2.96);
-  \node[anchor=west,inner sep=0pt] at (12.7394,3.18) {$\cname{coh2}{\downarrow}{frame}{}{}$};
-  \draw[green!35,line width=.35pt] (12.5994,3.4) -- (14.2621,3.4);
-  \node[anchor=west,inner sep=0pt] at (12.7394,3.62) {$\cname{coh}{\downarrow}{painting}{}{n-1}$};
+  \fill[green!4] (12.9274,2.9) rectangle (14.5726,4.66);
+  \fill[green!16] (12.9274,2.9) rectangle (14.5726,3.34);
+  \draw[green,line width=.6pt] (12.9274,2.9) rectangle (14.5726,4.66);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (13.0674,3.12) {$\cname{coh}{\downarrow}{layer}{}{}$};
+  \draw[green!35,line width=.35pt] (12.9274,3.34) -- (14.5726,3.34);
+  \node[anchor=west,inner sep=0pt] at (13.0674,3.56) {$r\leq q<k$};
+  \draw[green!35,line width=.35pt] (12.9274,3.78) -- (14.5726,3.78);
+  \node[anchor=west,inner sep=0pt] at (13.0674,4) {$\cname{coh2}{\downarrow}{frame}{}{}$};
+  \draw[green!35,line width=.35pt] (12.9274,4.22) -- (14.5726,4.22);
+  \node[anchor=west,inner sep=0pt] at (13.0674,4.44) {$\cname{coh}{\downarrow}{painting}{}{n-1}$};
   % s2-F
-  \fill[frameink!4] (10.4918,4) rectangle (13.7021,6.64);
-  \fill[frameink!16] (10.4918,4) rectangle (13.7021,4.44);
-  \draw[frameink,line width=.6pt] (10.4918,4) rectangle (13.7021,6.64);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (10.6318,4.22) {$\cname{coh}{\downarrow}{frame}{}{}$};
-  \draw[frameink!35,line width=.35pt] (10.4918,4.44) -- (13.7021,4.44);
-  \node[anchor=west,inner sep=0pt] at (10.6318,4.66) {$r\leq q\leq k$};
-  \draw[frameink!35,line width=.35pt] (10.4918,4.88) -- (13.7021,4.88);
-  \node[anchor=west,inner sep=0pt] at (10.6318,5.1) {$p=0$: reflexivity};
-  \draw[frameink!35,line width=.35pt] (10.4918,5.32) -- (13.7021,5.32);
-  \node[anchor=west,inner sep=0pt] at (10.6318,5.54) {$p=p'+1$:};
-  \draw[frameink!35,line width=.35pt] (10.4918,5.76) -- (13.7021,5.76);
-  \node[anchor=west,inner sep=0pt] at (10.6318,5.98) {\quad $\cname{coh}{\downarrow}{frame}{}{}$ (recursive)};
-  \draw[frameink!35,line width=.35pt] (10.4918,6.2) -- (13.7021,6.2);
-  \node[anchor=west,inner sep=0pt] at (10.6318,6.42) {\quad $\cname{coh}{\downarrow}{layer}{}{}$};
+  \fill[frameink!4] (12.1947,5.29) rectangle (15.3053,7.93);
+  \fill[frameink!16] (12.1947,5.29) rectangle (15.3053,5.73);
+  \draw[frameink,line width=.6pt] (12.1947,5.29) rectangle (15.3053,7.93);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (12.3347,5.51) {$\cname{coh}{\downarrow}{frame}{}{}$};
+  \draw[frameink!35,line width=.35pt] (12.1947,5.73) -- (15.3053,5.73);
+  \node[anchor=west,inner sep=0pt] at (12.3347,5.95) {$r\leq q\leq k$};
+  \draw[frameink!35,line width=.35pt] (12.1947,6.17) -- (15.3053,6.17);
+  \node[anchor=west,inner sep=0pt] at (12.3347,6.39) {$p=0$: reflexivity};
+  \draw[frameink!35,line width=.35pt] (12.1947,6.61) -- (15.3053,6.61);
+  \node[anchor=west,inner sep=0pt] at (12.3347,6.83) {$p=p'+1$:};
+  \draw[frameink!35,line width=.35pt] (12.1947,7.05) -- (15.3053,7.05);
+  \node[anchor=west,inner sep=0pt] at (12.3347,7.27) {\quad $\cname{coh}{\downarrow}{frame}{}{}$ (recursive)};
+  \draw[frameink!35,line width=.35pt] (12.1947,7.49) -- (15.3053,7.49);
+  \node[anchor=west,inner sep=0pt] at (12.3347,7.71) {\quad $\cname{coh}{\downarrow}{layer}{}{}$};
   % s2-P
-  \fill[paintingink!4] (10.4329,6.8) rectangle (13.8421,9.44);
-  \fill[paintingink!16] (10.4329,6.8) rectangle (13.8421,7.24);
-  \draw[paintingink,line width=.6pt] (10.4329,6.8) rectangle (13.8421,9.44);
-  \node[anchor=west,inner sep=0pt,font=\bfseries] at (10.5729,7.02) {$\cname{coh}{\downarrow}{painting}{}{}$};
-  \draw[paintingink!35,line width=.35pt] (10.4329,7.24) -- (13.8421,7.24);
-  \node[anchor=west,inner sep=0pt] at (10.5729,7.46) {$r\leq q\leq k$};
-  \draw[paintingink!35,line width=.35pt] (10.4329,7.68) -- (13.8421,7.68);
-  \node[anchor=west,inner sep=0pt] at (10.5729,7.9) {$r=0$: reflexivity};
-  \draw[paintingink!35,line width=.35pt] (10.4329,8.12) -- (13.8421,8.12);
-  \node[anchor=west,inner sep=0pt] at (10.5729,8.34) {$r=r'+1$:};
-  \draw[paintingink!35,line width=.35pt] (10.4329,8.56) -- (13.8421,8.56);
-  \node[anchor=west,inner sep=0pt] at (10.5729,8.78) {\quad $\cname{coh}{\downarrow}{layer}{}{}$};
-  \draw[paintingink!35,line width=.35pt] (10.4329,9) -- (13.8421,9);
-  \node[anchor=west,inner sep=0pt] at (10.5729,9.22) {\quad $\cname{coh}{\downarrow}{painting}{}{}$ (recursive)};
+  \fill[paintingink!4] (12.081,8.28) rectangle (15.419,10.92);
+  \fill[paintingink!16] (12.081,8.28) rectangle (15.419,8.72);
+  \draw[paintingink,line width=.6pt] (12.081,8.28) rectangle (15.419,10.92);
+  \node[anchor=west,inner sep=0pt,font=\bfseries] at (12.221,8.5) {$\cname{coh}{\downarrow}{painting}{}{}$};
+  \draw[paintingink!35,line width=.35pt] (12.081,8.72) -- (15.419,8.72);
+  \node[anchor=west,inner sep=0pt] at (12.221,8.94) {$r\leq q\leq k$};
+  \draw[paintingink!35,line width=.35pt] (12.081,9.16) -- (15.419,9.16);
+  \node[anchor=west,inner sep=0pt] at (12.221,9.38) {$r=0$: reflexivity};
+  \draw[paintingink!35,line width=.35pt] (12.081,9.6) -- (15.419,9.6);
+  \node[anchor=west,inner sep=0pt] at (12.221,9.82) {$r=r'+1$:};
+  \draw[paintingink!35,line width=.35pt] (12.081,10.04) -- (15.419,10.04);
+  \node[anchor=west,inner sep=0pt] at (12.221,10.26) {\quad $\cname{coh}{\downarrow}{layer}{}{}$};
+  \draw[paintingink!35,line width=.35pt] (12.081,10.48) -- (15.419,10.48);
+  \node[anchor=west,inner sep=0pt] at (12.221,10.7) {\quad $\cname{coh}{\downarrow}{painting}{}{}$ (recursive)};
   % s0-UIP -> s0-C, row 2
-  \draw[edge] (0.14,0.88) -- (0.14,3.18) -- (0.32,3.18);
+  \draw[edge] (2.2981,0.88) -- (2.2981,2.33) -- (2.1181,2.33);
   % s0-C -> s0-L, row 2
-  \draw[edge] (2.522,3.18) -- (2.872,3.18);
+  \draw[edge] (1.8242,2.55) -- (1.8242,4) -- (2.0042,4);
   % s0-old -> s0-L, row 3
-  \draw[edge,draw=blue,dashed] (4.7147,1.92) -- (4.7147,3.62) -- (4.5347,3.62);
+  \draw[edge,draw=blue,dashed] (3.6758,2.11) -- (3.6758,4.44) -- (3.4958,4.44);
   % s0-L -> s0-F, row 5
-  \draw[edge] (4.1547,3.84) -- (4.1547,6.42) -- (3.9747,6.42);
+  \draw[edge] (2.4042,4.66) -- (2.4042,4.94) -- (1.0915,4.94) -- (1.0915,7.71) -- (1.2715,7.71);
   % s0-L -> s0-P, row 4
-  \draw[edge] (4.2947,3.84) -- (4.2947,8.78) -- (4.1147,8.78);
+  \draw[edge] (2.2042,4.66) -- (2.2042,4.82) -- (1.0115,4.82) -- (1.0115,10.26) -- (1.1577,10.26);
   % s1-UIP -> s1-C, row 2
-  \draw[edge] (5.2847,0.88) -- (5.2847,3.18) -- (5.4647,3.18);
+  \draw[edge] (7.5249,0.88) -- (7.5249,2.33) -- (7.3449,2.33);
   % s1-C -> s1-L, row 2
-  \draw[edge] (7.1217,3.18) -- (7.4717,3.18);
+  \draw[edge] (7.2149,2.55) -- (7.2149,4) -- (7.3728,4);
   % s1-old -> s1-L, row 3
-  \draw[edge,draw=blue,dashed] (9.2974,1.92) -- (9.2974,3.62) -- (9.1174,3.62);
+  \draw[edge,draw=blue,dashed] (9.3072,2.11) -- (9.3072,4.44) -- (9.1272,4.44);
   % s1-L -> s1-F, row 5
-  \draw[edge] (8.7374,3.84) -- (8.7374,6.42) -- (8.5574,6.42);
+  \draw[edge] (7.7728,4.66) -- (7.7728,4.94) -- (6.5147,4.94) -- (6.5147,7.71) -- (6.6947,7.71);
   % s1-L -> s1-P, row 4
-  \draw[edge] (8.8774,3.84) -- (8.8774,8.78) -- (8.6974,8.78);
+  \draw[edge] (7.5728,4.66) -- (7.5728,4.82) -- (6.4347,4.82) -- (6.4347,10.26) -- (6.581,10.26);
   % s2-UIP -> s2-C, row 2
-  \draw[edge] (9.8674,0.88) -- (9.8674,3.18) -- (10.0474,3.18);
+  \draw[edge] (13.2195,0.88) -- (13.2195,2.33) -- (13.0395,2.33);
   % s2-C -> s2-L, row 2
-  \draw[edge] (12.2494,3.18) -- (12.5994,3.18);
+  \draw[edge] (12.7474,2.55) -- (12.7474,4) -- (12.9274,4);
   % s2-old -> s2-L, row 3
-  \draw[edge,draw=blue,dashed] (14.4421,1.92) -- (14.4421,3.62) -- (14.2621,3.62);
+  \draw[edge,draw=blue,dashed] (14.7526,2.11) -- (14.7526,4.44) -- (14.5726,4.44);
   % s2-L -> s2-F, row 5
-  \draw[edge] (13.8821,3.84) -- (13.8821,6.42) -- (13.7021,6.42);
+  \draw[edge] (13.3274,4.66) -- (13.3274,4.94) -- (12.0147,4.94) -- (12.0147,7.71) -- (12.1947,7.71);
   % s2-L -> s2-P, row 4
-  \draw[edge] (14.0221,3.84) -- (14.0221,8.78) -- (13.8421,8.78);
-  \node[anchor=base west,inner sep=0pt,font=\bfseries] at (0,-0.2) {restr-restr};
-  \node[anchor=base west,inner sep=0pt,font=\bfseries] at (5.1447,-0.2) {restr-refl$\downarrow$-id};
-  \node[anchor=base west,inner sep=0pt,font=\bfseries] at (9.7274,-0.2) {restr-refl$\downarrow$-inf};
-  \node[anchor=base east,inner sep=0pt] at (14.5392,-0.2) {$p\leq n,\quad k=n-p$};
+  \draw[edge] (13.1274,4.66) -- (13.1274,4.82) -- (11.9347,4.82) -- (11.9347,10.26) -- (12.081,10.26);
+  \node[anchor=south west,inner sep=0pt,font=\bfseries] at (0.1,-0.2) {restr-restr};
+  \node[anchor=south west,inner sep=0pt,font=\bfseries] at (5.6,-0.2) {restr-refl$\downarrow$-id};
+  \node[anchor=south west,inner sep=0pt,font=\bfseries] at (11.1,-0.2) {restr-refl$\downarrow$-inf};
+  \node[anchor=south east,inner sep=0pt] at (16.486,-.20) {$p\leq n,\quad k=n-p$};
   \coordinate (page-north) at (current bounding box.north);
   \coordinate (page-south) at (current bounding box.south);
-  \coordinate (page-left) at (-0.012,0);
-  \coordinate (page-right) at (14.5392,0);
+  \coordinate (page-left) at (0,0);
+  \coordinate (page-right) at (16.636,0);
   \pgfresetboundingbox
   \path[use as bounding box] (page-left |- page-north) rectangle (page-right |- page-south);
-\end{tikzpicture}%
+\end{tikzpicture}
 \endgroup
