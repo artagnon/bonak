@@ -62,11 +62,10 @@ Related work:
   - restr-frame, restr-layer, restr-painting
   - coh-frame, coh-layer coh-painting
 - The coh2-frame type
-- The coh-layer decomposition lemma (`cohLayerP`)
-- coh2-frame is UIP for h-sets
-- compariosn with MSCS
-  - definitional rules vs computation for previos stages proositionally
-  - relative (`k`) vs absolute indices for paintings
+- The coh-layer decomposition lemma (`cohLayerP`) (in the context of decomposition lemmas)
+- coh2-frame is UIP for h-sets (in the context of decomposition lemmas in groupoids)
+- definitional rules vs computation for previos stages proositionally (in the context of mutual definitions)
+- relative (`k`) vs absolute indices for paintings (in the context of termination checking)
 
 Dependent equality types:
 
