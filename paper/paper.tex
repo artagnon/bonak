@@ -481,12 +481,11 @@ Rocq's termination checker is much weaker, and necessitating carrying forward th
 \section{Layers: products indexed by the arity}
 A $\layer$ collects one $\painting$ for each $\epsilon$ in the arity $\nu$ (which is $1$ for the simplicial case and $2$ for the cubical case): it is built by giving these components, and used by taking them. We rely on two properties of layers: the $\beta$-rule, stating that taking a component of a layer returns the one it was built from, and extensionality, stating that layers with equal components are equal, which is needed to prove $\cohl$.
 
-We can express $\layer$ as a function of the arity, as in table~\ref{tab:frames}, which has the upside that the $\beta$-rule is definitional. It doesn't have any downsides in Cubical Agda, as functional extensionality computes. In Rocq, however, functional extensionality has to be postulated as an axiom, on which computation gets stuck, and this leads us to look for alternatives.
+We can express $\layer$ as a function of the arity, as in table~\ref{tab:frames}, which has the upside that the $\beta$-rule is definitional. It doesn't have any downsides in Cubical Agda, as functional extensionality computes. In Rocq, however, functional extensionality has to be postulated as an axiom on which computation gets stuck, and this leads us to look for alternatives.
 
 We can represent it as a vector, for which extensionality is provable and computes, but the downside is that the $\beta$-rule becomes propositional, necessitating more rewrites.
 
 Finally, we can abstract over the representation, and only require the following interface, for families $B : \nu \imp \HSet$:
-
 \begin{equation*}
   \begin{array}{lcl}
     \mathsf{Layer} & : & (\nu \imp \HSet) \imp \HSet                                                                       \\
@@ -497,25 +496,24 @@ Finally, we can abstract over the representation, and only require the following
   \end{array}
 \end{equation*}
 
-To define $\layer$ with it, we take for $B$ the family of paintings over the restrictions of a frame $d$, and replace the product $\Pi \epsilon.\, B\,\epsilon$ of table~\ref{tab:frames} by $\mathsf{Layer}\,B$:
+To define $\layer$ with it, we take for $B$ the family of $\painting$ over the restrictions of a $\framep$ $d$, and replace the product $\Pi \epsilon.\, B\,\epsilon$ of table~\ref{tab:frames} by $\mathsf{Layer}\,B$:
 \begin{equation*}
   B\,\epsilon \;\defeq\; \painting[n][p](\tlD)(\restrf[][][][\epsilon](\d)) \qquad\qquad
   \layer[n][p](\d) \;\defeq\; \mathsf{Layer}\,B
 \end{equation*}
-Thus, $\mathsf{nth}$ takes the $\painting$ of a layer on the face $\epsilon$, and $\mathsf{lam}$ builds a layer from its paintings.
 
-Functions and vectors both implement it, but each arity also has a finer instance: $\mathsf{Layer}\,B$ is just the single $B\,\epsilon$ in the simplicial case, where $\nu = 1$, and a pair in the cubical case, where $\nu = 2$. For these, $\mathsf{ext}$ is provable without axioms, and the $\beta$-rule is definitional at each concrete $\epsilon$. It is propositional only when working with the abstract interface, where a single lemma on layers performs the rewrites needed in the proofs of $\cohl$.
+Thus, $\mathsf{nth}$ takes the $\painting$ of a layer on the face $\epsilon$, and $\mathsf{lam}$ builds a $\layer$ from its family of $\painting$.
 
-Extending semi-simplicial sets to semi-simplicial univalent groupoids ($1$-types) requires extending this interface with additional coherence equations, as equalities between layers are no longer unique. We additionally require the following, where $\ap f\,p : f\,x = f\,y$ for $p : x = y$:
+Functions and vectors both implement it, but each arity also has a finer instance: $\mathsf{Layer}\,B$ is just the single $B\,\epsilon$ in the simplicial case, where $\nu = 1$, and a pair in the cubical case, where $\nu = 2$. For these, $\mathsf{ext}$ is provable without axioms, and the $\beta$-rule is definitional at each concrete $\epsilon$. It is propositional only when working with the abstract interface, where a single lemma on $\layer$ performs the rewrites needed in the proofs of $\cohl$.
 
+Extending semi-simplicial sets to semi-simplicial univalent groupoids ($1$-types) requires extending this interface with additional coherence equations, as equalities between layers are no longer unique. We additionally require the $\beta$-rule and extensionality for paths of layers:
 \begin{equation*}
   \begin{array}{lcl}
     \beta_2        & : & \Pi H : (\Pi \epsilon.\; \mathsf{nth}\,l\,\epsilon = \mathsf{nth}\,l'\,\epsilon).\, \Pi \epsilon.\; \ap (\lambda x.\, \mathsf{nth}\,x\,\epsilon)\,(\mathsf{ext}\,H) = H\,\epsilon \\
     \mathsf{ext}_2 & : & \Pi p\,q : l = l'.\; (\Pi \epsilon.\; \ap (\lambda x.\, \mathsf{nth}\,x\,\epsilon)\,p = \ap (\lambda x.\, \mathsf{nth}\,x\,\epsilon)\,q) \imp p = q                               \\
   \end{array}
 \end{equation*}
-
-These are the $\beta$-rule and extensionality, for equalities between layers instead of layers.
+where $\ap f\,p : f\,x = f\,y$ for $p : x = y$.
 
 \section{Infinite structures without coinductive types}
 
