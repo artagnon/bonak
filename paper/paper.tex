@@ -481,13 +481,7 @@ Rocq's termination checker is much weaker, and necessitating carrying forward th
 \section{Layers: products indexed by the arity}
 A $\layer$ collects one $\painting$ for each $\epsilon$ in the arity $\nu$ (which is $1$ for the simplicial case and $2$ for the cubical case): it is built by giving these components, and used by taking them. We rely on two properties of layers: the $\beta$-rule, stating that taking a component of a layer returns the one it was built from, and extensionality, stating that layers with equal components are equal, which is needed to prove $\cohl$.
 
-We can express $\layer$ as a function of the arity, as in table~\ref{tab:frames}:
-\begin{equation*}
-  \begin{array}{lcl}
-    \layer[m][n][p][p \leq n](D)(d) & :      & \HSet[m]                                                                                           \\
-    \layer[m][n][p](D)(d)           & \defeq & \Pi \epsilon.\painting[m][n][p][][D=\hdD, E=\tlD, d={\restrf[m][p][\epsilon][n][p][][D=\D, d=\d]}]
-  \end{array}
-\end{equation*}
+We can express $\layer$ as a function of the arity, as in table~\ref{tab:frames}
 which has the upside that the $\beta$-rule is definitional. It doesn't have any downsides in Cubical Agda, as functional extensionality computes. In Rocq, however, functional extensionality has to be postulated as an axiom, on which computation gets stuck, and this leads us to look for alternatives.
 
 We can represent it as a vector, for which extensionality is provable and computes, but the downside is that the $\beta$-rule becomes propositional, necessitating more rewrites.
