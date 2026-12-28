@@ -5,14 +5,14 @@
 Set Warnings "-notation-overridden".
 From Bonak.Lib Require Import Nat Equiv Univalence.
 From Bonak.νSet Require Import Layer νSet.
-From Bonak.Equiv Require Direct.
+From Bonak.Equiv Require Import IndexedPresentation.
 From Bonak.Presheaf Require Import Presentation Correspondence.
 
 Local Open Scope equiv_scope.
 
 Module CorrespondenceOn (A : LayerSig) (S : νSetSig A).
 Module Export Core := S.
-Module Comparison := Direct.Direct A S.
+Module Comparison := IndexedPresentation A S.
 
 Definition presheafνSetsEquiv : νSetPresentation A.arity ≃ νSets :=
   Comparison.presheafνSetsEquiv.
@@ -20,7 +20,7 @@ Definition presheafEqνSets : νSetPresentation A.arity = νSets :=
   ua presheafνSetsEquiv.
 
 Definition νSetsEquivFunctor :=
-  Comparison.indexedPresentation ⨟ᵉ pshEquivFunctor A.arity.
+  Comparison.indexedPresentationEquiv ⨟ᵉ pshEquivFunctor A.arity.
 Definition νSetsEqFunctor := ua νSetsEquivFunctor.
 End CorrespondenceOn.
 

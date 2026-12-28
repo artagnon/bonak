@@ -1,9 +1,5 @@
-(** The equality theory of presheaves: the levelwise equivalence
-    [PresheafEquiv], and its upgrade to an equality [presheafEquivEq].
-
-    Two presheaves are the same when their cells correspond level by level,
-    compatibly with the face maps. Univalence and functional extensionality are
-    enough to turn such a correspondence into an equality. *)
+(** Two face presentations are equal if their cells correspond
+    level by level and these equivalences commute with all face maps. *)
 
 Set Warnings "-notation-overridden".
 From Bonak.Lib Require Import Nat Tactics Funext HSet Equiv.
@@ -15,20 +11,18 @@ Set Primitive Projections.
 Set Printing Projections.
 Set Keyed Unification.
 
-Module PresheafEquiv (A: LayerSig).
+Module PresentationEquiv (A: LayerSig).
 Import A.
 
-(** Equivalence of presheaves *)
-Record PresheafEquiv (psh psh': νSetPresentation arity) := {
+(** Equivalence of face presentations *)
+Record PresentationEquiv (psh psh': νSetPresentation arity) := {
   F0Equiv n: psh.(F0) n ≃ psh'.(F0) n;
   FaceEquiv n q (Hq: q <= n) (ε: arity) (X: psh.(F0) n.+1):
     F0Equiv n (psh.(Face) n q Hq ε X) =
     psh'.(Face) n q Hq ε (F0Equiv n.+1 X)
 }.
 
-(** Helper transport lemmas *)
-
-Lemma rew_face_app {Ar: Type} {F01 F02: nat -> HSet} (e: F01 = F02)
+Local Lemma rew_face_app {Ar: Type} {F01 F02: nat -> HSet} (e: F01 = F02)
   (h: forall n q (Hq: q <= n) (ε: Ar), F01 n.+1 -> F01 n)
   n q (Hq: q <= n) (ε: Ar) (Y: F02 n.+1):
   (rew [fun F0: nat -> HSet =>
@@ -41,22 +35,13 @@ Proof.
   now destruct e.
 Qed.
 
-Lemma funExtBetaHSet {F01 F02: nat -> HSet} (H: forall n, F01 n = F02 n)
-  (m: nat):
-  f_equal (fun h: nat -> HSet => h m)
-    (functional_extensionality_dep_good F01 F02 H) = H m.
-Proof.
-  now exact (f_equal__functional_extensionality_dep_good H m).
-Qed.
-
-(** The transport is pushed inward until it becomes the equivalence. The
-    [F0] path is [funext] of the levelwise HSet equalities ([hsetEq]);
-    applying a transported face map computes through the function type
-    ([rew_face_app]); the [F0] path then projects pointwise ([rew_map] +
-    [funExtBetaHSet]); and transport along [hsetEq] is the equivalence
-    ([hsetEqRew]). *)
-
-Lemma presheafFaceEquivEq {psh1 psh2: νSetPresentation arity} (E: PresheafEquiv psh1 psh2):
+(** Apply [rew_face_app] and project the equality of families at
+    the two adjacent levels. The computation rule for function
+    extensionality gives the paths [hsetEq] at those levels, so
+    [hsetEqRew] and [hsetEqRewSym] reduce transport to the maps of
+    the levelwise equivalences. *)
+Lemma presentationFaceEquivEq {psh1 psh2: νSetPresentation arity}
+  (E: PresentationEquiv psh1 psh2):
   rew [fun F0: nat -> HSet =>
     forall n q (Hq: q <= n) (ε: arity), F0 n.+1 -> F0 n]
     (functional_extensionality_dep_good _ _
@@ -70,21 +55,21 @@ Proof.
   rewrite rew_face_app.
   rewrite (rew_map (fun h: HSet => h.(Dom)) (fun F0: nat -> HSet => F0 n)).
   rewrite (rew_map (fun h: HSet => h.(Dom)) (fun F0: nat -> HSet => F0 n.+1)).
-  rewrite <- eq_sym_f_equal.
-  rewrite 2 funExtBetaHSet.
+  rewrite <- eq_sym_map_distr.
+  rewrite 2 (f_equal__functional_extensionality_dep_good (B := fun _ : nat => HSet)).
   cbv beta.
   rewrite hsetEqRew, hsetEqRewSym.
   refine (FaceEquiv _ _ E n q Hq ε (invEq (F0Equiv _ _ E n.+1) Y) • _).
   now exact (f_equal (psh2.(Face) n q Hq ε) (secEq (F0Equiv _ _ E n.+1) Y)).
 Qed.
 
-Lemma presheafEquivEq {psh1 psh2: νSetPresentation arity} (E: PresheafEquiv psh1 psh2):
+Lemma presentationEquivEq {psh1 psh2: νSetPresentation arity} (E: PresentationEquiv psh1 psh2):
   psh1 = psh2.
 Proof.
-  exact (presheafEqIntro psh1 psh2 _ (presheafFaceEquivEq E)).
+  exact (presentationEqIntro psh1 psh2 _ (presentationFaceEquivEq E)).
 Qed.
 
-End PresheafEquiv.
+End PresentationEquiv.
 
-Module PresheafEquivSimplicial := PresheafEquiv SimplicialLayer.
-Module PresheafEquivCubical := PresheafEquiv CubicalLayer.
+Module PresentationEquivSimplicial := PresentationEquiv SimplicialLayer.
+Module PresentationEquivCubical := PresentationEquiv CubicalLayer.

@@ -111,7 +111,7 @@ Notation "'hforall' x .. y , P" :=
 
 Definition eq_hprop_UIP {A: Type} (h: forall x y: A, x = y) {x y: A}
   (p q: x = y): p = q :=
-  eq_proofs_unicity_on (fun y => inl (h x y)) p q.
+  contrUIP (x; h x) p q.
 
 Definition hEq {A: HSet} (x y: A): HSet := {|
   Dom := x = y;

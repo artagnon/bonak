@@ -1,4 +1,4 @@
-(** Equality of presheaves equipped with degeneracies. *)
+(** Equality of face presentations equipped with degeneracies. *)
 
 Set Warnings "-notation-overridden".
 From Bonak.Lib Require Import Nat Tactics Funext HSet Equiv.
@@ -6,23 +6,23 @@ Import Logic.EqNotations.
 
 From Bonak.Presheaf Require Import Presentation.
 From Bonak.νSet Require Import Layer.
-From Bonak.Equiv Require Import PresheafEquiv.
+From Bonak.Presheaf Require Import PresentationEquiv.
 
 Set Primitive Projections.
 Set Printing Projections.
 Set Keyed Unification.
 
-Module Type PshEqSig (A: LayerSig).
-Include Bonak.Equiv.PresheafEquiv.PresheafEquiv A.
-End PshEqSig.
+Module Type PresentationEquivSig (A: LayerSig).
+Include Bonak.Presheaf.PresentationEquiv.PresentationEquiv A.
+End PresentationEquivSig.
 
-Module PresheafEquivOn (A: LayerSig) (E: PshEqSig A).
+Module PresentationEquivOn (A: LayerSig) (E: PresentationEquivSig A).
 Import A.
 
-Module Export PshEq := E.
+Module Export Underlying := E.
 
-Record PresheafEquiv (X Y: νDgnSetPresentation arity) := {
-  underlyingEquiv: PshEq.PresheafEquiv X.1 Y.1;
+Record PresentationEquiv (X Y: νDgnSetPresentation arity) := {
+  underlyingEquiv: Underlying.PresentationEquiv X.1 Y.1;
   DgnEquiv n i (Hi: i <= n) (x: X.1.(F0) n):
     underlyingEquiv.(F0Equiv _ _) n.+1 (X.2.(Dgn _) n i Hi x) =
     Y.2.(Dgn _) n i Hi (underlyingEquiv.(F0Equiv _ _) n x)
@@ -39,7 +39,7 @@ Proof.
     apply (psh.(F0) _).(UIP).
 Qed.
 
-Lemma presheafEqIntro (X Y: νDgnSetPresentation arity)
+Lemma dgnPresentationEqIntro (X Y: νDgnSetPresentation arity)
   (e0: X.1.(F0) = Y.1.(F0))
   (ef: rew [fun F: nat -> HSet =>
          forall n i (Hi: i <= n) (ε: arity), F n.+1 -> F n] e0 in
@@ -58,7 +58,7 @@ Proof.
   now destruct (structureEqIntro R S ed).
 Qed.
 
-Lemma rew_dgn_app {F G: nat -> HSet} (e: F = G)
+Local Lemma rew_dgn_app {F G: nat -> HSet} (e: F = G)
   (d: forall n i (Hi: i <= n), F n -> F n.+1)
   n i (Hi: i <= n) (x: G n):
   (rew [fun F: nat -> HSet =>
@@ -69,14 +69,14 @@ Proof.
   now destruct e.
 Qed.
 
-Lemma presheafEquivEq {X Y: νDgnSetPresentation arity} (E: PresheafEquiv X Y):
+Lemma presentationEquivEq {X Y: νDgnSetPresentation arity} (E: PresentationEquiv X Y):
   X = Y.
 Proof.
   pose (e := E.(underlyingEquiv _ _)).
-  apply (presheafEqIntro X Y
+  apply (dgnPresentationEqIntro X Y
     (functional_extensionality_dep_good _ _
       (fun n => hsetEq (e.(F0Equiv _ _) n)))).
-  - exact (PshEq.presheafFaceEquivEq e).
+  - exact (Underlying.presentationFaceEquivEq e).
   - apply functional_extensionality_dep_good; intro n.
     apply functional_extensionality_dep_good; intro i.
     apply spropFunext; intro Hi.
@@ -85,8 +85,8 @@ Proof.
     unfold eq_rect_r.
     rewrite (rew_map (fun h: HSet => h.(Dom)) (fun F: nat -> HSet => F n.+1)).
     rewrite (rew_map (fun h: HSet => h.(Dom)) (fun F: nat -> HSet => F n)).
-    rewrite <- eq_sym_f_equal.
-    rewrite 2 funExtBetaHSet.
+    rewrite <- eq_sym_map_distr.
+    rewrite 2 (f_equal__functional_extensionality_dep_good (B := fun _ : nat => HSet)).
     cbv beta.
     rewrite hsetEqRew, hsetEqRewSym.
     refine (E.(DgnEquiv _ _) n i Hi (invEq (e.(F0Equiv _ _) n) y) • _).
@@ -94,12 +94,12 @@ Proof.
       (secEq (e.(F0Equiv _ _) n) y)).
 Qed.
 
-End PresheafEquivOn.
+End PresentationEquivOn.
 
-Module PresheafEquiv (A: LayerSig).
-Module Base := Bonak.Equiv.PresheafEquiv.PresheafEquiv A.
-Include PresheafEquivOn A Base.
-End PresheafEquiv.
+Module PresentationEquiv (A: LayerSig).
+Module Base := Bonak.Presheaf.PresentationEquiv.PresentationEquiv A.
+Include PresentationEquivOn A Base.
+End PresentationEquiv.
 
-Module PresheafEquivSimplicial := PresheafEquiv SimplicialLayer.
-Module PresheafEquivCubical := PresheafEquiv CubicalLayer.
+Module PresentationEquivSimplicial := PresentationEquiv SimplicialLayer.
+Module PresentationEquivCubical := PresentationEquiv CubicalLayer.

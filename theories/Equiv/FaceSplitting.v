@@ -1,7 +1,8 @@
-(** Splitting a family of face data at its least index. *)
+(** Splitting face data at the least index, including the exchange
+    equations, and contracting the choices determined by that face. *)
 
 Set Warnings "-notation-overridden".
-From Bonak.Lib Require Import Nat Tactics SigT Equiv Funext HSet Contractible.
+From Bonak.Lib Require Import Nat Tactics SigT Equiv Funext HSet.
 Import Logic.EqNotations.
 
 Local Open Scope equiv_scope.
@@ -23,11 +24,11 @@ Proof.
   - now intros.
 Defined.
 
-Definition splitFace {n} (P : forall q, q <= S n -> Type) :
+Definition splitFace {n} (P : forall q, q <= n.+1 -> Type) :
   (forall q i, P q i)
-    ≃ {_: P 0 leR_O &T forall q (i : q <= n), P (S q) (⇑ i)}.
+    ≃ {_: P 0 leR_O &T forall q (i : q <= n), P q.+1 (⇑ i)}.
 Proof.
-  unshelve refine (qinvEquiv (fun f => (f 0 leR_O; fun q i => f (S q) (⇑ i))) _ _ _).
+  unshelve refine (qinvEquiv (fun f => (f 0 leR_O; fun q i => f q.+1 (⇑ i))) _ _ _).
   - intros [x g] [|q] i.
     + now exact x.
     + now exact (g q (⇓ i)).
@@ -35,13 +36,13 @@ Proof.
   - now intros [x g].
 Defined.
 
-Definition splitExchange {n} (P : forall q, q <= S n -> forall r, r <= q -> Type) :
+Definition splitExchange {n} (P : forall q, q <= n.+1 -> forall r, r <= q -> Type) :
   (forall q i r j, P q i r j)
     ≃ {_: forall q i, P q i 0 leR_O &T
-       forall q (i : q <= n) r (j : r <= q), P (S q) (⇑ i) (S r) (⇑ j)}.
+       forall q (i : q <= n) r (j : r <= q), P q.+1 (⇑ i) r.+1 (⇑ j)}.
 Proof.
   unshelve refine (qinvEquiv
-    (fun f => (fun q i => f q i 0 leR_O; fun q i r j => f (S q) (⇑ i) (S r) (⇑ j))) _ _ _).
+    (fun f => (fun q i => f q i 0 leR_O; fun q i r j => f q.+1 (⇑ i) r.+1 (⇑ j))) _ _ _).
   - intros [x g] q i [|r] j.
     + now exact (x q i).
     + destruct q as [|q].
@@ -62,14 +63,16 @@ Proof.
   pose (h := fun b => eq_sym (c.2 a) • c.2 b).
   refine (qinvEquiv (fun x => (a; x))
     (fun y => rew [P] (eq_sym (h y.1)) in y.2) _ _).
-  - intro x. change (rew [P] (eq_sym (h a)) in x = x). now rewrite (contrUIP c (eq_sym (h a)) eq_refl).
+  - intro x. change (rew [P] (eq_sym (h a)) in x = x).
+    now rewrite (contrUIP c (eq_sym (h a)) eq_refl).
   - intros [b y]. refine (= h b; _). now apply rew_opp_r.
 Defined.
 
-Definition assoc {X : Type} {Y : X -> Type} {Z : forall x, Y x -> Type} :
-  {x : X &T {y : Y x &T Z x y}} ≃ {u : {x : X &T Y x} &T Z u.1 u.2} :=
-  qinvEquiv (fun t => ((t.1; t.2.1); t.2.2))
-    (fun u => (u.1.1; (u.1.2; u.2))) (fun _ => eq_refl) (fun _ => eq_refl).
+(** Expose the frame and its last layer as successive arguments. *)
+Definition splitBasePair {X : Type} {Y : X -> Type} {Z : forall x, Y x -> Type} :
+  {u : {x : X &T Y x} &T Z u.1 u.2} ≃ {x : X &T {y : Y x &T Z x y}} :=
+  qinvEquiv (fun u => (u.1.1; (u.1.2; u.2)))
+    (fun t => ((t.1; t.2.1); t.2.2)) (fun _ => eq_refl) (fun _ => eq_refl).
 
 Definition pointFiber {I : Type} {B : I -> Type} {L : Type}
   (e : L ≃ (forall i, B i)) (x : forall i, B i) :
@@ -93,7 +96,8 @@ Definition sSigContr {I : SProp} {B : I -> Type} {P : forall i, B i -> Type}
   Contr {b : forall i, B i &T forall i, P i (b i)}.
 Proof.
   refine (retractContr (B := forall i, {b : B i &T P i b})
-    (fun (z : {b : forall i, B i &T forall i, P i (b i)}) i => (z.1 i; z.2 i)) (fun f => (fun i => (f i).1; fun i => (f i).2))
+    (fun (z : {b : forall i, B i &T forall i, P i (b i)}) i => (z.1 i; z.2 i))
+    (fun f => (fun i => (f i).1; fun i => (f i).2))
     (fun _ => eq_refl) _).
   exists (fun i => (c i).1). intro f. apply spropFunext.
   intro i. now apply (c i).2.
@@ -119,9 +123,9 @@ Definition pathOverSet {A : Type} {P : A -> HSet}
 Proof.
   destruct h.
   destruct b.
-  refine (fiberAt (fun e => rew [fun l => Q (x; l)] e in c = d)
-    (eq_refl; fun _ => (P x).(UIP)) eq_refl ⨟ᵉ _).
-  now exact ((sigTPathEquiv (P := fun l => Q (x; l)) (u; c) (u; d))⁻¹).
+  now exact (fiberAt (fun e => rew [fun l => Q (x; l)] e in c = d)
+    (eq_refl; fun _ => (P x).(UIP)) eq_refl
+    ⨟ᵉ (sigTPathEquiv (P := fun l => Q (x; l)) (u; c) (u; d))⁻¹).
 Defined.
 
 Definition sPiEquiv {I : SProp} {B C : I -> Type}

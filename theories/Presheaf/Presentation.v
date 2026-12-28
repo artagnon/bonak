@@ -62,7 +62,7 @@ Definition SemiCubicalPresentation := νSetPresentation hbool.
 (** The levels and faces determine a presentation: the exchange law is an
     equality in an [HSet], so its proofs agree. *)
 
-Lemma presheafEqIntro {arity: HSet} (psh1 psh2: νSetPresentation arity)
+Lemma presentationEqIntro {arity: HSet} (psh1 psh2: νSetPresentation arity)
   (e0: psh1.(F0) = psh2.(F0))
   (e1: rew [fun F0: nat -> HSet =>
          forall n q (Hq: q <= n) (ε: arity), F0 n.+1 -> F0 n] e0 in

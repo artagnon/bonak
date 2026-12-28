@@ -1,5 +1,5 @@
 Set Warnings "-notation-overridden".
-From Bonak.Lib Require Import Logic Tactics Equiv Univalence SigT Contractible.
+From Bonak.Lib Require Import Logic Tactics Equiv Univalence SigT.
 Import Logic.EqNotations.
 Set Universe Polymorphism.
 
@@ -184,3 +184,15 @@ Proof.
 Defined.
 
 End HomInd1.
+
+(** A dependent product over the natural numbers is equivalent to
+    its tail when the first factor is contractible. *)
+Definition unpad (Q : nat -> Type) (z : Contr (Q O)) :
+  (forall n, Q (S n)) ≃ (forall n, Q n).
+Proof.
+  refine (qinvEquiv (fun f n => match n as k return Q k with
+    | O => z.1 | S k => f k end) (fun g n => g (S n)) (fun _ => eq_refl) _).
+  intro g. apply functional_extensionality_dep. intros [|n].
+  - now apply z.2.
+  - now reflexivity.
+Defined.
