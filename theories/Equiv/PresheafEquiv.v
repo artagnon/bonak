@@ -20,7 +20,7 @@ Import A.
 
 (** Equivalence of presheaves *)
 Record PresheafEquiv (psh psh': νSetPresentation arity) := {
-  F0Equiv n: Equiv (psh.(F0) n) (psh'.(F0) n);
+  F0Equiv n: psh.(F0) n ≃ psh'.(F0) n;
   FaceEquiv n q (Hq: q <= n) (ε: arity) (X: psh.(F0) n.+1):
     F0Equiv n (psh.(Face) n q Hq ε X) =
     psh'.(Face) n q Hq ε (F0Equiv n.+1 X)

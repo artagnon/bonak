@@ -8,17 +8,19 @@ From Bonak.νSet Require Import Layer νSet.
 From Bonak.Equiv Require Direct.
 From Bonak.Presheaf Require Import Presentation Correspondence.
 
+Local Open Scope equiv_scope.
+
 Module CorrespondenceOn (A : LayerSig) (S : νSetSig A).
 Module Export Core := S.
 Module Comparison := Direct.Direct A S.
 
-Definition presheafνSetsEquiv : Equiv (νSetPresentation A.arity) νSets :=
+Definition presheafνSetsEquiv : νSetPresentation A.arity ≃ νSets :=
   Comparison.presheafνSetsEquiv.
 Definition presheafEqνSets : νSetPresentation A.arity = νSets :=
   ua presheafνSetsEquiv.
 
 Definition νSetsEquivFunctor :=
-  compEquiv Comparison.indexedPresentation (pshEquivFunctor A.arity).
+  Comparison.indexedPresentation ⨟ᵉ pshEquivFunctor A.arity.
 Definition νSetsEqFunctor := ua νSetsEquivFunctor.
 End CorrespondenceOn.
 

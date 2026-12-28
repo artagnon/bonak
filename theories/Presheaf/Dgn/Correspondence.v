@@ -7,7 +7,7 @@ From Bonak.Category Require Import Category HSetCat.
 From Bonak.Presheaf.Dgn Require Export Roundtrip.
 
 Definition pshDgnEquivFunctor (A: HSet):
-  Equiv (νDgnSetPresentation A) (Functor (Op (νShape A)) HSetCat) :=
+  νDgnSetPresentation A ≃ Functor (Op (νShape A)) HSetCat :=
   qinvEquiv toDgnFunctor ofDgnFunctor ofToDgnFunctor toOfDgnFunctor.
 
 Definition pshDgnEqFunctor (A: HSet):

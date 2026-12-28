@@ -4,7 +4,7 @@ Import Logic.EqNotations.
 Set Universe Polymorphism.
 
 
-Lemma eqvPrecompInj {A B: Type} (e: Equiv A B) (C: B -> Type)
+Lemma eqvPrecompInj {A B: Type} (e: A ≃ B) (C: B -> Type)
   (f g: forall y, C y) (h: (fun x => f (e x)) = (fun x => g (e x))): f = g.
 Proof.
   rewrite <- (secEq (uaEquiv A B) e) in h.
@@ -135,8 +135,8 @@ Defined.
 (** Pointwise equivalences induce an equivalence of dependent products. *)
 
 Definition piEquiv {I: Type} {X Y: I -> Type}
-  (e: forall i, Equiv (X i) (Y i)):
-  Equiv (forall i, X i) (forall i, Y i).
+  (e: forall i, X i ≃ Y i):
+  (forall i, X i) ≃ (forall i, Y i).
 Proof.
   refine (qinvEquiv (fun x i => e i (x i))
     (fun y i => invEq (e i) (y i)) _ _).

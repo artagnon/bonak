@@ -217,7 +217,7 @@ Proof.
   - now apply cohAboveAbovePaintingIrrel.
 Qed.
 
-Definition layerEquiv : Equiv (LayerData n X R) {d : Map n X &T Rule n X R d}.
+Definition layerEquiv : LayerData n X R ≃ {d : Map n X &T Rule n X R d}.
 Proof.
   refine (qinvEquiv extract rebuild _ _).
   - intro u. apply faithful. now exact (insertRecover n X R (extract u).1 (extract u).2).

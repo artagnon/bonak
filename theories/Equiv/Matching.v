@@ -7,6 +7,7 @@ From Bonak.Equiv Require Import Split.
 From Bonak.νSet Require Import Layer νSet.
 Import Logic.EqNotations.
 
+Local Open Scope equiv_scope.
 Set Primitive Projections.
 Set Printing Projections.
 Set Keyed Unification.
@@ -14,7 +15,7 @@ Set Keyed Unification.
 Module Matching (A : LayerSig) (Core : νSetSig A).
 Import A Core.
 
-Definition components (B : arity -> HSet) : Equiv (Layer B) (forall a, B a).
+Definition components (B : arity -> HSet) : Layer B ≃ (forall a, B a).
 Proof.
   refine (qinvEquiv nth lam _ _).
   - intro l. apply ext. now apply nth_lam.
@@ -58,9 +59,9 @@ Definition Tails (L : Layers) := forall q (i : q <= S k) a,
 
 Definition Zero := forall a, FaceAt (up C) d 0 leR_O a.
 Definition Parts := {z : Zero &T {L : Layers &T Tails L}}.
-Definition separate : Equiv (Faces (up C) d) Parts.
+Definition separate : Faces (up C) d ≃ Parts.
 Proof.
-  refine (compEquiv (splitFace (fun q i => forall a, FaceAt (up C) d q i a)) _).
+  refine (splitFace (fun q i => forall a, FaceAt (up C) d q i a) ⨟ᵉ _).
   apply sigTEquivSnd. intro z.
   now exact (qinvEquiv (fun f => (fun q i a => (f q i a).1; fun q i a => (f q i a).2))
     (fun t q i a => (t.1 q i a; t.2 q i a)) (fun _ => eq_refl) (fun _ => eq_refl)).
@@ -76,7 +77,7 @@ Definition ZeroEq (z : Zero) (L : Layers) := forall q i a, LayerLaw z q i a (L q
 Definition PosEq (t : Parts) := forall q (i : q <= k) r (j : r <= q) a b,
   EqAt C d (invEq separate t) (S q) (⇑ i) (S r) (⇑ j) a b.
 Definition Laws (t : Parts) := {_: ZeroEq t.1 t.2.1 &T PosEq t}.
-Definition splitBoundary : Equiv (Boundary C d) {t : Parts &T Laws t}.
+Definition splitBoundary : Boundary C d ≃ {t : Parts &T Laws t}.
 Proof.
   refine (sigTEquiv separate _). intro f.
   now exact (splitExchange (fun q i r j => forall a b, EqAt C d f q i r j a b)).
@@ -97,7 +98,7 @@ Proof.
 Qed.
 
 Definition positive (l : First) (f : Faces (up D) (d; l)) :
-  Equiv (Swaps D (d; l) f) (PosEq (nth l; (forced l; f))).
+  Swaps D (d; l) f ≃ PosEq (nth l; (forced l; f)).
 Proof.
   unfold Swaps, PosEq.
   apply piEquiv. intro q. apply sPiEquiv. intro i.
@@ -117,25 +118,25 @@ Defined.
 Definition Rest (z : Zero) (u : {L : Layers &T ZeroEq z L}) :=
   {f : Tails u.1 &T PosEq (z; (u.1; f))}.
 
-Definition ordered : Equiv {z : Zero &T {u : {L : Layers &T ZeroEq z L} &T Rest z u}}
-  {t : Parts &T Laws t} :=
+Definition ordered : {z : Zero &T {u : {L : Layers &T ZeroEq z L} &T Rest z u}}
+    ≃ {t : Parts &T Laws t} :=
   qinvEquiv (fun x => ((x.1; (x.2.1.1; x.2.2.1)); (x.2.1.2; x.2.2.2)))
     (fun y => (y.1.1; ((y.1.2.1; y.2.1); (y.1.2.2; y.2.2))))
     (fun _ => eq_refl) (fun _ => eq_refl).
 
-Definition unroll : Equiv {l : First &T Boundary D (d; l)} {t : Parts &T Laws t}.
+Definition unroll : {l : First &T Boundary D (d; l)} ≃ {t : Parts &T Laws t}.
 Proof.
-  refine (compEquiv _ ordered). refine (sigTEquiv (components _) _). intro l.
-  refine (compEquiv _ (fiberAt (Rest (nth l)) (uniqueLayers (nth l)) (forced l; zeroPath l))).
+  refine (_ ⨟ᵉ ordered). refine (sigTEquiv (components _) _). intro l.
+  refine (_ ⨟ᵉ fiberAt (Rest (nth l)) (uniqueLayers (nth l)) (forced l; zeroPath l)).
   now exact (sigTEquivSnd (positive l)).
 Defined.
 End Unroll.
 
 Definition step {p k} (D : DepsCohs2 (S p) k) :
-  Equiv (Result D) (Result (proj1DepsCohs2 D)).
+  Result D ≃ Result (proj1DepsCohs2 D).
 Proof.
-  refine (compEquiv (symEquiv (assoc (Z := fun d l => Boundary D (d; l)))) _).
-  now exact (sigTEquivSnd (fun d => compEquiv (unroll D d) (symEquiv (splitBoundary D d)))).
+  refine ((assoc (Z := fun d l => Boundary D (d; l)))⁻¹ ⨟ᵉ _).
+  now exact (sigTEquivSnd (fun d => unroll D d ⨟ᵉ (splitBoundary D d)⁻¹)).
 Defined.
 
 Definition grow {p k} {D : DepsCohs2 p k} (E : DepsCohs2Extension p k D) :=
@@ -148,7 +149,7 @@ Definition readCell {p k} {D : DepsCohs2 p k} (E : DepsCohs2Extension p k D)
          fun q i r j a b => mkCohPainting E q i r j a b x.1 x.2)).
 
 Definition regroup {p k} {D : DepsCohs2 (S p) k} (E : DepsCohs2Extension (S p) k D) :
-  Equiv (Cell E) (Cell (AddCoh2Dep D E)) :=
+  Cell E ≃ Cell (AddCoh2Dep D E) :=
   qinvEquiv (fun x => (x.1.1; (x.1.2; x.2))) (fun x => ((x.1; x.2.1); x.2.2))
     (fun _ => eq_refl) (fun _ => eq_refl).
 
@@ -185,16 +186,16 @@ Definition LastLayer (l : StartLayer) :=
 Definition startParts :=
   {z : forall a, FaceAt (up D) d 0 leR_O a &T
     forall a, FaceAt (up D) d 1 (⇑ leR_O) a}.
-Definition firstTwo : Equiv (Faces (up D) d) startParts :=
-  compEquiv (splitFace (fun q i => forall a, FaceAt (up D) d q i a))
-    (sigTEquivSnd (fun _ => atZero (fun q i => forall a, FaceAt (up D) d (S q) (⇑ i) a))).
+Definition firstTwo : Faces (up D) d ≃ startParts :=
+  splitFace (fun q i => forall a, FaceAt (up D) d q i a)
+    ⨟ᵉ sigTEquivSnd (fun _ => atZero (fun q i => forall a, FaceAt (up D) d (S q) (⇑ i) a)).
 
 Definition StartLaw (z : startParts) := forall a b,
   EqAt D d (invEq firstTwo z) 0 leR_O 0 leR_O a b.
-Definition startSplit : Equiv (Boundary D d) {z : startParts &T StartLaw z}.
+Definition startSplit : Boundary D d ≃ {z : startParts &T StartLaw z}.
 Proof.
   refine (sigTEquiv firstTwo _). intro f.
-  refine (compEquiv (atZero (fun q i => forall r j a b, EqAt D d f q i r j a b)) _).
+  refine (atZero (fun q i => forall r j a b, EqAt D d f q i r j a b) ⨟ᵉ _).
   now exact (atZero (fun r j => forall a b, EqAt D d f 0 leR_O r j a b)).
 Defined.
 
@@ -213,18 +214,18 @@ Definition initial (l : StartLayer) : Heads := fun a =>
   mkRestrLayer (mkDepsCohs D).(_restrPaintings) (mkDepsCohs D).(_cohs) 0 leR_O a d l.
 
 Definition startOrder :
-  Equiv {z : forall a, FaceAt (up D) d 0 leR_O a &T
-    {u : {L : Heads &T StartEq z L} &T Last u.1}} {z : startParts &T StartLaw z} :=
+  {z : forall a, FaceAt (up D) d 0 leR_O a &T
+    {u : {L : Heads &T StartEq z L} &T Last u.1}} ≃ {z : startParts &T StartLaw z} :=
   qinvEquiv (fun x => ((x.1; fun a => (x.2.1.1 a; x.2.2 a)); x.2.1.2))
     (fun y => (y.1.1; ((fun a => (y.1.2 a).1; y.2); fun a => (y.1.2 a).2)))
     (fun _ => eq_refl) (fun _ => eq_refl).
 
-Definition startAt : Equiv {l : StartLayer &T LastLayer l} (Boundary D d).
+Definition startAt : {l : StartLayer &T LastLayer l} ≃ Boundary D d.
 Proof.
-  refine (compEquiv _ (symEquiv startSplit)).
-  refine (compEquiv _ startOrder). refine (sigTEquiv (components _) _). intro l.
-  unshelve refine (compEquiv (components _) (fiberAt (fun u => Last u.1) _
-    (initial l; fun a b => eq_sym (nth_lmap _ l b)))).
+  refine (_ ⨟ᵉ startSplit⁻¹).
+  refine (_ ⨟ᵉ startOrder). refine (sigTEquiv (components _) _). intro l.
+  unshelve refine (components _ ⨟ᵉ fiberAt (fun u => Last u.1) _
+    (initial l; fun a b => eq_sym (nth_lmap _ l b))).
   unfold StartEq, Heads.
   refine (sigContr (P := fun a v => forall b,
     rew [mkPainting D.(_depsCohs).(_extraDeps)]
@@ -235,11 +236,11 @@ Defined.
 End Start.
 
 Definition Frame {p} (D : DepsCohs2 p 0) := mkFrame (next (mkDepsCohs D)).
-Definition start {p} (D : DepsCohs2 p 0) : Equiv (Frame D) (Result D) :=
-  compEquiv (symEquiv (assoc (Z := LastLayer D))) (sigTEquivSnd (startAt D)).
+Definition start {p} (D : DepsCohs2 p 0) : Frame D ≃ Result D :=
+  (assoc (Z := LastLayer D))⁻¹ ⨟ᵉ sigTEquivSnd (startAt D).
 
 Definition startCell {p} (D : DepsCohs2 p 0) (F : Frame D -> HSet) :
-  Equiv (hsigT F) (Cell (TopCoh2Dep (depsCohs2 := D) F)) :=
+  hsigT F ≃ Cell (TopCoh2Dep (depsCohs2 := D) F) :=
   qinvEquiv (fun x => (x.1.1.1; (x.1.1.2; (x.1.2; x.2))))
     (fun y => (((y.1; y.2.1); y.2.2.1); y.2.2.2)) (fun _ => eq_refl) (fun _ => eq_refl).
 
@@ -274,17 +275,17 @@ Fixpoint carry {p k} {D : DepsCohs2 p k} (c : Descent T D) :
   end.
 
 Fixpoint matching {p k} {D : DepsCohs2 p k} (c : Descent T D) :
-  Equiv (Frame T) (Result D) :=
+  Frame T ≃ Result D :=
   match c with
   | here => start T
-  | down c => compEquiv (matching c) (step _)
+  | down c => matching c ⨟ᵉ step _
   end.
 
 Fixpoint flatten {p k} {D : DepsCohs2 p k} (c : Descent T D) :
-  Equiv (hsigT F) (Cell (carry c)) :=
+  hsigT F ≃ Cell (carry c) :=
   match c with
   | here => startCell T F
-  | down c => compEquiv (flatten c) (regroup (carry c))
+  | down c => flatten c ⨟ᵉ regroup (carry c)
   end.
 
 (** Reading the faces of a cell commutes with moving its layers from

@@ -9,13 +9,14 @@ From Bonak.Lib Require Import Nat Tactics SigT Equiv Funext HSet Contractible
   Limit SequentialLimit.
 Import Logic.EqNotations.
 
+Local Open Scope equiv_scope.
 Set Primitive Projections.
 Set Printing Projections.
 Set Universe Polymorphism.
 Unset Universe Minimization ToSet.
 
 Definition limitEquiv {T : Chain} (u : T.(stage) 0) (h : Contr (T.(stage) 0)) :
-  Equiv (Limit T 0 u) (SequentialLimit (T.(stage)) (fun n => @bond T n)).
+  Limit T 0 u ≃ SequentialLimit (T.(stage)) (fun n => @bond T n).
 Proof.
   unshelve refine (qinvEquiv (fun L => (fun n => L.(approx) n leR_O;
       fun n => L.(approxS) n leR_O leR_O))
@@ -102,11 +103,11 @@ Proof.
   cbn. rewrite eq_trans_refl_l. now apply restrictAssembleSectionBond.
 Defined.
 
-Definition sectionLimitEquiv {B: nat -> Type}: Equiv (forall k, B k) (SectionLimit B) :=
+Definition sectionLimitEquiv {B: nat -> Type}: (forall k, B k) ≃ SectionLimit B :=
   qinvEquiv restrictSections assembleSections (fun p => eq_refl) restrictAssembleSections.
 
 Definition snocEquiv {n} (B : Index (S n) -> Type) :
-  Equiv (forall i, B i) {_: forall i, B (Some i) &T B None}.
+  (forall i, B i) ≃ {_: forall i, B (Some i) &T B None}.
 Proof.
   unshelve refine (qinvEquiv (fun f => (fun i => f (Some i); f None))
     (fun x i => match i as j return B j with Some j => x.1 j | None => x.2 end) _ _).
@@ -130,33 +131,33 @@ Section Along.
 Variable c : SequentialLimit X r.
 Definition At n := P n (c.1 (S n)).
 
-Fixpoint rowEquiv n : Equiv (forall i : Index n, At (rank i)) (Row n (c.1 n)).
+Fixpoint rowEquiv n : (forall i : Index n, At (rank i)) ≃ Row n (c.1 n).
 Proof.
   destruct n as [|n].
   - refine (qinvEquiv (fun _ => tt) (fun _ (i : Index 0) => match i with end) _ _).
     + intro f. apply functional_extensionality_dep. now intros [].
     + now intros [].
-  - refine (compEquiv (snocEquiv (n := n) (fun i => At (rank i))) _).
-    refine (sigTEquiv (compEquiv (rowEquiv n) (rewEquiv (Row n) (eq_sym (c.2 n)))) _).
+  - refine (snocEquiv (n := n) (fun i => At (rank i)) ⨟ᵉ _).
+    refine (sigTEquiv (rowEquiv n ⨟ᵉ rewEquiv (Row n) (eq_sym (c.2 n))) _).
     now intro; exact idEquiv.
 Defined.
 
-Definition rowLimit : Equiv (forall n, At n) (SequentialLimitFiber Row r drop c).
+Definition rowLimit : (forall n, At n) ≃ SequentialLimitFiber Row r drop c.
 Proof.
-  refine (compEquiv sectionLimitEquiv
-    (@sequentialLimitEquiv (fun n => forall i : Index n, At (rank i)) (fun n => Row n (c.1 n))
+  refine (sectionLimitEquiv
+    ⨟ᵉ @sequentialLimitEquiv (fun n => forall i : Index n, At (rank i)) (fun n => Row n (c.1 n))
       (fun n f i => f (Some i))
-      (fun n y => rew [Row n] c.2 n in drop n _ y) rowEquiv _)).
+      (fun n y => rew [Row n] c.2 n in drop n _ y) rowEquiv _).
   intros n f. now exact (eq_sym (rew_opp_r (Row n) (c.2 n)
     (rowEquiv n (fun i => f (Some i))))).
 Defined.
 End Along.
 
 Definition addRow :
-  Equiv {c : SequentialLimit X r &T forall n, At c n}
-    (SequentialLimit (fun n => {x : X n &T Row n x})
-      (fun n t => (r n t.1; drop n t.1 t.2))) :=
-  compEquiv (sigTEquivSnd rowLimit) (symEquiv (sequentialLimitSigmaEquiv (P := Row) r drop)).
+  {c : SequentialLimit X r &T forall n, At c n}
+    ≃ SequentialLimit (fun n => {x : X n &T Row n x})
+      (fun n t => (r n t.1; drop n t.1 t.2)) :=
+  sigTEquivSnd rowLimit ⨟ᵉ (sequentialLimitSigmaEquiv (P := Row) r drop)⁻¹.
 End Rows.
 
 (** A constant entry type gives ordinary finite sequences. *)
@@ -166,14 +167,14 @@ Definition values (U : Type) n := Values U n tt.
 Definition shorten (U : Type) n (x : values U (S n)) : values U n := x.1.
 
 Definition valueLimit (U : Type) :
-  Equiv (nat -> U) (SequentialLimit (values U) (shorten U)) :=
+  (nat -> U) ≃ SequentialLimit (values U) (shorten U) :=
   rowLimit (X := fun _ => unit) (fun _ _ => tt) (fun _ _ => U)
     ((fun _ => tt); fun _ => eq_refl).
 
 (** A row whose first entry is contractible carries exactly the data
     of the remaining entries. *)
 Definition unpad (Q : nat -> Type) (z : Contr (Q 0)) :
-  Equiv (forall n, Q (S n)) (forall n, Q n).
+  (forall n, Q (S n)) ≃ (forall n, Q n).
 Proof.
   refine (qinvEquiv (fun f n => match n as k return Q k with
     | 0 => z.1 | S k => f k end) (fun g n => g (S n)) (fun _ => eq_refl) _).
@@ -184,9 +185,9 @@ Defined.
 
 (** Appending one dependent row commutes with forming the limit. *)
 Definition appendRow {X : nat -> Type} {r : forall n, X (S n) -> X n}
-  {A : Type} (e : Equiv A (SequentialLimit X r)) (P : forall n, X (S n) -> Type)
-  (B : A -> Type) (f : forall a, Equiv (B a) (forall n, P n ((e a).1 (S n)))) :
-  Equiv {a : A &T B a}
-    (SequentialLimit (fun n => {x : X n &T Row r P n x})
-      (fun n t => (r n t.1; t.2.1))) :=
-  compEquiv (sigTEquiv (B' := fun c => forall n, At r P c n) e f) (addRow r P).
+  {A : Type} (e : A ≃ SequentialLimit X r) (P : forall n, X (S n) -> Type)
+  (B : A -> Type) (f : forall a, B a ≃ (forall n, P n ((e a).1 (S n)))) :
+  {a : A &T B a}
+    ≃ SequentialLimit (fun n => {x : X n &T Row r P n x})
+      (fun n t => (r n t.1; t.2.1)) :=
+  sigTEquiv (B' := fun c => forall n, At r P c n) e f ⨟ᵉ addRow r P.

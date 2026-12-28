@@ -7,6 +7,7 @@ From Bonak.Lib Require Import Nat Tactics SigT HSet Equiv Funext.
 From Bonak.νSet Require Import Layer νSet.
 From Bonak.Equiv Require Import Matching.
 
+Local Open Scope equiv_scope.
 Set Primitive Projections.
 Set Printing Projections.
 Set Keyed Unification.
@@ -18,7 +19,7 @@ Import A Core.
 Definition Total {p k} (D : DepsCohs p k) :=
   hsigT (A := mkFrame D.(_deps)) (mkPainting D.(_extraDeps)).
 
-Definition move {p k} (D : DepsCohs p.+1 k) : Equiv (Total D) (Total (proj1DepsCohs D)) :=
+Definition move {p k} (D : DepsCohs p.+1 k) : Total D ≃ Total (proj1DepsCohs D) :=
   qinvEquiv (fun t => (t.1.1; (t.1.2; t.2))) (fun u => ((u.1; u.2.1); u.2.2))
     (fun _ => eq_refl) (fun _ => eq_refl).
 
@@ -49,17 +50,17 @@ Section Compare.
 Context {n} {T : DepsCohs2 n 0}.
 
 Fixpoint lower {p k} {D : DepsCohs2 p k} (c : Descent T D) :
-  Equiv (Total T.(_depsCohs)) (Total D.(_depsCohs)) :=
+  Total T.(_depsCohs) ≃ Total D.(_depsCohs) :=
   match c with
   | here => idEquiv
-  | @down _ _ _ _ D c => compEquiv (lower c) (move D.(_depsCohs))
+  | @down _ _ _ _ D c => lower c ⨟ᵉ move D.(_depsCohs)
   end.
 
 Fixpoint upper {p k} {D : DepsCohs2 p k} (c : Descent T D) :
-  Equiv (Total (mkDepsCohs T)) (Total (up D)) :=
+  Total (mkDepsCohs T) ≃ Total (up D) :=
   match c with
   | here => move (mkDepsCohs T)
-  | @down _ _ _ _ D c => compEquiv (upper c) (move (up D))
+  | @down _ _ _ _ D c => upper c ⨟ᵉ move (up D)
   end.
 
 Lemma remaining {p k} {D : DepsCohs2 p k} (c : Descent T D) j a

@@ -45,10 +45,12 @@ Arguments eqvIsEquiv {A B} _.
 
 Coercion eqvFun: Equiv >-> Funclass.
 
+Infix "≃" := Equiv (at level 70, no associativity) : type_scope.
+
 (** Build an equivalence from a quasi-inverse (Definition 2.4.6). *)
 
 Definition qinvEquiv {A B} (f: A -> B) (g: B -> A)
-  (Hgf: forall a, g (f a) = a) (Hfg: forall b, f (g b) = b): Equiv A B := {|
+  (Hgf: forall a, g (f a) = a) (Hfg: forall b, f (g b) = b): A ≃ B := {|
   eqvFun := f;
   eqvIsEquiv := {| linv := g; linvEq := Hgf; rinv := g; rinvEq := Hfg |};
 |}.
@@ -58,25 +60,25 @@ Arguments qinvEquiv {A B} & f g Hgf Hfg.
 (** The canonical inverse: the left inverse, which is also a right inverse
     up to [secEq]. *)
 
-Definition invEq {A B} (e: Equiv A B): B -> A := e.(eqvIsEquiv).(linv).
+Definition invEq {A B} (e: A ≃ B): B -> A := e.(eqvIsEquiv).(linv).
 
-Definition retEq {A B} (e: Equiv A B) (a: A): invEq e (e a) = a :=
+Definition retEq {A B} (e: A ≃ B) (a: A): invEq e (e a) = a :=
   e.(eqvIsEquiv).(linvEq) a.
 
-Definition linvRinvEq {A B} (e: Equiv A B) (b: B):
+Definition linvRinvEq {A B} (e: A ≃ B) (b: B):
   invEq e b = e.(eqvIsEquiv).(rinv) b :=
   eq_sym (f_equal (invEq e) (e.(eqvIsEquiv).(rinvEq) b))
     • e.(eqvIsEquiv).(linvEq) (e.(eqvIsEquiv).(rinv) b).
 
-Definition secEq {A B} (e: Equiv A B) (b: B): e (invEq e b) = b :=
+Definition secEq {A B} (e: A ≃ B) (b: B): e (invEq e b) = b :=
   f_equal e.(eqvFun) (linvRinvEq e b) • e.(eqvIsEquiv).(rinvEq) b.
 
 (** Identity, composition, inverse *)
 
-Definition idEquiv {A}: Equiv A A :=
+Definition idEquiv {A}: A ≃ A :=
   qinvEquiv id id (fun _ => eq_refl) (fun _ => eq_refl).
 
-Definition compEquiv {A B C} (e: Equiv A B) (e': Equiv B C): Equiv A C := {|
+Definition compEquiv {A B C} (e: A ≃ B) (e': B ≃ C): A ≃ C := {|
   eqvFun := fun a => e' (e a);
   eqvIsEquiv := {|
     linv := fun c => e.(eqvIsEquiv).(linv) (e'.(eqvIsEquiv).(linv) c);
@@ -90,8 +92,21 @@ Definition compEquiv {A B C} (e: Equiv A B) (e': Equiv B C): Equiv A C := {|
   |};
 |}.
 
-Definition symEquiv {A B} (e: Equiv A B): Equiv B A :=
+Definition symEquiv {A B} (e: A ≃ B): B ≃ A :=
   qinvEquiv (invEq e) e.(eqvFun) (secEq e) (retEq e).
+
+(** Composition follows the diagrammatic order used for morphisms
+    and functors. For [e : A ≃ B] and [f : B ≃ C],
+    [(e ⨟ᵉ f) x] computes to [f (e x)]. The inverse [e⁻¹] is a
+    bundled equivalence whose forward map is [invEq e]. *)
+Declare Scope equiv_scope.
+Delimit Scope equiv_scope with equiv.
+Bind Scope equiv_scope with Equiv.
+
+Infix "⨟ᵉ" := compEquiv (at level 40, left associativity) : equiv_scope.
+Notation "e ⁻¹" := (symEquiv e) (at level 1, left associativity, format "e ⁻¹") : equiv_scope.
+
+Local Open Scope equiv_scope.
 
 (** Adjointification
 
@@ -128,7 +143,7 @@ Proof.
     (eq_sym (f_equal_compose (fun a => v (u a)) u (Hvu a)))).
 Qed.
 
-Definition toIsHAE {A B} (e: Equiv A B): IsHAE e.(eqvFun) := {|
+Definition toIsHAE {A B} (e: A ≃ B): IsHAE e.(eqvFun) := {|
   haeInv := invEq e;
   haeRet := retEq e;
   haeSec := fun b => eq_sym (secEq e (e (invEq e b)))
@@ -139,15 +154,15 @@ Definition toIsHAE {A B} (e: Equiv A B): IsHAE e.(eqvFun) := {|
 (** Lifting through Σ *)
 
 Definition sigTEquivSnd {A: Type} {B B': A -> Type}
-  (eB: forall a, Equiv (B a) (B' a)):
-  Equiv {a: A &T B a} {a: A &T B' a} :=
+  (eB: forall a, B a ≃ B' a):
+  {a: A &T B a} ≃ {a: A &T B' a} :=
   qinvEquiv
     (fun x => (x.1; eB x.1 x.2))
     (fun x => (x.1; invEq (eB x.1) x.2))
     (fun x => (= eq_refl; retEq (eB x.1) x.2))
     (fun x => (= eq_refl; secEq (eB x.1) x.2)).
 
-Lemma sigTEquivFstRet {A A': Type} {B: A' -> Type} (eA: Equiv A A')
+Lemma sigTEquivFstRet {A A': Type} {B: A' -> Type} (eA: A ≃ A')
   (a: A) (b: B (eA a)):
   rew [fun a => B (eA a)] ((toIsHAE eA).(haeRet) a) in
     (rew <- [B] ((toIsHAE eA).(haeSec) (eA a)) in b) = b.
@@ -157,8 +172,8 @@ Proof.
   now apply rew_opp_r.
 Qed.
 
-Definition sigTEquivFst {A A': Type} {B: A' -> Type} (eA: Equiv A A'):
-  Equiv {a: A &T B (eA a)} {a': A' &T B a'} :=
+Definition sigTEquivFst {A A': Type} {B: A' -> Type} (eA: A ≃ A'):
+  {a: A &T B (eA a)} ≃ {a': A' &T B a'} :=
   qinvEquiv (A := {a: A &T B (eA a)}) (B := {a': A' &T B a'})
     (fun x => (eA x.1; x.2))
     (fun x => ((toIsHAE eA).(haeInv) x.1;
@@ -168,20 +183,20 @@ Definition sigTEquivFst {A A': Type} {B: A' -> Type} (eA: Equiv A A'):
       rew_opp_r B ((toIsHAE eA).(haeSec) x.1) x.2)).
 
 Definition sigTEquiv {A A': Type} {B: A -> Type} {B': A' -> Type}
-  (eA: Equiv A A') (eB: forall a, Equiv (B a) (B' (eA a))):
-  Equiv {a: A &T B a} {a': A' &T B' a'} :=
-  compEquiv (sigTEquivSnd eB) (sigTEquivFst eA).
+  (eA: A ≃ A') (eB: forall a, B a ≃ B' (eA a)):
+  {a: A &T B a} ≃ {a': A' &T B' a'} :=
+  sigTEquivSnd eB ⨟ᵉ sigTEquivFst eA.
 
 (** Transport as an equivalence *)
 
 Definition rewEquiv {A: Type} (P: A -> Type) {x y: A} (e: x = y):
-  Equiv (P x) (P y) :=
+  P x ≃ P y :=
   qinvEquiv (fun a => rew [P] e in a) (fun b => rew [P] (eq_sym e) in b)
     (fun a => rew_sym_cancel e a) (fun b => rew_sym_cancel_r e b).
 
 (** The equivalence-based injectivity of a map on paths *)
 
-Definition eqvInj {A B: Type} (e: Equiv A B) {x y: A} (q: e x = e y):
+Definition eqvInj {A B: Type} (e: A ≃ B) {x y: A} (q: e x = e y):
   x = y :=
   eq_sym (retEq e x) • (f_equal (invEq e) q • retEq e y).
 
@@ -202,7 +217,7 @@ Proof.
   now apply eq_trans_sym_cancel_l.
 Defined.
 
-Lemma fEqualRet {A B: Type} (e: Equiv A B) {x y: A} (p: x = y):
+Lemma fEqualRet {A B: Type} (e: A ≃ B) {x y: A} (p: x = y):
   eqvInj e (f_equal e.(eqvFun) p) = p.
 Proof.
   unfold eqvInj.
@@ -211,14 +226,14 @@ Proof.
   now apply eq_trans_sym_cancel_l.
 Defined.
 
-Lemma fEqualSec {A B: Type} (e: Equiv A B) {x y: A} (q: e x = e y):
+Lemma fEqualSec {A B: Type} (e: A ≃ B) {x y: A} (q: e x = e y):
   f_equal e.(eqvFun) (eqvInj e q) = q.
 Proof.
   now exact (haeInjSec (toIsHAE e) q).
 Defined.
 
-Definition eqvInjEquiv {A B: Type} (e: Equiv A B) {x y: A}:
-  Equiv (e x = e y) (x = y) :=
+Definition eqvInjEquiv {A B: Type} (e: A ≃ B) {x y: A}:
+  (e x = e y) ≃ (x = y) :=
   qinvEquiv (fun q: e x = e y => eqvInj e q) (fun p => f_equal e.(eqvFun) p)
     (fEqualSec e) (fEqualRet e).
 
@@ -226,8 +241,8 @@ Definition eqvInjEquiv {A B: Type} (e: Equiv A B) {x y: A}:
 
 Definition sigTPiEquiv {I: Type} {X: I -> Type}
   {P: forall i, X i -> Type}:
-  Equiv {x: forall i, X i &T forall i, P i (x i)}
-    (forall i, {x: X i &T P i x}) :=
+  {x: forall i, X i &T forall i, P i (x i)}
+    ≃ (forall i, {x: X i &T P i x}) :=
   qinvEquiv (fun z i => (z.1 i; z.2 i))
     (fun z => (fun i => (z i).1; fun i => (z i).2))
     (fun _ => eq_refl) (fun _ => eq_refl).
@@ -237,7 +252,7 @@ Definition sigTPiEquiv {I: Type} {X: I -> Type}
 
 Definition sigTPathEquiv {X: Type} {P: X -> Type}
   (u v: {x: X &T P x}):
-  Equiv (u = v) {p: u.1 = v.1 &T rew [P] p in u.2 = v.2}.
+  (u = v) ≃ {p: u.1 = v.1 &T rew [P] p in u.2 = v.2}.
 Proof.
   refine (qinvEquiv (fun p => (projT1_eq p; projT2_eq p))
     (fun p => eq_sigT_uncurried u v p) _ _).

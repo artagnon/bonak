@@ -4,13 +4,14 @@ Set Warnings "-notation-overridden".
 From Bonak.Lib Require Import Nat Tactics SigT Equiv Funext HSet Contractible.
 Import Logic.EqNotations.
 
+Local Open Scope equiv_scope.
 Set Primitive Projections.
 Set Printing Projections.
 Set Universe Polymorphism.
 Unset Universe Minimization ToSet.
 
 Definition atZero (P : forall q, q <= 0 -> Type) :
-  Equiv (forall q i, P q i) (P 0 leR_O).
+  (forall q i, P q i) ≃ P 0 leR_O.
 Proof.
   unshelve refine (qinvEquiv (fun f => f 0 leR_O) _ _ _).
   - intros x [|q] i.
@@ -23,8 +24,8 @@ Proof.
 Defined.
 
 Definition splitFace {n} (P : forall q, q <= S n -> Type) :
-  Equiv (forall q i, P q i)
-    {_: P 0 leR_O &T forall q (i : q <= n), P (S q) (⇑ i)}.
+  (forall q i, P q i)
+    ≃ {_: P 0 leR_O &T forall q (i : q <= n), P (S q) (⇑ i)}.
 Proof.
   unshelve refine (qinvEquiv (fun f => (f 0 leR_O; fun q i => f (S q) (⇑ i))) _ _ _).
   - intros [x g] [|q] i.
@@ -35,9 +36,9 @@ Proof.
 Defined.
 
 Definition splitExchange {n} (P : forall q, q <= S n -> forall r, r <= q -> Type) :
-  Equiv (forall q i r j, P q i r j)
-    {_: forall q i, P q i 0 leR_O &T
-     forall q (i : q <= n) r (j : r <= q), P (S q) (⇑ i) (S r) (⇑ j)}.
+  (forall q i r j, P q i r j)
+    ≃ {_: forall q i, P q i 0 leR_O &T
+       forall q (i : q <= n) r (j : r <= q), P (S q) (⇑ i) (S r) (⇑ j)}.
 Proof.
   unshelve refine (qinvEquiv
     (fun f => (fun q i => f q i 0 leR_O; fun q i r j => f (S q) (⇑ i) (S r) (⇑ j))) _ _ _).
@@ -56,7 +57,7 @@ Proof.
 Defined.
 
 Definition fiberAt {A : Type} (P : A -> Type) (c : Contr A) (a : A) :
-  Equiv (P a) {b : A &T P b}.
+  P a ≃ {b : A &T P b}.
 Proof.
   pose (h := fun b => eq_sym (c.2 a) • c.2 b).
   refine (qinvEquiv (fun x => (a; x))
@@ -66,12 +67,12 @@ Proof.
 Defined.
 
 Definition assoc {X : Type} {Y : X -> Type} {Z : forall x, Y x -> Type} :
-  Equiv {x : X &T {y : Y x &T Z x y}} {u : {x : X &T Y x} &T Z u.1 u.2} :=
+  {x : X &T {y : Y x &T Z x y}} ≃ {u : {x : X &T Y x} &T Z u.1 u.2} :=
   qinvEquiv (fun t => ((t.1; t.2.1); t.2.2))
     (fun u => (u.1.1; (u.1.2; u.2))) (fun _ => eq_refl) (fun _ => eq_refl).
 
 Definition pointFiber {I : Type} {B : I -> Type} {L : Type}
-  (e : Equiv L (forall i, B i)) (x : forall i, B i) :
+  (e : L ≃ (forall i, B i)) (x : forall i, B i) :
   Contr {l : L &T forall i, x i = e l i}.
 Proof.
   pose (E := sigTEquivFst (B := fun y => forall i, x i = y i) e).
@@ -84,7 +85,7 @@ Definition sigContr {I : Type} {B : I -> Type} {P : forall i, B i -> Type}
   Contr {b : forall i, B i &T forall i, P i (b i)} :=
   retractContr sigTPiEquiv (invEq sigTPiEquiv) (retEq sigTPiEquiv) (piContr c).
 
-Definition changeMap {A B} (e : Equiv A B) (f : A -> B) (p : forall a, e a = f a) :
+Definition changeMap {A B} (e : A ≃ B) (f : A -> B) (p : forall a, e a = f a) :
   IsEquiv f := rew [@IsEquiv A B] (functional_extensionality _ _ p) in e.(eqvIsEquiv).
 
 Definition sSigContr {I : SProp} {B : I -> Type} {P : forall i, B i -> Type}
@@ -113,25 +114,25 @@ Definition pathOverSet {A : Type} {P : A -> HSet}
   (Q : {a : A &T P a} -> Type) {x y : A} (h : x = y)
   {u : P x} {v : P y} (b : rew [fun a => P a] h in u = v)
   (c : Q (x; u)) (d : Q (y; v)) :
-  Equiv (rew [Q] (= h; b) in c = d)
-    (rew [fun a => {l : P a &T Q (a; l)}] h in (u; c) = (v; d)).
+  (rew [Q] (= h; b) in c = d)
+    ≃ (rew [fun a => {l : P a &T Q (a; l)}] h in (u; c) = (v; d)).
 Proof.
   destruct h.
   destruct b.
-  refine (compEquiv (fiberAt (fun e => rew [fun l => Q (x; l)] e in c = d)
-    (eq_refl; fun _ => (P x).(UIP)) eq_refl) _).
-  now exact (symEquiv (sigTPathEquiv (P := fun l => Q (x; l)) (u; c) (u; d))).
+  refine (fiberAt (fun e => rew [fun l => Q (x; l)] e in c = d)
+    (eq_refl; fun _ => (P x).(UIP)) eq_refl ⨟ᵉ _).
+  now exact ((sigTPathEquiv (P := fun l => Q (x; l)) (u; c) (u; d))⁻¹).
 Defined.
 
 Definition sPiEquiv {I : SProp} {B C : I -> Type}
-  (e : forall i, Equiv (B i) (C i)) : Equiv (forall i, B i) (forall i, C i) :=
+  (e : forall i, B i ≃ C i) : (forall i, B i) ≃ (forall i, C i) :=
   {| eqvFun := fun g i => e i (g i);
      eqvIsEquiv := sPointwise (fun i => (e i).(eqvFun)) (fun i => (e i).(eqvIsEquiv)) |}.
 
 (** After splitting a boundary, proof-irrelevant fields can be omitted
     from the comparison with the inverse. *)
 Lemma inverseOverProp {X Y : Type} {P : Y -> Type}
-  (e : Equiv X {y : Y &T P y}) (h : forall y (a b : P y), a = b)
+  (e : X ≃ {y : Y &T P y}) (h : forall y (a b : P y), a = b)
   (z : {y : Y &T P y}) (x : X) (p : z.1 = (e x).1) :
   invEq e z = x.
 Proof.

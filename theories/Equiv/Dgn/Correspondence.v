@@ -11,6 +11,7 @@ From Bonak.Equiv.Dgn Require Import Window Boundary Layers.
 From Bonak.Presheaf Require Import Presentation.
 From Bonak.Presheaf.Dgn Require Import Correspondence.
 
+Local Open Scope equiv_scope.
 Set Primitive Projections.
 Set Printing Projections.
 Set Keyed Unification.
@@ -18,8 +19,8 @@ Set Keyed Unification.
 (** Interchange the last column with the split into operations and laws.
     The new law depends on both old and new operations. *)
 Local Definition interchange {X : Type} (P : X -> Type) (Y : Type) (Q : X -> Y -> Type) :
-  Equiv {u : {x : X &T P x} &T {y : Y &T Q u.1 y}}
-    {v : {_: X &T Y} &T {_: P v.1 &T Q v.1 v.2}} :=
+  {u : {x : X &T P x} &T {y : Y &T Q u.1 y}}
+    ≃ {v : {_: X &T Y} &T {_: P v.1 &T Q v.1 v.2}} :=
   qinvEquiv (fun z => ((z.1.1; z.2.1); (z.1.2; z.2.2)))
     (fun z => ((z.1.1; z.2.1); (z.1.2; z.2.2))) (fun _ => eq_refl) (fun _ => eq_refl).
 
@@ -32,8 +33,8 @@ Definition Decoration n (t : Table n) :=
   {r : DegRow arity n t &T LawRow arity n (t; r)}.
 
 Definition extendRows n (t : Table n.+1) :
-  Equiv {u : Decoration n (dropSwaps arity n t) &T DegEntry arity n t u.1}
-    (Decoration n.+1 t) :=
+  {u : Decoration n (dropSwaps arity n t) &T DegEntry arity n t u.1}
+    ≃ Decoration n.+1 t :=
   interchange (fun r => LawRow arity n (dropSwaps arity n t; r))
     (DegSlot arity n t) (fun r d => LawSlot arity n (t; (r; d))).
 
@@ -57,8 +58,8 @@ Definition decorate n (X : Prefix n) (R : History n X) : Decoration n (table n X
   (operations n X R; witnesses n X R).
 
 Definition entry n (X : Prefix n.+1) (R : History n X.1) :
-  Equiv ((νDgnSetAt n).(dgnStepType) X.1 R X.2)
-    (DegEntry arity n (table n.+1 X) (operations n X.1 R)).
+  (νDgnSetAt n).(dgnStepType) X.1 R X.2
+    ≃ DegEntry arity n (table n.+1 X) (operations n X.1 R).
 Proof.
   refine {|eqvFun := fun u => (newMap n X (R; u); law n X (R; u))|}.
   destruct n as [|n].
@@ -75,32 +76,31 @@ Proof.
     + now intros [].
     + now intros [[] []].
   - pose (e := {|eqvFun := decorate n X.1; eqvIsEquiv := decorationEquiv n X.1|}).
-    now exact (compEquiv
-      (sigTEquiv (B' := fun t => DegEntry arity n (table n.+1 X) t.1) e (entry n X))
-      (extendRows n (table n.+1 X))).(eqvIsEquiv).
+    now exact (sigTEquiv (B' := fun t => DegEntry arity n (table n.+1 X) t.1) e (entry n X)
+      ⨟ᵉ extendRows n (table n.+1 X)).(eqvIsEquiv).
 Defined.
 
-Definition comparison n : Equiv (DgnPrefix n) (Full arity n).
+Definition comparison n : DgnPrefix n ≃ Full arity n.
 Proof.
-  refine (compEquiv (sigTEquiv (B' := Decoration n)
+  refine (sigTEquiv (B' := Decoration n)
     {|eqvFun := table n; eqvIsEquiv := finite n|}
-    (fun X => {|eqvFun := decorate n X; eqvIsEquiv := decorationEquiv n X|})) _).
+    (fun X => {|eqvFun := decorate n X; eqvIsEquiv := decorationEquiv n X|}) ⨟ᵉ _).
   now exact (qinvEquiv (fun z => ((z.1; z.2.1); z.2.2))
     (fun z => (z.1.1; (z.1.2; z.2))) (fun _ => eq_refl) (fun _ => eq_refl)).
 Defined.
 
-Definition νDgnSetsPresheafEquiv : Equiv νDgnSets (νDgnSetPresentation arity).
+Definition νDgnSetsPresheafEquiv : νDgnSets ≃ νDgnSetPresentation arity.
 Proof.
-  unshelve refine (compEquiv (limitEquiv (T := dgnChain) (tt; tt) ((tt; tt); _))
-    (compEquiv (sequentialLimitEquiv (fun n => @dgnBond n) (dropFull arity)
-      comparison (fun _ _ => eq_refl)) (symEquiv (dgnRows arity)))).
+  unshelve refine (limitEquiv (T := dgnChain) (tt; tt) ((tt; tt); _)
+    ⨟ᵉ (sequentialLimitEquiv (fun n => @dgnBond n) (dropFull arity)
+      comparison (fun _ _ => eq_refl) ⨟ᵉ (dgnRows arity)⁻¹)).
   now intros [[] []].
 Defined.
 
 Definition νDgnSetsEqPresheaf : νDgnSets = νDgnSetPresentation arity :=
   ua νDgnSetsPresheafEquiv.
 
-Definition νDgnSetsEquivFunctor := compEquiv νDgnSetsPresheafEquiv (pshDgnEquivFunctor arity).
+Definition νDgnSetsEquivFunctor := νDgnSetsPresheafEquiv ⨟ᵉ pshDgnEquivFunctor arity.
 Definition νDgnSetsEqFunctor := ua νDgnSetsEquivFunctor.
 End CorrespondenceOn.
 

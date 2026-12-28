@@ -14,7 +14,7 @@ Section Correspondence.
 Context (A: HSet).
 
 Definition pshEquivFunctor:
-  Equiv (νSetPresentation A) (Functor (Op (νSemiShape A)) HSetCat) :=
+  νSetPresentation A ≃ Functor (Op (νSemiShape A)) HSetCat :=
   qinvEquiv (toFunctor A) (ofFunctor A) (ofToFunctor A) (toOfFunctor A).
 
 End Correspondence.

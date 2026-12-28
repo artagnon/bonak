@@ -7,6 +7,7 @@ From Bonak.Equiv Require Import Split Window Cells.
 From Bonak.νSet Require Import Layer νSet.
 From Bonak.Presheaf Require Import Presentation.
 
+Local Open Scope equiv_scope.
 Set Primitive Projections.
 Set Printing Projections.
 Set Keyed Unification.
@@ -50,7 +51,7 @@ Definition Compatible n (X : Prefix n.+2) (f : Tuple n X) :=
 Definition Match n (X : Prefix n.+2) := {f : Tuple n X &T Compatible n X f}.
 
 Definition strip {k} (D : DepsCohs 0 k) :
-  Equiv (Total D) (mkPainting D.(_extraDeps) tt).
+  Total D ≃ mkPainting D.(_extraDeps) tt.
 Proof.
   unshelve refine (qinvEquiv _ (fun x => (tt; x)) _ _).
   - intros [[] x]. now exact x.
@@ -58,7 +59,7 @@ Proof.
   - now intros.
 Defined.
 
-Definition collapse {n} (D : DepsCohs2 0 n) : Equiv (Result D) (Boundary D tt).
+Definition collapse {n} (D : DepsCohs2 0 n) : Result D ≃ Boundary D tt.
 Proof.
   unshelve refine (qinvEquiv _ (fun b => (tt; b)) _ _).
   - intros [[] b]. now exact b.
@@ -70,8 +71,8 @@ Section BoundaryComparison.
 Context (n : nat) (X : Prefix n.+2).
 Let D := front n X.
 Let c := (scan n X).2.
-Let lo := compEquiv (lower c) (strip D.(_depsCohs)).
-Let hi := compEquiv (upper c) (strip (up D)).
+Let lo := lower c ⨟ᵉ strip D.(_depsCohs).
+Let hi := upper c ⨟ᵉ strip (up D).
 
 Lemma square q (i : q <= n) a (x : cells n.+1 X) :
   lo (faces n X q i a x) = mkRestrPainting D.(_extraDepsCohs) q i a tt (hi x).
@@ -81,7 +82,7 @@ Proof.
   now destruct (upper c x) as [[] y].
 Qed.
 
-Definition paint : Equiv (Tuple n X) (Faces (up D) tt) :=
+Definition paint : Tuple n X ≃ Faces (up D) tt :=
   piEquiv (fun q => sPiEquiv (fun i => piEquiv (fun a => hi))).
 
 Lemma compatibleUnique f (x y : Compatible n X f) : x = y.
@@ -94,7 +95,7 @@ Qed.
 
 (** Applying the cell equivalences to the faces preserves and reflects
     every exchange by [square]. Proofs of the exchanges agree by UIP. *)
-Definition paintBoundary : Equiv (Match n X) (Boundary D tt).
+Definition paintBoundary : Match n X ≃ Boundary D tt.
 Proof.
   refine (sigTEquiv paint _). intro f.
   unshelve refine (qinvEquiv _ _ (fun _ => compatibleUnique _ _ _) _).
@@ -110,8 +111,8 @@ Proof.
     now exact ((mkPainting D.(_depsCohs).(_extraDeps) tt).(UIP)).
 Defined.
 
-Definition boundary : Equiv (frame n.+2 X) (Match n X) :=
-  compEquiv (compEquiv (matching c) (collapse D)) (symEquiv paintBoundary).
+Definition boundary : frame n.+2 X ≃ Match n X :=
+  matching c ⨟ᵉ collapse D ⨟ᵉ paintBoundary⁻¹.
 
 Lemma boundaryFace (F : frame n.+2 X -> HSet) (x : hsigT F) q (i : q <= n.+1) a :
   (boundary x.1).1 q i a = faces n.+1 (X; F) q i a x.
@@ -171,7 +172,7 @@ Definition row n (X : Prefix n) (F : mkExtensionType (C := νSetAt n) X) :
     a total space with a map to frames. Mapping each frame to its boundary
     and transposing arguments gives the face maps of the new level. *)
 Definition transpose n (X : Prefix n.+2) :
-  Equiv {T : HSet &T T -> Match n X} (Entry n.+2 (table n.+2 X)).
+  {T : HSet &T T -> Match n X} ≃ Entry n.+2 (table n.+2 X).
 Proof.
   apply sigTEquivSnd. intro T.
   now exact (qinvEquiv (fun f => (fun q i a x => (f x).1 q i a;
@@ -180,14 +181,14 @@ Proof.
     (fun _ => eq_refl) (fun _ => eq_refl)).
 Defined.
 
-Definition atLevel {B : HSet} {Y : Type} (e : Equiv B Y) :
-  Equiv (B -> HSet) {T : HSet &T T -> Y} :=
-  compEquiv (hsetFamilyMapEquiv B) (sigTEquivSnd (fun T : HSet => piEquiv (fun _ : T => e))).
+Definition atLevel {B : HSet} {Y : Type} (e : B ≃ Y) :
+  (B -> HSet) ≃ {T : HSet &T T -> Y} :=
+  hsetFamilyMapEquiv B ⨟ᵉ sigTEquivSnd (fun T : HSet => piEquiv (fun _ : T => e)).
 
 Definition higher n (X : Prefix n.+2) : IsEquiv (row n.+2 X).
 Proof.
-  refine (changeMap (compEquiv (atLevel (boundary n X)) (transpose n X)) _ _).
-  intro F. apply (eqvInj (symEquiv (transpose n X))).
+  refine (changeMap (atLevel (boundary n X) ⨟ᵉ transpose n X) _ _).
+  intro F. apply (eqvInj (transpose n X)⁻¹).
   refine (retEq (transpose n X) _ • _).
   refine (= eq_refl; _). apply functional_extensionality. intro x.
   unshelve refine (= _; _).
@@ -198,22 +199,22 @@ Defined.
 
 Definition empty (X : Prefix 0) : IsEquiv (row 0 X).
 Proof.
-  unshelve epose (e := _ : Equiv {T : HSet &T T -> frame 0 X} (Entry 0 (table 0 X))).
+  unshelve epose (e := _ : {T : HSet &T T -> frame 0 X} ≃ Entry 0 (table 0 X)).
   { refine (qinvEquiv (fun t => (t.1; (tt; tt))) (fun u => (u.1; fun _ => tt)) _ _).
     - intros [T f]. refine (= eq_refl; _). apply functional_extensionality. intro x. now apply hunit_ext.
     - now intros [T [[] []]]. }
-  now exact (compEquiv (hsetFamilyMapEquiv (frame 0 X)) e).(eqvIsEquiv).
+  now exact (hsetFamilyMapEquiv (frame 0 X) ⨟ᵉ e).(eqvIsEquiv).
 Defined.
 
 Definition first (X : Prefix 1) : IsEquiv (row 1 X).
 Proof.
-  unshelve epose (e := _ : Equiv (frame 1 X) (arity -> cells 0 X)).
+  unshelve epose (e := _ : frame 1 X ≃ (arity -> cells 0 X)).
   { unshelve refine (qinvEquiv (fun d a => (tt; nth d.2 a)) _ _ _).
     - intro f. refine (tt; lam _). intro a. now destruct (f a) as [[] y].
     - intros [[] l]. refine (= eq_refl; _). now exact (retEq (components _) l).
     - intro f. apply functional_extensionality_dep. intro a. rewrite nth_lam.
       now destruct (f a) as [[] y]. }
-  unshelve epose (v := _ : Equiv {T : HSet &T T -> arity -> cells 0 X} (Entry 1 (table 1 X))).
+  unshelve epose (v := _ : {T : HSet &T T -> arity -> cells 0 X} ≃ Entry 1 (table 1 X)).
   { apply sigTEquivSnd. intro T.
     refine (qinvEquiv (fun f => (fun _ _ a x => f x a; tt))
       (fun t x a => t.1 0 leR_O a x) (fun _ => eq_refl) _).
@@ -222,7 +223,7 @@ Proof.
       + now reflexivity.
       + apply spropFunext. intro i. now destruct (leR_O_contra i).
     - now apply hunit_ext. }
-  refine (changeMap (compEquiv (atLevel e) v) _ _).
+  refine (changeMap (atLevel e ⨟ᵉ v) _ _).
   intro F. refine (= eq_refl; _). unshelve refine (= _; _).
   - apply functional_extensionality_dep. intros [|q].
     + now reflexivity.
@@ -244,21 +245,20 @@ Proof.
   - unshelve refine (Build_IsEquiv _ _ _ (fun _ => tt) _ (fun _ => tt) _).
     + now intros [].
     + now intros [[[] []] []].
-  - now exact (compEquiv
-      (sigTEquiv {|eqvFun := table n; eqvIsEquiv := finite n|}
-        (B' := Entry n) (fun X => {|eqvFun := row n X; eqvIsEquiv := rowEquivalence n X|}))
-      (swapStep arity n)).(eqvIsEquiv).
+  - now exact (sigTEquiv {|eqvFun := table n; eqvIsEquiv := finite n|}
+        (B' := Entry n) (fun X => {|eqvFun := row n X; eqvIsEquiv := rowEquivalence n X|})
+      ⨟ᵉ swapStep arity n).(eqvIsEquiv).
 Defined.
 
 (** Deleting the last entry in every row computes to the table of the
     preceding prefix. The square at each bond thus commutes by reflexivity. *)
-Definition indexedPresentation : Equiv νSets (νSetPresentation arity) :=
-  compEquiv (limitEquiv (T := νSetChain) tt (tt; hunit_ext tt))
-    (compEquiv (sequentialLimitEquiv (fun n => @bond νSetChain n)
+Definition indexedPresentation : νSets ≃ νSetPresentation arity :=
+  limitEquiv (T := νSetChain) tt (tt; hunit_ext tt)
+    ⨟ᵉ (sequentialLimitEquiv (fun n => @bond νSetChain n)
       (dropSwaps arity) (fun n => {|eqvFun := table n; eqvIsEquiv := finite n|})
-      (fun _ _ => eq_refl)) (symEquiv (setRows arity))).
+      (fun _ _ => eq_refl) ⨟ᵉ (setRows arity)⁻¹).
 
-Definition presheafνSetsEquiv := symEquiv indexedPresentation.
+Definition presheafνSetsEquiv := indexedPresentation⁻¹.
 Definition presheafEqνSets : νSetPresentation arity = νSets := ua presheafνSetsEquiv.
 
 End Direct.

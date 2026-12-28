@@ -3,6 +3,7 @@
 Set Warnings "-notation-overridden".
 From Bonak.Lib Require Import Logic Tactics Funext SigT Equiv.
 
+Local Open Scope equiv_scope.
 Set Primitive Projections.
 Set Printing Projections.
 Set Universe Polymorphism.
@@ -45,13 +46,13 @@ Defined.
 
 Definition sequentialLimitEquiv {X Y: nat -> Type}
   (r: forall n, X (S n) -> X n) (s: forall n, Y (S n) -> Y n)
-  (e: forall n, Equiv (X n) (Y n))
+  (e: forall n, X n ≃ Y n)
   (comm: forall n x, e n (r n x) = s n (e (S n) x)):
-  Equiv (SequentialLimit X r) (SequentialLimit Y s).
+  SequentialLimit X r ≃ SequentialLimit Y s.
 Proof.
   unfold SequentialLimit. refine (sigTEquiv (piEquiv e) _).
   intro x. apply piEquiv; intro n.
-  refine (compEquiv (symEquiv (eqvInjEquiv (e n))) _).
+  refine ((eqvInjEquiv (e n))⁻¹ ⨟ᵉ _).
   now exact (rewEquiv (fun y: Y n => y = e n (x n)) (comm n (x (S n)))).
 Defined.
 
@@ -70,25 +71,24 @@ Definition SequentialLimitFiber {X: nat -> Type} (P: forall n, X n -> Type)
 Definition sequentialLimitSigmaEquiv {X: nat -> Type} {P: forall n, X n -> Type}
   (r: forall n, X (S n) -> X n)
   (s: forall n x, P (S n) x -> P n (r n x)):
-  Equiv (SequentialLimit (fun n => {x: X n &T P n x})
-      (fun n z => (r n z.1; s n z.1 z.2)))
-    {cx: SequentialLimit X r &T SequentialLimitFiber P r s cx}.
+  SequentialLimit (fun n => {x: X n &T P n x})
+    (fun n z => (r n z.1; s n z.1 z.2))
+    ≃ {cx: SequentialLimit X r &T SequentialLimitFiber P r s cx}.
 Proof.
   unfold SequentialLimit, SequentialLimitFiber.
-  refine (compEquiv (symEquiv (sigTEquivFst
+  refine ((sigTEquivFst
     (B := fun z: forall n, {x: X n &T P n x} =>
       forall n, (r n (z (S n)).1; s n (z (S n)).1 (z (S n)).2) = z n)
-    (@sigTPiEquiv nat X P))) _).
-  refine (compEquiv (sigTEquivSnd
+    (@sigTPiEquiv nat X P))⁻¹ ⨟ᵉ _).
+  refine (sigTEquivSnd
     (fun z: {x: forall n, X n &T forall n, P n (x n)} => piEquiv
       (fun n => sigTPathEquiv
         (r n (z.1 (S n)); s n (z.1 (S n)) (z.2 (S n)))
-        (z.1 n; z.2 n)))) _).
-  refine (compEquiv (sigTEquivSnd
-    (fun z: {x: forall n, X n &T forall n, P n (x n)} => symEquiv
-      (@sigTPiEquiv nat
+        (z.1 n; z.2 n))) ⨟ᵉ _).
+  refine (sigTEquivSnd
+    (fun z: {x: forall n, X n &T forall n, P n (x n)} => (@sigTPiEquiv nat
         (fun n => r n (z.1 (S n)) = z.1 n)
-        (fun n p => rew [P n] p in s n (z.1 (S n)) (z.2 (S n)) = z.2 n)))) _).
+        (fun n p => rew [P n] p in s n (z.1 (S n)) (z.2 (S n)) = z.2 n))⁻¹) ⨟ᵉ _).
   now exact (qinvEquiv
     (fun z => ((z.1.1; z.2.1); (z.1.2; z.2.2)))
     (fun z => ((z.1.1; z.2.1); (z.1.2; z.2.2)))

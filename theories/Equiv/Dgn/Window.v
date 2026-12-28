@@ -8,6 +8,7 @@ From Bonak.Lib Require Import Nat Tactics SigT HSet Equiv Funext Rows Sequential
 From Bonak.Equiv Require Import Window.
 From Bonak.Presheaf Require Import Presentation.
 
+Local Open Scope equiv_scope.
 Set Primitive Projections.
 Set Printing Projections.
 Set Keyed Unification.
@@ -60,8 +61,8 @@ Definition DegEntry n (t : Table n.+1) (r : DegRow n (truncate n t)) :=
   {d : DegSlot n t &T LawSlot n (t; (r; d))}.
 
 Definition Family (P : νSetPresentation A) := forall n, Deg n (P.(F0) n) (P.(F0) n.+1).
-Definition degLimit : Equiv {P : νSetPresentation A &T Family P}
-  (SequentialLimit WithDeg dropDeg).
+Definition degLimit : {P : νSetPresentation A &T Family P}
+    ≃ SequentialLimit WithDeg dropDeg.
 Proof.
   refine (appendRow (setRows A) DegSlot Family _). intro P.
   now exact (unpad (fun n => DegSlot n ((setRows A P).1 n.+1)) (tt; hunit_ext tt)).
@@ -94,9 +95,9 @@ Definition fromFields (u : {P : νSetPresentation A &T Family P}) (h : Fields u)
     (readId u h) (fun n => (h n.+2).2.(above _ _ _ _ _))
     (fun n => (h n.+2).2.(twice _ _ _ _ _)).
 
-Definition dgnRows : Equiv (νDgnSetPresentation A) (SequentialLimit Full dropFull).
+Definition dgnRows : νDgnSetPresentation A ≃ SequentialLimit Full dropFull.
 Proof.
-  refine (compEquiv _ (appendRow degLimit LawSlot Fields (fun _ => idEquiv))).
+  refine (_ ⨟ᵉ appendRow degLimit LawSlot Fields (fun _ => idEquiv)).
   refine (qinvEquiv (fun z => ((z.1; z.2.(Dgn _)); fields z.1 z.2))
     (fun t => (t.1.1; fromFields t.1 t.2)) _ _).
   - intros [P [d inf mid sup dd]].
