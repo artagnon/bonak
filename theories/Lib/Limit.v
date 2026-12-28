@@ -36,7 +36,7 @@
     standing in for the unfoldings of the first limit. *)
 
 Set Warnings "-notation-overridden".
-From Bonak.Lib Require Import Nat Tactics Funext.
+From Bonak.Lib Require Import Nat Tactics Funext SigT Equiv.
 Import Logic.EqNotations.
 
 Set Primitive Projections.
@@ -513,3 +513,213 @@ Definition relEq {T} (B: Bisimulation T) {m} {sA sB: T.(stage) m}
 (** Stepping the relation is left to the instance: [Rel] one level up
     mentions [bond] of the extended stage, which reduces to the stage below
     only when the chain's [bondExtend] is [eq_refl]. *)
+
+(** * Sequential limits
+
+    A tower of arbitrary bonding maps has no specified decomposition
+    into a prefix and a datum. Its limit needs only a family of points
+    and the paths relating successive points. *)
+
+Set Universe Polymorphism.
+Local Open Scope equiv_scope.
+
+Definition SequentialLimit (X: nat -> Type) (r: forall n, X n.+1 -> X n): Type :=
+  {x: forall n, X n &T forall n, r n (x n.+1) = x n}.
+
+(** Equality of sequential-limit points follows from compatible
+    pointwise paths. *)
+
+Lemma sequentialLimitEq {X: nat -> Type} {r: forall n, X n.+1 -> X n}
+  (c d: SequentialLimit X r) (p: forall n, c.1 n = d.1 n)
+  (H: forall n, f_equal (r n) (p n.+1) • d.2 n = c.2 n • p n):
+  c = d.
+Proof.
+  pose (E := functional_extensionality_dep_good c.1 d.1 p).
+  assert (HP: forall n, f_equal (fun a: forall n, X n => a n) E = p n).
+  { intro n. now apply f_equal__functional_extensionality_dep_good. }
+  assert (HS: forall n,
+    f_equal (fun a: forall n, X n => r n (a n.+1)) E
+      = f_equal (r n) (p n.+1)).
+  { intro n. rewrite <- (f_equal_compose
+      (fun a: forall n, X n => a n.+1) (r n) E).
+    now rewrite HP. }
+  refine (= E; _).
+  apply functional_extensionality_dep_good; intro n.
+  rewrite <- (@map_subst_app nat (forall n, X n) c.1 d.1 n E
+    (fun n (a: forall n, X n) => r n (a n.+1) = a n) c.2).
+  rewrite (rew_between
+    (fun a: forall n, X n => r n (a n.+1))
+    (fun a: forall n, X n => a n)), HS, HP.
+  symmetry. now apply eq_trans_shift_l, H.
+Defined.
+
+(** A commuting square at every bond transports the coherence paths.
+    No truncation assumption on the stages is needed. *)
+
+Definition sequentialLimitEquiv {X Y: nat -> Type}
+  (r: forall n, X n.+1 -> X n) (s: forall n, Y n.+1 -> Y n)
+  (e: forall n, X n ≃ Y n)
+  (comm: forall n x, e n (r n x) = s n (e n.+1 x)):
+  SequentialLimit X r ≃ SequentialLimit Y s.
+Proof.
+  unfold SequentialLimit. refine (sigTEquiv (piEquiv e) _).
+  intro x. apply piEquiv; intro n.
+  refine ((eqvInjEquiv (e n))⁻¹ ⨟ᵉ _).
+  now exact (rewEquiv (fun y: Y n => y = e n (x n)) (comm n (x n.+1))).
+Defined.
+
+(** The limit of a dependent family over a fixed base point, with
+    compatibility expressed using its base paths. *)
+
+Definition SequentialLimitFiber {X: nat -> Type} (P: forall n, X n -> Type)
+  (r: forall n, X n.+1 -> X n)
+  (s: forall n x, P n.+1 x -> P n (r n x)) (cx: SequentialLimit X r): Type :=
+  SequentialLimit (fun n => P n (cx.1 n))
+    (fun n p => rew [P n] (cx.2 n) in s n (cx.1 n.+1) p).
+
+(** Splitting a sequential limit of dependent pairs into a base limit
+    and the corresponding fibre limit. *)
+
+Definition sequentialLimitSigmaEquiv {X: nat -> Type} {P: forall n, X n -> Type}
+  (r: forall n, X n.+1 -> X n)
+  (s: forall n x, P n.+1 x -> P n (r n x)):
+  SequentialLimit (fun n => {x: X n &T P n x})
+    (fun n z => (r n z.1; s n z.1 z.2))
+    ≃ {cx: SequentialLimit X r &T SequentialLimitFiber P r s cx}.
+Proof.
+  unfold SequentialLimitFiber, SequentialLimit.
+  refine ((sigTEquivFst
+    (B := fun z: forall n, {x: X n &T P n x} =>
+      forall n, (r n (z n.+1).1; s n (z n.+1).1 (z n.+1).2) = z n)
+    (@sigTPiEquiv nat X P))⁻¹ ⨟ᵉ _).
+  refine (sigTEquivSnd
+    (fun z: {x: forall n, X n &T forall n, P n (x n)} => piEquiv
+      (fun n => sigTPathEquiv
+        (r n (z.1 n.+1); s n (z.1 n.+1) (z.2 n.+1))
+        (z.1 n; z.2 n))) ⨟ᵉ _).
+  refine (sigTEquivSnd
+    (fun z: {x: forall n, X n &T forall n, P n (x n)} =>
+      (@sigTPiEquiv nat
+        (fun n => r n (z.1 n.+1) = z.1 n)
+        (fun n p => rew [P n] p in s n (z.1 n.+1) (z.2 n.+1) = z.2 n))⁻¹) ⨟ᵉ _).
+  now exact (qinvEquiv
+    (fun z => ((z.1.1; z.2.1); (z.1.2; z.2.2)))
+    (fun z => ((z.1.1; z.2.1); (z.1.2; z.2.2)))
+    (fun _ => eq_refl) (fun _ => eq_refl)).
+Defined.
+
+Unset Universe Minimization ToSet.
+
+(** Forgetting the initial path loses no information when the first
+    stage is contractible. Its contraction restores the path, and
+    [contrUIP] identifies the restored path with the original one. *)
+Definition limitEquiv {T : Chain} (u : T.(stage) 0) (h : Contr (T.(stage) 0)) :
+  Limit T 0 u ≃ SequentialLimit (T.(stage)) (fun n => @bond T n).
+Proof.
+  unshelve refine (qinvEquiv (fun L => (fun n => L.(approx) n leR_O;
+      fun n => L.(approxS) n leR_O leR_O))
+    (fun z => @limit T 0 u (fun n _ => z.1 n)
+      (eq_sym (h.2 (z.1 0)) • h.2 u) (fun n _ _ => z.2 n)) _ _).
+  - intros [x e r]. cbn. now rewrite (contrUIP h _ e).
+  - now intros [x r].
+Defined.
+
+(** * Finite rows
+
+    The slot [P n x] depends on a prefix [x] of length [n.+1].
+    Dropping the newest entry restricts a row along the base bond. *)
+Module Rows.
+
+Section DependentRows.
+Context {X : nat -> Type} (r : forall n, X n.+1 -> X n)
+  (P : forall n, X n.+1 -> Type).
+
+Fixpoint Row n : X n -> Type :=
+  match n as k return X k -> Type with
+  | 0 => fun _ => unit
+  | k.+1 => fun x => {_: Row k (r k x) &T P k x}
+  end.
+
+Definition drop n (x : X n.+1) (y : Row n.+1 x) : Row n (r n x) := y.1.
+
+(** Extending a path of prefixes by the same last entry gives
+    a path one stage up, with the required square over the bond. *)
+Local Definition rowStep {Y : Type} (R : Y -> Type) {B : Type} {x y : Y}
+  (e : x = y) (a : R y) (b : {_: R x &T B}) {z : R y}
+  (q : rew [R] e in b.1 = z) (p : a = z) :
+  { h : (rew <- [R] e in a; b.2) = b &T
+    f_equal (fun t : {_: R x &T B} => rew [R] e in t.1) h • q =
+    rew_opp_r R e a • p }.
+Proof.
+  destruct e, b as [d w]. cbn in *. destruct q.
+  refine (f_equal (fun t => (t; w)) p; _). now destruct p.
+Defined.
+
+Section Along.
+Variable c : SequentialLimit X r.
+
+Definition At n := P n (c.1 n.+1).
+
+(** Transport the preceding row back along the base path before
+    appending the new entry. Reading the last entry therefore
+    computes even when the path is a variable. *)
+Local Fixpoint packRow (f : forall n, At n) n : Row n (c.1 n) :=
+  match n as k return Row k (c.1 k) with
+  | 0 => tt
+  | k.+1 => (rew <- [Row k] c.2 k in packRow f k; f k)
+  end.
+
+Local Abbreviation RowsOver := (SequentialLimitFiber Row r drop c).
+
+Local Definition packRows (f : forall n, At n) : RowsOver :=
+  (packRow f; fun n => rew_opp_r (Row n) (c.2 n) (packRow f n)).
+
+Local Definition lastEntries (z : RowsOver) : forall n, At n := fun n => (z.1 n.+1).2.
+
+Local Fixpoint recoverRow (z : RowsOver) n : packRow (lastEntries z) n = z.1 n.
+Proof.
+  destruct n as [|n].
+  - now destruct (z.1 0).
+  - now exact (rowStep (Row n) (c.2 n) _ (z.1 n.+1) (z.2 n) (recoverRow z n)).1.
+Defined.
+
+(** One inverse law holds by projection. For the other, [rowStep]
+    simultaneously builds the path used by [recoverRow] and the
+    square required by [sequentialLimitEq]. *)
+Definition rowLimit : (forall n, At n) ≃ RowsOver.
+Proof.
+  refine (qinvEquiv packRows lastEntries (fun _ => eq_refl) _).
+  intro z. unshelve refine (@sequentialLimitEq (fun n => Row n (c.1 n))
+    (fun n y => rew [Row n] c.2 n in drop n _ y) _ _ _ _).
+  - now exact (recoverRow z).
+  - intro n. now exact (rowStep (Row n) (c.2 n) _ (z.1 n.+1) (z.2 n) (recoverRow z n)).2.
+Defined.
+End Along.
+
+End DependentRows.
+
+(** A constant entry type gives ordinary finite sequences. *)
+Definition Values (U : Type) := Row (X := fun _ => unit)
+  (fun _ _ => tt) (fun _ _ => U).
+
+Definition values (U : Type) n := Values U n tt.
+
+Definition shorten (U : Type) n (x : values U n.+1) : values U n := x.1.
+
+Definition valueLimit (U : Type) :
+  (nat -> U) ≃ SequentialLimit (values U) (shorten U) :=
+  rowLimit (X := fun _ => unit) (fun _ _ => tt) (fun _ _ => U)
+    ((fun _ => tt); fun _ => eq_refl).
+
+(** Appending one dependent row commutes with forming the limit. *)
+Definition appendRow {X : nat -> Type} {r : forall n, X n.+1 -> X n}
+  {A : Type} (e : A ≃ SequentialLimit X r) (P : forall n, X n.+1 -> Type)
+  (B : A -> Type) (f : forall a, B a ≃ (forall n, P n ((e a).1 n.+1))) :
+  {a : A &T B a}
+    ≃ SequentialLimit (fun n => {x : X n &T Row r P n x})
+      (fun n t => (r n t.1; t.2.1)) :=
+  sigTEquiv (B' := fun c => forall n, At r P c n) e f
+    ⨟ᵉ (sigTEquivSnd (rowLimit r P)
+      ⨟ᵉ (sequentialLimitSigmaEquiv (P := Row r P) r (drop r P))⁻¹).
+
+End Rows.

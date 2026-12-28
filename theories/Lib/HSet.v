@@ -111,7 +111,7 @@ Notation "'hforall' x .. y , P" :=
 
 Definition eq_hprop_UIP {A: Type} (h: forall x y: A, x = y) {x y: A}
   (p q: x = y): p = q :=
-  eq_proofs_unicity_on (fun y => inl (h x y)) p q.
+  contrUIP (x; h x) p q.
 
 Definition hEq {A: HSet} (x y: A): HSet := {|
   Dom := x = y;
@@ -172,19 +172,19 @@ Definition prodSet (X Y: HSet): HSet :=
 
 Definition pathEquiv {A: HSet} {x y x' y': A}
   (f: x = y -> x' = y') (g: x' = y' -> x = y):
-  Equiv (x = y) (x' = y') :=
+  (x = y) ≃ (x' = y') :=
   qinvEquiv f g (fun p => A.(UIP)) (fun q => A.(UIP)).
 
 Definition pathEquiv2 {A B: HSet} {x y: A} {x' y': B}
   (f: x = y -> x' = y') (g: x' = y' -> x = y):
-  Equiv (x = y) (x' = y') :=
+  (x = y) ≃ (x' = y') :=
   qinvEquiv f g (fun p => A.(UIP)) (fun q => B.(UIP)).
 
 (** The based-pair space over a fixed point of an HSet contracts onto the
     fibre *)
 
 Definition baseContract {FrB: HSet} (E: FrB -> HSet) (D: FrB):
-  Equiv {t: {D0: FrB &T E D0} &T D = t.1} (E D).
+  {t: {D0: FrB &T E D0} &T D = t.1} ≃ E D.
 Proof.
   unshelve refine (qinvEquiv
     (fun x => rew [fun D0 => E D0] (eq_sym x.2) in x.1.2)
@@ -210,7 +210,7 @@ Proof.
 Qed.
 
 Definition fillerEquiv {A B: HSet} (F: A -> B):
-  Equiv {D: B &T {d': A &T D = F d'}} A :=
+  {D: B &T {d': A &T D = F d'}} ≃ A :=
   qinvEquiv (fun x => x.2.1) (fun a => (F a; (a; eq_refl)))
     (fillerContract F) (fun a => eq_refl).
 
@@ -232,7 +232,7 @@ Proof.
   now apply (eq_hprop_UIP (u1 x y)).
 Defined.
 
-Definition hsetEq {h1 h2: HSet} (e: Equiv h1 h2): h1 = h2 :=
+Definition hsetEq {h1 h2: HSet} (e: h1 ≃ h2): h1 = h2 :=
   hsetEqIntro h1 h2 (ua e).
 
 Lemma hsetEqIntroRew (h1 h2: HSet) (p: h1.(Dom) = h2.(Dom)) (x: h1):
@@ -243,16 +243,71 @@ Proof.
   now apply rew_const.
 Qed.
 
-Lemma hsetEqRew {h1 h2: HSet} (e: Equiv h1 h2) (x: h1):
+Lemma hsetEqRew {h1 h2: HSet} (e: h1 ≃ h2) (x: h1):
   rew [Dom] (hsetEq e) in x = e x.
 Proof.
   unfold hsetEq. rewrite hsetEqIntroRew. now apply uaRew.
 Qed.
 
-Lemma hsetEqRewSym {h1 h2: HSet} (e: Equiv h1 h2) (x: h2):
+Lemma hsetEqRewSym {h1 h2: HSet} (e: h1 ≃ h2) (x: h2):
   rew [Dom] (eq_sym (hsetEq e)) in x = invEq e x.
 Proof.
   apply (eqvInj e).
   now exact (eq_sym (hsetEqRew e _)
     • (rew_sym_cancel_r (P := Dom) (hsetEq e) x • eq_sym (secEq e x))).
 Qed.
+
+Polymorphic Definition hsetEquivInd (A: HSet)
+  (P: forall B: HSet, A ≃ B -> Type) (h: P A idEquiv)
+  (B: HSet) (e: A ≃ B): P B e.
+Proof.
+  destruct A as [A u], B as [B v]. cbn in e.
+  revert v.
+  refine (equivInd (fun B e => forall v, P {| Dom := B; UIP := v |} e) _ e).
+  intro v.
+  assert (q: u = v).
+  { repeat (apply functional_extensionality_dep; intro).
+    now apply (eq_hprop_UIP (u _ _)). }
+  destruct q. now exact h.
+Defined.
+
+(** H-set families correspond to maps of their total spaces. *)
+
+Polymorphic Definition hsetTotalMap (B: HSet) (E: B -> HSet): {T: HSet &T T -> B} :=
+  (hsigT E; fun x => x.1).
+
+Polymorphic Definition hsetFiberFamily (B: HSet) (m: {T: HSet &T T -> B}): B -> HSet :=
+  fun b => hsigT (A := m.1) (fun t => hEq b (m.2 t)).
+
+(** An equivalence over the base identifies the corresponding maps. *)
+Polymorphic Lemma hsetMapEq {B T U: HSet} (e: T ≃ U) (f: T -> B) (g: U -> B)
+  (h: forall t, g (e t) = f t):
+  ((T; f): {V: HSet &T V -> B}) = (U; g).
+Proof.
+  revert g h.
+  refine (hsetEquivInd T
+    (fun U e => forall g: U -> B, (forall t, g (e t) = f t) ->
+      ((T; f): {V: HSet &T V -> B}) = (U; g)) _ U e).
+  intros g h. apply f_equal.
+  apply functional_extensionality. intro t. now symmetry; apply h.
+Defined.
+
+Polymorphic Lemma hsetFiberTotal (B: HSet) (E: B -> HSet):
+  hsetFiberFamily B (hsetTotalMap B E) = E.
+Proof.
+  apply functional_extensionality. intro b.
+  now exact (@hsetEq (hsetFiberFamily B (hsetTotalMap B E) b) (E b)
+    (baseContract E b)).
+Defined.
+
+Polymorphic Lemma hsetTotalFiber (B: HSet) (m: {T: HSet &T T -> B}):
+  hsetTotalMap B (hsetFiberFamily B m) = m.
+Proof.
+  destruct m as [T f].
+  apply (@hsetMapEq B (hsigT (hsetFiberFamily B (T; f))) T (fillerEquiv f)).
+  intros [b [t p]]. now symmetry; exact p.
+Defined.
+
+Polymorphic Definition hsetFamilyMapEquiv (B: HSet):
+  (B -> HSet) ≃ {T: HSet &T T -> B} :=
+  qinvEquiv (hsetTotalMap B) (hsetFiberFamily B) (hsetFiberTotal B) (hsetTotalFiber B).

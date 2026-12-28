@@ -1,9 +1,10 @@
 Set Warnings "-notation-overridden".
-From Bonak.Lib Require Import Logic Tactics Equiv Univalence.
+From Bonak.Lib Require Import Logic Tactics Equiv Univalence SigT.
 Import Logic.EqNotations.
+Set Universe Polymorphism.
 
 
-Lemma eqvPrecompInj {A B: Type} (e: Equiv A B) (C: B -> Type)
+Lemma eqvPrecompInj {A B: Type} (e: A ≃ B) (C: B -> Type)
   (f g: forall y, C y) (h: (fun x => f (e x)) = (fun x => g (e x))): f = g.
 Proof.
   rewrite <- (secEq (uaEquiv A B) e) in h.
@@ -117,3 +118,81 @@ Proof.
   now exact (f_equal
     (fun (w: forall b: sBox S, T (unbox b)) (s: S) => w (sbox s)) R).
 Qed.
+
+(** Functional extensionality for a constant codomain. *)
+Definition functional_extensionality {A B: Type} (f g: A -> B)
+  (h: forall x, f x = g x): f = g :=
+  functional_extensionality_dep f g h.
+
+(** Dependent products of contractible types. *)
+Definition piContr {A: Type} {P: A -> Type} (c: forall x, Contr (P x)):
+  Contr (forall x, P x).
+Proof.
+  exists (fun x => (c x).1); intro f.
+  apply functional_extensionality_dep; intro x. now apply (c x).2.
+Defined.
+
+(** Pointwise equivalences induce an equivalence of dependent products. *)
+
+Definition piEquiv {I: Type} {X Y: I -> Type}
+  (e: forall i, X i ≃ Y i):
+  (forall i, X i) ≃ (forall i, Y i).
+Proof.
+  refine (qinvEquiv (fun x i => e i (x i))
+    (fun y i => invEq (e i) (y i)) _ _).
+  - intro x. apply functional_extensionality_dep; intro i.
+    now apply retEq.
+  - intro y. apply functional_extensionality_dep; intro i.
+    now apply secEq.
+Defined.
+
+Definition happly {I: Type} {B: I -> Type} {f g: forall i, B i} (p: f = g)
+  (i: I): f i = g i := f_equal (fun k => k i) p.
+
+(** The computational form of functional extensionality
+    is a left inverse of [happly], so [happly] is injective. *)
+
+Lemma funextHapply {I: Type} {B: I -> Type} {f g: forall i, B i} (p: f = g):
+  functional_extensionality_dep_good f g (happly p) = p.
+Proof.
+  destruct p. now apply functional_extensionality_dep_good_refl.
+Qed.
+
+Lemma happlyInj {I: Type} {B: I -> Type} {f g: forall i, B i} (p q: f = g)
+  (h: forall i, happly p i = happly q i): p = q.
+Proof.
+  rewrite <- (funextHapply p), <- (funextHapply q). f_equal.
+  now apply functional_extensionality_dep.
+Qed.
+
+Section HomInd1.
+Context {I1: Type} {B: I1 -> Type}.
+
+Abbreviation T1 := (forall i1, B i1).
+Abbreviation H1 f u := (forall i1, f i1 = u i1).
+
+Lemma homContr1 (f g: T1) (h: H1 f g):
+  existT (fun u: T1 => H1 f u) f (fun i1 => eq_refl)
+  = existT (fun u: T1 => H1 f u) g h.
+Proof.
+  assert (K: (fun i1 => existT (fun u: B i1 => f i1 = u) (f i1) eq_refl)
+           = (fun i1 => existT (fun u: B i1 => f i1 = u) (g i1) (h i1))).
+  { apply functional_extensionality_dep; intro i1. now destruct (h i1). }
+  now exact (f_equal (fun k: forall i1, {u: B i1 &T f i1 = u} =>
+    existT (fun u: T1 => H1 f u)
+      (fun i1 => (k i1).1) (fun i1 => (k i1).2)) K).
+Defined.
+
+End HomInd1.
+
+(** A dependent product over the natural numbers is equivalent to
+    its tail when the first factor is contractible. *)
+Definition unpad (Q : nat -> Type) (z : Contr (Q O)) :
+  (forall n, Q (S n)) ≃ (forall n, Q n).
+Proof.
+  refine (qinvEquiv (fun f n => match n as k return Q k with
+    | O => z.1 | S k => f k end) (fun g n => g (S n)) (fun _ => eq_refl) _).
+  intro g. apply functional_extensionality_dep. intros [|n].
+  - now apply z.2.
+  - now reflexivity.
+Defined.

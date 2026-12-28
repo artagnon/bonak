@@ -3,6 +3,7 @@ Set Primitive Projections.
 Set Printing Projections.
 
 Import Logic.EqNotations.
+Set Universe Polymorphism.
 
 Definition eq_existT_uncurried {A: Type} {P: A -> Type} {u1 v1: A}
   {u2: P u1} {v2: P v1} (pq: { p: u1 = v1 &T rew p in u2 = v2 }):

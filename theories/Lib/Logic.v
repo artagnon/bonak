@@ -1,6 +1,7 @@
 From Bonak.Lib Require Export Datatypes.
 
 Set Implicit Arguments.
+Set Universe Polymorphism.
 
 Polymorphic Definition not (A: Type): Type := A -> Empty_set.
 
@@ -478,3 +479,27 @@ Lemma rew_between_const_r {T U: Type} (f: T -> U) {x y: T} (e: x = y) {u: U}
 Proof.
   destruct e; cbn. rewrite eq_trans_refl_l. reflexivity.
 Qed.
+
+(** * Contractibility
+
+    Contracting to a fixed point gives a common expression for all
+    paths between two points. Retracts inherit the contraction. *)
+
+Local Unset Implicit Arguments.
+
+Definition Contr (X: Type): Type := {c: X &T forall x, c = x}.
+
+Lemma contrPathEq {X: Type} (c: X) (h: forall x, c = x) {x y: X} (p: x = y):
+  p = eq_sym (h x) • h y.
+Proof.
+  destruct p. destruct (h x). reflexivity.
+Qed.
+
+Lemma contrUIP {X: Type} (H: Contr X) {x y: X} (p q: x = y): p = q.
+Proof.
+  exact (contrPathEq H.1 H.2 p • eq_sym (contrPathEq H.1 H.2 q)).
+Qed.
+
+Definition retractContr {A B: Type} (f: A -> B) (g: B -> A)
+  (r: forall a, g (f a) = a) (c: Contr B): Contr A :=
+  (g c.1; fun a => f_equal g (c.2 (f a)) • r a).

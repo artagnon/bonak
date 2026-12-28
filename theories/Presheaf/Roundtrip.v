@@ -18,7 +18,7 @@ Context (A: HSet).
 
 Lemma ofToFunctor (P: νSetPresentation A): ofFunctor A (toFunctor A P) = P.
 Proof.
-  refine (presheafEqIntro (ofFunctor A (toFunctor A P)) P eq_refl _); simpl.
+  refine (presentationEqIntro (ofFunctor A (toFunctor A P)) P eq_refl _); simpl.
   apply functional_extensionality_dep; intro n.
   apply functional_extensionality_dep; intro q.
   apply spropFunext; intro Hq.
