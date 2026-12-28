@@ -123,6 +123,8 @@
 \renewcommand{\l}{l}
 \renewcommand{\c}{c}
 \newcommand{\pair}[2]{#1, #2}
+\newcommand{\fpair}[2]{\langle #1, #2 \rangle}
+\newcommand{\ppair}[2]{#1; #2}
 \newcommand{\Dom}{\textsf{Dom}}
 \newcommand{\UIP}{\textsf{UIP}}
 
@@ -616,7 +618,7 @@ In Higher Observational Type Theory (as implemented in Narya), on the other hand
 \end{equation*}
 so the two lemmas are just the pairs $(\pair{p}{q})$ and $(\pair{q}{r})$.
 
-From now on, we use the notation $(p; q)$ for these kinds of pairs.
+From now on, we write $(\ppair{\_}{\_})$ for both $\Sigma\mathsf{Path}$ and $\Sigma\mathsf{PathP}$.
 
 \paragraph*{Hexagons}
 
