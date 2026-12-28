@@ -623,16 +623,23 @@ For semi-simplicial groupoids, we also need a coherence of the next level, betwe
   \mathsf{Hexagon}\,f_1\,f_2\,f_3\,p_1\,p_2\,p_3\,h_1\,h_2\,h_3 \;\defeq\; (\ap f_1\,p_1 \bullet h_1) \bullet \ap f_2\,p_2 = h_2 \bullet (\ap f_3\,p_3 \bullet h_3)
 \end{equation*}
 
-The coherence between three restrictions of a $\framep$, for $s \leq r \leq q \leq k$, is then:
-\begin{equation*}
-  \smfontsize
-  \begin{array}{lcl}
-    \cohtf[][][q][r][s][\epsilon,\omega][\theta](\d) & : & \mathsf{Hexagon}\;\restrf[][][q][\epsilon]\;\restrf[][][s][\theta]\;\restrf[][][r][\omega]                                               \\
-                                                     &   & \quad (\cohf[][][r][s][\omega][\theta](\d))\;(\cohf[][][q+1][r+1][\epsilon][\omega](\d))\;(\cohf[][][q+1][s][\epsilon][\theta](\d))      \\
-                                                     &   & \quad (\cohf[][][q][s][\epsilon][\theta](\restrf[][][r+1][\omega](\d)))\;(\cohf[][][q][r][\epsilon][\omega](\restrf[][][s][\theta](\d))) \\
-                                                     &   & \quad (\cohf[][][r][s][\omega][\theta](\restrf[][][q+2][\epsilon](\d)))                                                                  \\
-  \end{array}
-\end{equation*}
+\renewcommandx{\restrf}[7][1,2,3,4,5,6,7]{\restr{frame}[][#2][#3][#4][#5][#6][#7]}
+\renewcommandx{\restrl}[7][1,2,3,4,5,6,7]{\restr{layer}[][#2][#3][#4][#5][#6][#7]}
+\renewcommandx{\restrp}[7][1,2,3,4,5,6,7]{\restr{painting}[][#2][#3][#4][#5][#6][#7]}
+\renewcommandx{\cohf}[9][1,2,3,4,5,6,7,8,9]{\coh{frame}[][#2][#3][#4][#5][#6,#7][#8][#9]}
+\renewcommandx{\cohl}[9][1,2,3,4,5,6,7,8,9]{\coh{layer}[][#2][#3][#4][#5][#6,#7][#8][#9]}
+\renewcommandx{\cohp}[9][1,2,3,4,5,6,7,8,9]{\coh{painting}[][#2][#3][#4][#5][#6,#7][#8][#9]}
+\renewcommandx{\cohtf}[9][1,2,3,4,5,6,7,8,9]{\cohtwo{frame}[][#2][#3][#4][#5][#6][#7,#8][#9]}
+
+The coherence between three restrictions of a $\framep$, is an instance of this type. For $s \leq r \leq q \leq k$ we have:
+\begin{align*}
+  \cohf[m][\omega][\theta][r][p][n-1][p][][d = {\restrf[m][\epsilon][q+2][n][p][][d = \d]}]\;\bullet     \\
+  \ap \restrf[m][\omega][r][n-2][p][][]\;(\cohf[m][\epsilon][\theta][q+1][p][n][p][][d = \d])\;\bullet   \\
+  \cohf[m][\epsilon][\omega][q][r][n-1][p][][d = {\restrf[m][\theta][p][n][p][][d = \d]}] =              \\
+  \ap \restrf[m][\theta][p][n-2][p][][]\;(\cohf[m][\epsilon][\omega][q+1][r+1][n][p][][d = \d])\;\bullet \\
+  \cohf[m][\epsilon][\theta][q][p][n-1][p][][d = {\restrf[m][\omega][r+1][n][p][][d = \d]}]\;\bullet     \\
+  \ap \restrf[m][\epsilon][q][n-2][p][]\;(\cohf[m][\omega][\theta][r][p][n][p][][d = \d])
+\end{align*}
 
 For sets, it follows from $\UIP$. For groupoids, it has to be constructed.
 
