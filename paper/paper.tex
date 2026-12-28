@@ -589,7 +589,52 @@ The rules for corecursion remain definitional for a tower generated from a state
 
 \section{Paths in \texorpdfstring{$\Sigma$}{Σ}-types}
 
-The decomposition lemmas for $\cohf$ and $\cohp$, otherwise referred to as ``pairings'', are trivial in Cubical Agda.
+In table~\ref{tab:coh}, $\cohf$ is defined at $p+1$ by pairing $\cohf$ at $p$ with $\cohl$, and $\cohp$ is defined at $q+1$ and $r+1$ by pairing $\cohl$ with $\cohp$ at $p+1$. These two pairings are instances of the following lemmas, for $P : A \imp \Type$ and $Q : (\Sigma a : A.\, P\,a) \imp \Type$:
+\begin{equation*}
+  \begin{array}{lcl}
+    \Sigma\mathsf{Path}  & : & \Pi p : x = y.\; u =_p v \imp (\pair{x}{u}) = (\pair{y}{v})                               \\
+    \Sigma\mathsf{PathP} & : & \Pi q : u =_p v.\; s =_{\Sigma\mathsf{Path}\,p\,q} t \imp (\pair{u}{s}) =_p (\pair{v}{t}) \\
+  \end{array}
+\end{equation*}
+
+In the first lemma, $u : P\,x$ and $v : P\,y$. In the second one, $s : Q\,(\pair{x}{u})$ and $t : Q\,(\pair{y}{v})$, and the resulting equality is in the family $\lambda a.\, \Sigma b : P\,a.\, Q\,(\pair{a}{b})$.
+
+In Rocq, an equality between pairs is not the same type as a pair of equalities, so both lemmas have to be proved by induction on the given equalities. In Cubical Agda, an equality is a function from the interval, and to prove $u =_p v$, we have to give an element of $P\,(p\,i)$ for each $i$. Both lemmas are then a pairing under an abstraction over the interval:
+\begin{equation*}
+  \begin{array}{lcl}
+    \Sigma\mathsf{Path}\,p\,q  & \defeq & \lambda i.\, (\pair{p\,i}{q\,i}) \\
+    \Sigma\mathsf{PathP}\,q\,r & \defeq & \lambda i.\, (\pair{q\,i}{r\,i}) \\
+  \end{array}
+\end{equation*}
+
+In Higher Observational Type Theory (as implemented in Narya), on the other hand, the identity type of a $\Sigma$-type computes to a $\Sigma$-type of identity types:
+\begin{equation*}
+  \begin{array}{lcl}
+    (\pair{x}{u}) = (\pair{y}{v})   & \equiv & \Sigma p : x = y.\; u =_p v                 \\
+    (\pair{u}{s}) =_p (\pair{v}{t}) & \equiv & \Sigma q : u =_p v.\; s =_{(\pair{p}{q})} t \\
+  \end{array}
+\end{equation*}
+so the two lemmas are just the pairs $(\pair{p}{q})$ and $(\pair{q}{r})$.
+
+\subsection*{Hexagons}
+
+For semi-simplicial groupoids, we also need a coherence of the next level, between three restrictions. They can be applied in six orders, and $\cohf$ gives equalities between them, which form a hexagon. We write $\bullet$ for the composition of equalities. Given $f_i : A_i \imp B$ and $p_i : x_i = y_i$ in $A_i$ for $i = 1, 2, 3$, together with $h_1 : f_1\,y_1 = f_2\,x_2$, $h_2 : f_1\,x_1 = f_3\,x_3$, and $h_3 : f_3\,y_3 = f_2\,y_2$, let:
+\begin{equation*}
+  \mathsf{Hexagon}\,f_1\,f_2\,f_3\,p_1\,p_2\,p_3\,h_1\,h_2\,h_3 \;\defeq\; (\ap f_1\,p_1 \bullet h_1) \bullet \ap f_2\,p_2 = h_2 \bullet (\ap f_3\,p_3 \bullet h_3)
+\end{equation*}
+
+The coherence between three restrictions of a $\framep$, for $s \leq r \leq q \leq k$, is then:
+\begin{equation*}
+  \smfontsize
+  \begin{array}{lcl}
+    \cohtf[][][q][r][s][\epsilon,\omega][\theta](\d) & : & \mathsf{Hexagon}\;\restrf[][][q][\epsilon]\;\restrf[][][s][\theta]\;\restrf[][][r][\omega]                                               \\
+                                                     &   & \quad (\cohf[][][r][s][\omega][\theta](\d))\;(\cohf[][][q+1][r+1][\epsilon][\omega](\d))\;(\cohf[][][q+1][s][\epsilon][\theta](\d))      \\
+                                                     &   & \quad (\cohf[][][q][s][\epsilon][\theta](\restrf[][][r+1][\omega](\d)))\;(\cohf[][][q][r][\epsilon][\omega](\restrf[][][s][\theta](\d))) \\
+                                                     &   & \quad (\cohf[][][r][s][\omega][\theta](\restrf[][][q+2][\epsilon](\d)))                                                                  \\
+  \end{array}
+\end{equation*}
+
+For sets, it follows from $\UIP$. For groupoids, it has to be constructed.
 
 The decomposition lemma for $\cohtf$ has several steps:
 \begin{enumerate}
