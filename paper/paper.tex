@@ -601,7 +601,7 @@ In table~\ref{tab:coh}, $\cohf$ is defined at $p+1$ by pairing $\cohf$ at $p$ wi
 
 In the first lemma, $u : P\,x$ and $v : P\,y$. In the second one, $s : Q\,(\pair{x}{u})$ and $t : Q\,(\pair{y}{v})$, and the resulting equality is in the family $\lambda a.\, \Sigma b : P\,a.\, Q\,(\pair{a}{b})$.
 
-In Rocq, an equality between pairs is not the same type as a pair of equalities, so both lemmas have to be proved by induction on the given equalities. In Cubical Agda, an equality is a function from the interval, and to prove $u =_p v$, we have to give an element of $P\,(p\,i)$ for each $i$. Both lemmas are then a pairing under an abstraction over the interval:
+In Rocq, an equality between pairs is not the same type as a pair of equalities, so both lemmas have to be proved by induction on the given equalities. In Cubical Agda, an equality is a function from the interval $i$, and to prove $u =_p v$, we have to give an element of $P\,(p\,i)$ for each $i$. Both lemmas are then a pairing under an abstraction over the interval:
 \begin{equation*}
   \begin{array}{lcl}
     \Sigma\mathsf{Path}\,p\,q  & \defeq & \lambda i.\, (\pair{p\,i}{q\,i}) \\
@@ -609,7 +609,7 @@ In Rocq, an equality between pairs is not the same type as a pair of equalities,
   \end{array}
 \end{equation*}
 
-In Higher Observational Type Theory (as implemented in Narya), on the other hand, the identity type of a $\Sigma$-type computes to a $\Sigma$-type of identity types:
+In Higher Observational Type Theory (as implemented in Narya) on the other hand, the identity type of a $\Sigma$-type computes to a $\Sigma$-type of identity types:
 \begin{equation*}
   \begin{array}{lcl}
     (\pair{x}{u}) = (\pair{y}{v})   & \equiv & \Sigma p : x = y.\; u =_p v                 \\
@@ -618,16 +618,15 @@ In Higher Observational Type Theory (as implemented in Narya), on the other hand
 \end{equation*}
 so the two lemmas are just the pairs $(\pair{p}{q})$ and $(\pair{q}{r})$.
 
-From now on, we write $(\ppair{\_}{\_})$ for both $\Sigma\mathsf{Path}$ and $\Sigma\mathsf{PathP}$.
+From now on, we use $(\ppair{\_}{\_})$ to denote both $\Sigma\mathsf{Path}$ and $\Sigma\mathsf{PathP}$.
 
 \paragraph*{Hexagons}
 
-For semi-simplicial groupoids, we also need a coherence of the next level, between three restrictions. They can be applied in six orders, and $\cohf$ gives equalities between them, which form a hexagon. We write $\bullet$ for the composition of equalities. Given $f_i : A_i \imp B$ and $p_i : x_i = y_i$ in $A_i$ for $i = 1, 2, 3$, together with $h_1 : f_1\,y_1 = f_2\,x_2$, $h_2 : f_1\,x_1 = f_3\,x_3$, and $h_3 : f_3\,y_3 = f_2\,y_2$, let:
+For semi-simplicial groupoids, we also need a coherence at the next level, between three restrictions. They can be applied in six orders, and $\cohf$ gives equalities between them, forming a hexagon of paths. We write $\bullet$ for the composition of equalities. Given $f_i : A_i \imp B$ and $p_i : x_i = y_i$ in $A_i$ for $i = 1, 2, 3$, together with $h_1 : f_1\,y_1 = f_2\,x_2$, $h_2 : f_1\,x_1 = f_3\,x_3$, and $h_3 : f_3\,y_3 = f_2\,y_2$, let:
 \begin{equation*}
   \mathsf{Hexagon}\,f_1\,f_2\,f_3\,p_1\,p_2\,p_3\,h_1\,h_2\,h_3 \;\defeq\; (\ap f_1\,p_1 \bullet h_1) \bullet \ap f_2\,p_2 = h_2 \bullet (\ap f_3\,p_3 \bullet h_3)
 \end{equation*}
-
-It states that the two paths from $f_1\,x_1$ to $f_2\,y_2$ in the following diagram are equal:
+which states that the two paths from $f_1\,x_1$ to $f_2\,y_2$ in the following diagram are equal:
 \begin{center}
   \begin{tikzpicture}[edge/.style={->, >=Latex}]
     \node (L) at (0,0) {$f_1\,x_1$};
@@ -654,7 +653,7 @@ It states that the two paths from $f_1\,x_1$ to $f_2\,y_2$ in the following diag
 \renewcommandx{\cohp}[9][1,2,3,4,5,6,7,8,9]{\coh{painting}[][#2][#3][#4][#5][#6,#7][#8][#9]}
 \renewcommandx{\cohtf}[9][1,2,3,4,5,6,7,8,9]{\cohtwo{frame}[][#2][#3][#4][#5][#6][#7,#8][#9]}
 
-The coherence between three restrictions of a $\framep$, is an instance of this type. For $s \leq r \leq q \leq k$ we have:
+The coherence between three restrictions of a $\framep$ is an instance of this type. For $s \leq r \leq q \leq k$ we have:
 \begin{center}
   $\begin{gathered}
       \ap \restrf[m][p][\theta][n][p][][]\;(\cohf[m][q+1][r+1][\epsilon][\omega][n+2][p][][d = \d])\;\bullet \\
@@ -665,19 +664,17 @@ The coherence between three restrictions of a $\framep$, is an instance of this 
       \cohf[m][q][r][\epsilon][\omega][n+1][p][][d = {\restrf[m][\theta][p][n+2][p][][d = \d]}]
     \end{gathered}$
 \end{center}
+which follows from $\UIP$ for sets, but has to be constructed for groupoids.
 
-For sets, it follows from $\UIP$. For groupoids, it has to be constructed.
-
-Given $p : x = y$ and $p' : y = z$ in $A$, together with $u : P\,x$, $v : P\,y$, and $w : P\,z$, equalities over $p$ and $p'$ compose to an equality over $p \bullet p'$:
+The coherence for $\painting$ lies over the one for $\framep$, and needs a dependent version of the hexagon. For $H : \mathsf{Hexagon}\,f_1\,f_2\,f_3\,p_1\,p_2\,p_3\,h_1\,h_2\,h_3$, maps $g_i$ over $f_i$, and equalities $q_i$ over $p_i$ and $k_i$ over $h_i$:
+\begin{equation*}
+  \mathsf{HexagonP}\,H\,g_1\,g_2\,g_3\,q_1\,q_2\,q_3\,k_1\,k_2\,k_3 \;\defeq\; (\ap g_1\,q_1 \odot k_1) \odot \ap g_2\,q_2 =_H k_2 \odot (\ap g_3\,q_3 \odot k_3)
+\end{equation*}
+where $\odot$ is the composition of dependent paths. Given $p : x = y$ and $p' : y = z$ in $A$, together with $u : P\,x$, $v : P\,y$, and $w : P\,z$, equalities over $p$ and $p'$ compose to an equality over $p \bullet p'$:
 \begin{equation*}
   \begin{array}{lcl}
     \odot & : & u =_p v \imp v =_{p'} w \imp u =_{p \bullet p'} w \\
   \end{array}
-\end{equation*}
-
-For $H : \mathsf{Hexagon}\,f_1\,f_2\,f_3\,p_1\,p_2\,p_3\,h_1\,h_2\,h_3$, maps $g_i$ over $f_i$, and equalities $q_i$ over $p_i$ and $k_i$ over $h_i$:
-\begin{equation*}
-  \mathsf{HexagonP}\,H\,g_1\,g_2\,g_3\,q_1\,q_2\,q_3\,k_1\,k_2\,k_3 \;\defeq\; (\ap g_1\,q_1 \odot k_1) \odot \ap g_2\,q_2 =_H k_2 \odot (\ap g_3\,q_3 \odot k_3)
 \end{equation*}
 
 \paragraph*{Pairing hexagons}
