@@ -123,8 +123,8 @@
 \renewcommand{\l}{l}
 \renewcommand{\c}{c}
 \newcommand{\pair}[2]{#1, #2}
-\newcommand{\fpair}[2]{\langle #1, #2 \rangle}
-\newcommand{\ppair}[2]{#1; #2}
+\newcommand{\fpair}[2]{(#1; #2)}
+\newcommand{\ppair}[2]{\langle #1, #2 \rangle}
 \newcommand{\Dom}{\textsf{Dom}}
 \newcommand{\UIP}{\textsf{UIP}}
 
@@ -627,6 +627,25 @@ For semi-simplicial groupoids, we also need a coherence of the next level, betwe
   \mathsf{Hexagon}\,f_1\,f_2\,f_3\,p_1\,p_2\,p_3\,h_1\,h_2\,h_3 \;\defeq\; (\ap f_1\,p_1 \bullet h_1) \bullet \ap f_2\,p_2 = h_2 \bullet (\ap f_3\,p_3 \bullet h_3)
 \end{equation*}
 
+It states that the two paths from $f_1\,x_1$ to $f_2\,y_2$ in the following diagram are equal:
+\begin{center}
+  \begin{tikzpicture}[edge/.style={->, >=Latex}]
+    \node (L) at (0,0) {$f_1\,x_1$};
+    \node (UL) at (2,1.1) {$f_1\,y_1$};
+    \node (UR) at (5,1.1) {$f_2\,x_2$};
+    \node (R) at (7,0) {$f_2\,y_2$};
+    \node (LL) at (2,-1.1) {$f_3\,x_3$};
+    \node (LR) at (5,-1.1) {$f_3\,y_3$};
+    \draw[edge] (L) -- node[above left] {$\ap f_1\,p_1$} (UL);
+    \draw[edge] (UL) -- node[above] {$h_1$} (UR);
+    \draw[edge] (UR) -- node[above right] {$\ap f_2\,p_2$} (R);
+    \draw[edge] (L) -- node[below left] {$h_2$} (LL);
+    \draw[edge] (LL) -- node[below] {$\ap f_3\,p_3$} (LR);
+    \draw[edge] (LR) -- node[below right] {$h_3$} (R);
+    \node at (3.5,0) {$\Downarrow$};
+  \end{tikzpicture}
+\end{center}
+
 \renewcommandx{\restrf}[7][1,2,3,4,5,6,7]{\restr{frame}[][#2][#3][#4][#5][#6][#7]}
 \renewcommandx{\restrl}[7][1,2,3,4,5,6,7]{\restr{layer}[][#2][#3][#4][#5][#6][#7]}
 \renewcommandx{\restrp}[7][1,2,3,4,5,6,7]{\restr{painting}[][#2][#3][#4][#5][#6][#7]}
@@ -636,14 +655,16 @@ For semi-simplicial groupoids, we also need a coherence of the next level, betwe
 \renewcommandx{\cohtf}[9][1,2,3,4,5,6,7,8,9]{\cohtwo{frame}[][#2][#3][#4][#5][#6][#7,#8][#9]}
 
 The coherence between three restrictions of a $\framep$, is an instance of this type. For $s \leq r \leq q \leq k$ we have:
-\begin{align*}
-  \cohf[m][\omega][\theta][r][p][n-1][p][][d = {\restrf[m][\epsilon][q+2][n][p][][d = \d]}]\;\bullet     \\
-  \ap \restrf[m][\omega][r][n-2][p][][]\;(\cohf[m][\epsilon][\theta][q+1][p][n][p][][d = \d])\;\bullet   \\
-  \cohf[m][\epsilon][\omega][q][r][n-1][p][][d = {\restrf[m][\theta][p][n][p][][d = \d]}] =              \\
-  \ap \restrf[m][\theta][p][n-2][p][][]\;(\cohf[m][\epsilon][\omega][q+1][r+1][n][p][][d = \d])\;\bullet \\
-  \cohf[m][\epsilon][\theta][q][p][n-1][p][][d = {\restrf[m][\omega][r+1][n][p][][d = \d]}]\;\bullet     \\
-  \ap \restrf[m][\epsilon][q][n-2][p][]\;(\cohf[m][\omega][\theta][r][p][n][p][][d = \d])
-\end{align*}
+\begin{center}
+  $\begin{gathered}
+      \ap \restrf[m][p][\theta][n-2][p][][]\;(\cohf[m][q+1][r+1][\epsilon][\omega][n][p][][d = \d])\;\bullet \\
+      \cohf[m][q][p][\epsilon][\theta][n-1][p][][d = {\restrf[m][r+1][\omega][n][p][][d = \d]}]\;\bullet     \\
+      \ap \restrf[m][\epsilon][q][n-2][p][]\;(\cohf[m][r][p][\omega][\theta][n][p][][d = \d]) = \\
+      \cohf[m][r][p][\omega][\theta][n-1][p][][d = {\restrf[m][q+2][\epsilon][n][p][][d = \d]}]\;\bullet     \\
+      \ap \restrf[m][r][\omega][n-2][p][][]\;(\cohf[m][q+1][p][\epsilon][\theta][n][p][][d = \d])\;\bullet   \\
+      \cohf[m][q][r][\epsilon][\omega][n-1][p][][d = {\restrf[m][\theta][p][n][p][][d = \d]}]
+    \end{gathered}$
+\end{center}
 
 For sets, it follows from $\UIP$. For groupoids, it has to be constructed.
 
