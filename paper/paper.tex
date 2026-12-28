@@ -643,6 +643,29 @@ The coherence between three restrictions of a $\framep$, is an instance of this 
 
 For sets, it follows from $\UIP$. For groupoids, it has to be constructed.
 
+\subsection*{Pairing hexagons}
+
+\renewcommandx{\cohf}[6][1,2,3,4,5,6]{\coh{frame}[][#3][#4][#5][#6][#1][#2][]}
+\renewcommandx{\cohtf}[7][1,2,3,4,5,6,7]{\cohtwo{frame}[#3][#4][#5][#6][#7][#1][#2][]}
+
+Like $\cohf$, the coherence $\cohtf$ is defined at $p+1$ by pairing $\cohtf$ at $p$ with a coherence for $\layer$, which is a $\mathsf{HexagonP}$ over it. We write $(\pair{f}{g})$ for the map $\lambda (\pair{a}{b}).\, (\pair{f\,a}{g\,a\,b})$. The pairing is an instance of the following lemma:
+\begin{equation*}
+  \begin{array}{lcl}
+    \Sigma\mathsf{Hexagon} & : & \Pi H : \mathsf{Hexagon}\,f_1\,f_2\,f_3\,p_1\,p_2\,p_3\,h_1\,h_2\,h_3.                                                                                                                      \\
+                           &   & \mathsf{HexagonP}\,H\,g_1\,g_2\,g_3\,q_1\,q_2\,q_3\,k_1\,k_2\,k_3 \imp                                                                                                                      \\
+                           &   & \mathsf{Hexagon}\,(\pair{f_1}{g_1})\,(\pair{f_2}{g_2})\,(\pair{f_3}{g_3})\,(\pair{p_1}{q_1})\,(\pair{p_2}{q_2})\,(\pair{p_3}{q_3})\,(\pair{h_1}{k_1})\,(\pair{h_2}{k_2})\,(\pair{h_3}{k_3}) \\
+  \end{array}
+\end{equation*}
+
+To prove it, we need three properties of equalities between pairs:
+\begin{equation*}
+  \begin{array}{llcl}
+    \text{(a)} & \ap (\pair{f}{g})\,(\pair{p}{q})      & =    & (\pair{\ap f\,p}{\ap g\,q})       \\
+    \text{(b)} & (\pair{p}{q}) \bullet (\pair{p'}{q'}) & =    & (\pair{p \bullet p'}{q \odot q'}) \\
+    \text{(c)} & \Pi r : p = p'.\; q =_r q'            & \imp & (\pair{p}{q}) = (\pair{p'}{q'})   \\
+  \end{array}
+\end{equation*}
+
 The decomposition lemma for $\cohtf$ has several steps:
 \begin{enumerate}
   \item[(a)] Applying a map that commutes with pairings is trivial in Cubical Agda.
